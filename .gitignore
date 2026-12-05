@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Secrets
+.env
+
+# Tariff data: downloaded and generated locally, not redistributed (decision D-05)
+*.xlsx
+data/tariff/*/
+
+# Local outputs
+evals/results/*_findings.json
+audit/
