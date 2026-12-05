@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Status | Offen |
+| Status | Umgesetzt am 2026-12-05, Pull Request ausstehend |
 | Reihenfolge | 0 |
 | Anforderungen | FR-12 |
 | Voraussetzung | – |

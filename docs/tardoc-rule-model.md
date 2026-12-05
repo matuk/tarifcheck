@@ -2,20 +2,28 @@
 
 Analyse von `Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx` (technische Version 1.4c_260402) vom 5. Dezember 2026.
 
-Die Datei enthält TARDOC in der technischen Version **1.4c_260402** mit 1'388 Tarifpositionen. Die Positionstypen sind H (Hauptleistung, 1'042), Z (Zuschlag, 254), R (Wechselzeit, 86) und B (prozentualer Zuschlag, 6). Die Regeln stehen als halbstrukturierter Text in der Spalte «Regeln bezogen auf die Tarifmechanik». 99,6 % der 10'703 Regelzeilen lassen sich acht Mustern zuordnen, also deterministisch parsen.
+Die Datei enthält TARDOC in der technischen Version **1.4c_260402** mit 1'388 Tarifpositionen. Die Positionstypen sind H (Hauptleistung, 1'042), Z (Zuschlag, 254), R (Wechselzeit, 86) und B (prozentualer Zuschlag, 6). Die Regeln stehen als halbstrukturierter Text in der Spalte «Regeln bezogen auf die Tarifmechanik». Alle 10'703 Regelzeilen lassen sich acht Mustern zuordnen, also deterministisch parsen (Stand Import INT-00, Zahlen aus `import_report.json`).
 
 | Regeltyp | Zeilen | Beispiel aus dem Katalog | In der Demo? |
 | --- | --- | --- | --- |
 | Nicht kumulierbar mit | 4'258 | Nicht kumulierbar mit AA.00.0030 | Ja |
 | Kumulierbar mit | 4'188 | Kumulierbar mit AR.00.0020 Wechselzeit … | Ja, nach Annahme A-01 (siehe `open_questions.md`) |
-| Mengenbegrenzung | 1'301 | ≤ 1 Mal pro Sitzung, ≤ 1 Mal pro Seite | Pro Sitzung, Seite, Hauptleistung: ja. Pro Tag oder N Tage: nein |
+| Mengenbegrenzung | 1'315 | ≤ 1 Mal pro Sitzung, ≤ 1 Mal pro Seite, ≤ 4 Sitzungen pro 360 Tage | Pro Sitzung, Seite, Hauptleistung: ja (1'093 Zeilen). Pro Tag, N Tage, Probe, Patient und weitere Einheiten: nein (222 Zeilen) |
 | Zuschlag zu | 519 | Zuschlag zu AA.00.0010 | Ja |
 | Seitenangabe Pflicht | 167 | Bei dieser Leistung muss die Seite angegeben werden | Ja |
 | Nur kumulierbar mit | 120 | Nur kumulierbar mit AK.00.0010 | Ja |
-| Geschlecht / Alter | 111 | weiblich; ≤ 16 Jahre | Ja, Fälle erhalten Alter und Geschlecht |
-| Sonstige | 39 | ≤ 4 Sitzungen pro 360 Tage | Nein |
+| Geschlecht / Alter | 136 | weiblich; ≤ 16 Jahre (+30 Tage) | Ja, Fälle erhalten Alter und Geschlecht |
+| Sonstige | 0 | – | Nein. Zeilen ohne bekanntes Muster bleiben im Katalog als `other` erhalten und werden nie angewendet |
 
 Viele Regeln gelten für ganze Kapitel oder Leistungsgruppen («Für alle Tarifpositionen des Kapitels EA gilt: …»). Der Import muss sie auf die einzelnen Positionen auflösen. Dafür gibt es die Blätter Kapitel und Leistungsgruppen.
+
+**Befunde aus dem Import (INT-00):**
+
+- Die Datei wiederholt Kapitel- und Leistungsgruppenregeln bereits bei jeder betroffenen Position (5'762 der 10'703 Zeilen, 177 verschiedene Regeln). Der Import liest die Herkunft aus dem Vorsatz und prüft, ob jede Regel bei allen Mitgliedern steht: 175 von 177, die zwei Ausnahmen sind Annahme A-05.
+- Das Ziel einer Regel ist nicht immer eine Position: 3'014 Zeilen verweisen auf ein Kapitel (z. B. «Kumulierbar mit CA.00 Hausärztliche Grundleistungen»), 99 auf eine Leistungsgruppe. Der Katalog löst diese Verweise beim Laden auf Positionen auf. Kein Verweis läuft ins Leere.
+- 53 Zeilen nennen mehrere Ziele in einem Satz (Annahme A-03). Bei drei Zuschlägen weicht die Spalte «Parent» von den Zeilen «Zuschlag zu» ab (Annahme A-04).
+- 10'481 der 10'703 Regelzeilen gehören zu einem Regeltyp, der in der Demo umgesetzt wird.
+- Die Spalte «Vorgängerposition» enthält einzelne TARMED-Codes als Zahl (aus 00.0060 wurde 0.006). Der Import stellt das feste Format NN.NNNN wieder her.
 
 **Semantik laut Katalog (Generelle Interpretation 15 und 17):** Kumulationsregeln und Mengenbegrenzungen gelten grundsätzlich pro Sitzung. Hauptleistungen sind miteinander kumulierbar, sofern keine Einschränkung besteht. Zuschläge erben die Kumulationsregeln ihrer Hauptleistung. Begrenzungen pro Zeiteinheit gelten pro Leistungserbringer und rollierend. Wenn «pro Seite» in der Bezeichnung steht, muss die Seite dokumentiert sein. Diese Regeln gehören als Quelle in den Code (GI-15, GI-17).
 
