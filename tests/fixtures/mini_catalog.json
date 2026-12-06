@@ -546,6 +546,556 @@
    "sparte": "0001",
    "time_lies": 5,
    "time_room": 5
+  },
+  {
+   "code": "ZZ.20.0030",
+   "title": "Testleistung ohne Regelzeile, pro Seite",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.20",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5
+  },
+  {
+   "code": "ZZ.30.0010",
+   "title": "Testuntersuchung beim Knaben bis 7 Jahren",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.30",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.30.0010/1",
+     "kind": "sex",
+     "raw": "männlich",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.30.0010"
+     },
+     "sex": "male",
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0010",
+      "line": 1
+     }
+    },
+    {
+     "id": "ZZ.30.0010/2",
+     "kind": "age",
+     "raw": "<= 7 Jahre (+30 Tage)",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.30.0010"
+     },
+     "age": {
+      "op": "<=",
+      "value": 7,
+      "unit": "years",
+      "tolerance_days": 30
+     },
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0010",
+      "line": 2
+     }
+    },
+    {
+     "id": "ZZ.30.0010/3",
+     "kind": "not_cumulable",
+     "raw": "Für alle Tarifpositionen des (Unter-) Kapitels ZZ.30 gilt: Nicht kumulierbar mit ZZ.20.0020 Testleistung ohne Regeln",
+     "in_demo": true,
+     "scope": {
+      "kind": "chapter",
+      "ref": "ZZ.30"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.20.0020"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0010",
+      "line": 3
+     }
+    },
+    {
+     "id": "ZZ.30.0010/4",
+     "kind": "cumulable",
+     "raw": "Für alle Tarifpositionen der Leistungsgruppe LG-903 gilt: Kumulierbar mit ZZ.20.0020 Testleistung ohne Regeln",
+     "in_demo": true,
+     "scope": {
+      "kind": "service_group",
+      "ref": "LG-903"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.20.0020"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0010",
+      "line": 4
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.30.0020",
+   "title": "Testuntersuchung ohne Gruppe",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.30",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.30.0020/1",
+     "kind": "not_cumulable",
+     "raw": "Für alle Tarifpositionen des (Unter-) Kapitels ZZ.30 gilt: Nicht kumulierbar mit ZZ.20.0020 Testleistung ohne Regeln",
+     "in_demo": true,
+     "scope": {
+      "kind": "chapter",
+      "ref": "ZZ.30"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.20.0020"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0020",
+      "line": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.30.0030",
+   "title": "Testuntersuchung mit eigenem Verbot",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.30",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.30.0030/1",
+     "kind": "not_cumulable",
+     "raw": "Nicht kumulierbar mit ZZ.20.0020 Testleistung ohne Regeln",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.30.0030"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.20.0020"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0030",
+      "line": 1
+     }
+    },
+    {
+     "id": "ZZ.30.0030/2",
+     "kind": "not_cumulable",
+     "raw": "Für alle Tarifpositionen des (Unter-) Kapitels ZZ.30 gilt: Nicht kumulierbar mit ZZ.20.0020 Testleistung ohne Regeln",
+     "in_demo": true,
+     "scope": {
+      "kind": "chapter",
+      "ref": "ZZ.30"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.20.0020"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0030",
+      "line": 2
+     }
+    },
+    {
+     "id": "ZZ.30.0030/3",
+     "kind": "cumulable",
+     "raw": "Für alle Tarifpositionen der Leistungsgruppe LG-903 gilt: Kumulierbar mit ZZ.20.0020 Testleistung ohne Regeln",
+     "in_demo": true,
+     "scope": {
+      "kind": "service_group",
+      "ref": "LG-903"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.20.0020"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.30.0030",
+      "line": 3
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.40.0010",
+   "title": "Testserie",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.40",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.40.0010/1",
+     "kind": "quantity",
+     "raw": "<= 3 Mal pro Sitzung",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.40.0010"
+     },
+     "limit": {
+      "op": "<=",
+      "value": 3,
+      "counted": "Mal",
+      "per": "Sitzung"
+     },
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.40.0010",
+      "line": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.40.0020",
+   "title": "+ Testzuschlag pro Serie",
+   "interpretation": "\\-",
+   "type": "Z",
+   "chapter": "ZZ.40",
+   "parents": [
+    "ZZ.40.0010"
+   ],
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.40.0020/1",
+     "kind": "quantity",
+     "raw": "<= 2 Mal pro Hauptleistung",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.40.0020"
+     },
+     "limit": {
+      "op": "<=",
+      "value": 2,
+      "counted": "Mal",
+      "per": "Hauptleistung"
+     },
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.40.0020",
+      "line": 1
+     }
+    },
+    {
+     "id": "ZZ.40.0020/2",
+     "kind": "supplement_to",
+     "raw": "Zuschlag zu ZZ.40.0010 Testserie",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.40.0020"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.40.0010"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.40.0020",
+      "line": 2
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.40.0030",
+   "title": "Testbefundung",
+   "interpretation": "\\-",
+   "type": "R",
+   "chapter": "ZZ.40",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.40.0030/1",
+     "kind": "quantity",
+     "raw": "<= 1 Mal pro Hauptleistung",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.40.0030"
+     },
+     "limit": {
+      "op": "<=",
+      "value": 1,
+      "counted": "Mal",
+      "per": "Hauptleistung"
+     },
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.40.0030",
+      "line": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.40.0040",
+   "title": "+ Testzuschlag mit zwei Hauptleistungen",
+   "interpretation": "\\-",
+   "type": "Z",
+   "chapter": "ZZ.40",
+   "parents": [
+    "ZZ.40.0010",
+    "ZZ.10.0010"
+   ],
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.40.0040/1",
+     "kind": "supplement_to",
+     "raw": "Zuschlag zu ZZ.40.0010 Testserie",
+     "in_demo": true,
+     "scope": {
+      "kind": "position",
+      "ref": "ZZ.40.0040"
+     },
+     "targets": [
+      {
+       "kind": "position",
+       "ref": "ZZ.40.0010"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.40.0040",
+      "line": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.50.0010",
+   "title": "Testausschluss A",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.50",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.50.0010/1",
+     "kind": "not_cumulable",
+     "raw": "Für alle Tarifpositionen des (Unter-) Kapitels ZZ.50 gilt: Nicht kumulierbar mit ZZ.50 Testausschlüsse",
+     "in_demo": true,
+     "scope": {
+      "kind": "chapter",
+      "ref": "ZZ.50"
+     },
+     "targets": [
+      {
+       "kind": "chapter",
+       "ref": "ZZ.50"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.50.0010",
+      "line": 1
+     }
+    }
+   ]
+  },
+  {
+   "code": "ZZ.50.0020",
+   "title": "Testausschluss B",
+   "interpretation": "\\-",
+   "type": "H",
+   "chapter": "ZZ.50",
+   "al": 10.5,
+   "ipl": 8.0,
+   "dignities": [
+    "9999 Alle"
+   ],
+   "mandatory_service": "Pflichtleistung",
+   "predecessors": [
+    "00.0010",
+    "00.0020"
+   ],
+   "sparte": "0001",
+   "time_lies": 5,
+   "time_room": 5,
+   "rules": [
+    {
+     "id": "ZZ.50.0020/1",
+     "kind": "not_cumulable",
+     "raw": "Für alle Tarifpositionen des (Unter-) Kapitels ZZ.50 gilt: Nicht kumulierbar mit ZZ.50 Testausschlüsse",
+     "in_demo": true,
+     "scope": {
+      "kind": "chapter",
+      "ref": "ZZ.50"
+     },
+     "targets": [
+      {
+       "kind": "chapter",
+       "ref": "ZZ.50"
+      }
+     ],
+     "source": {
+      "sheet": "Tarifpositionen",
+      "column": "Regeln bezogen auf die Tarifmechanik",
+      "code": "ZZ.50.0020",
+      "line": 1
+     }
+    }
+   ]
   }
  ],
  "chapters": {
@@ -558,7 +1108,17 @@
     "ZZ.10.0010",
     "ZZ.10.0020",
     "ZZ.20.0010",
-    "ZZ.20.0020"
+    "ZZ.20.0020",
+    "ZZ.20.0030",
+    "ZZ.30.0010",
+    "ZZ.30.0020",
+    "ZZ.30.0030",
+    "ZZ.40.0010",
+    "ZZ.40.0020",
+    "ZZ.40.0030",
+    "ZZ.40.0040",
+    "ZZ.50.0010",
+    "ZZ.50.0020"
    ]
   },
   "ZZ": {
@@ -570,7 +1130,17 @@
     "ZZ.10.0010",
     "ZZ.10.0020",
     "ZZ.20.0010",
-    "ZZ.20.0020"
+    "ZZ.20.0020",
+    "ZZ.20.0030",
+    "ZZ.30.0010",
+    "ZZ.30.0020",
+    "ZZ.30.0030",
+    "ZZ.40.0010",
+    "ZZ.40.0020",
+    "ZZ.40.0030",
+    "ZZ.40.0040",
+    "ZZ.50.0010",
+    "ZZ.50.0020"
    ]
   },
   "ZZ.00": {
@@ -592,7 +1162,32 @@
    "title": "Testzuschläge",
    "codes": [
     "ZZ.20.0010",
-    "ZZ.20.0020"
+    "ZZ.20.0020",
+    "ZZ.20.0030"
+   ]
+  },
+  "ZZ.30": {
+   "title": "Testuntersuchungen",
+   "codes": [
+    "ZZ.30.0010",
+    "ZZ.30.0020",
+    "ZZ.30.0030"
+   ]
+  },
+  "ZZ.40": {
+   "title": "Testserien",
+   "codes": [
+    "ZZ.40.0010",
+    "ZZ.40.0020",
+    "ZZ.40.0030",
+    "ZZ.40.0040"
+   ]
+  },
+  "ZZ.50": {
+   "title": "Testausschlüsse",
+   "codes": [
+    "ZZ.50.0010",
+    "ZZ.50.0020"
    ]
   }
  },
@@ -611,12 +1206,27 @@
     "ZZ.10.0010",
     "ZZ.10.0020"
    ]
+  },
+  "LG-903": {
+   "title": "Testgruppe mit Erlaubnis",
+   "codes": [
+    "ZZ.30.0010",
+    "ZZ.30.0030"
+   ]
   }
  },
  "general_interpretations": {
+  "6": {
+   "title": "Testleistungstypen",
+   "text": "Synthetischer Text."
+  },
   "15": {
    "title": "Testregeln zur Anwendung",
    "text": "Synthetischer Text.\nZweite Zeile."
+  },
+  "16": {
+   "title": "Testrangfolge der Regeln",
+   "text": "Synthetischer Text."
   },
   "17": {
    "title": "Testregel zur Seitenangabe",

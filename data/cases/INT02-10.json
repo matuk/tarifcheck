@@ -1,0 +1,31 @@
+{
+ "id": "INT02-10",
+ "focus": "Ausschluss über eine Leistungsgruppenregel: Aktenstudium neben Kinderzuschlag",
+ "rule_types": [
+  "NOT_CUMULABLE",
+  "AGE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 8,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation bei einem achtjährigen Knaben wegen wiederkehrender Bauchschmerzen. Untersuchung des Abdomens. Dauer 5 Minuten. Zusätzlich Studium der Akten des Kinderspitals in Abwesenheit des Patienten, 5 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "CG.15.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.15.0010",
+   "quantity": 5
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "INT02-22",
+ "focus": "Seitenangabe vorhanden: Röntgen beider Schultern in zwei Zeilen",
+ "rule_types": [
+  "SIDE_MISSING",
+  "QUANTITY_SIDE",
+  "QUANTITY_SESSION"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Schulterschmerzen beidseits. Röntgen des Schultergelenks rechts und links, je eine erste Aufnahme. Omarthrose beidseits.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 1,
+   "side": "L"
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 1,
+   "side": "R"
+  }
+ ]
+}

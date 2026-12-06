@@ -1,0 +1,26 @@
+{
+ "id": "INT02-02",
+ "focus": "Menge pro Sitzung überschritten: 16 statt höchstens 15 Folgeminuten",
+ "rule_types": [
+  "QUANTITY_SESSION"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Ausführliche Konsultation bei neu diagnostiziertem Diabetes mellitus Typ 2. Besprechung der Befunde, Ernährungsberatung und Therapieplan. Dauer 21 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 16
+  }
+ ]
+}

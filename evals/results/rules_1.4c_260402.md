@@ -1,0 +1,35 @@
+# Eval report: mode `rules`, catalogue 1.4c_260402
+
+- Cases: 34 (23 with expected findings, 11 clean)
+- Gold labels: `evals/gold.json`
+- Matching: (case, finding type, code)
+- Precision 1.00, recall 1.00 (27 correct, 0 false positives, 0 missed)
+- Result: PASSED (target: precision and recall 1.0, a positive and a negative case per finding type)
+
+| Finding type | Precision | Recall | Correct | False positives | Missed | Positive cases | Negative cases |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `UNKNOWN_CODE` | 1.00 | 1.00 | 2 | 0 | 0 | 2 | 2 |
+| `NOT_CUMULABLE` | 1.00 | 1.00 | 8 | 0 | 0 | 8 | 3 |
+| `ONLY_CUMULABLE` | 1.00 | 1.00 | 4 | 0 | 0 | 3 | 4 |
+| `REFERENCE_MISSING` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 1 |
+| `SUPPLEMENT_WITHOUT_MAIN` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 3 |
+| `QUANTITY_SESSION` | 1.00 | 1.00 | 3 | 0 | 0 | 3 | 5 |
+| `QUANTITY_SIDE` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 2 |
+| `QUANTITY_MAIN_SERVICE` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 1 |
+| `SIDE_MISSING` | 1.00 | 1.00 | 2 | 0 | 0 | 2 | 2 |
+| `SEX` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 1 |
+| `AGE` | 1.00 | 1.00 | 2 | 0 | 0 | 2 | 7 |
+| `FLAT_RATE_MIX` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 1 |
+
+## Findings that depend on an assumption
+
+| Assumption (docs/open_questions.md) | Findings |
+| --- | --- |
+| A-01 | 5 |
+| A-02 | 1 |
+| A-03 | 2 |
+| A-07 | 2 |
+
+## Error analysis per case
+
+No deviations from the gold labels.

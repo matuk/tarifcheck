@@ -1,0 +1,36 @@
+{
+ "id": "INT02-34",
+ "focus": "Mehrere Regeln in einem Fall: Menge, Ausschluss und fehlende Seite",
+ "rule_types": [
+  "QUANTITY_SESSION",
+  "NOT_CUMULABLE",
+  "SIDE_MISSING"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 67,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Hausbesuch nach Sturz in der Wohnung. Lange Abklärung, 23 Minuten. Danach Röntgen des Schultergelenks in der Praxis.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 18
+  },
+  {
+   "code": "AA.00.0030",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 1
+  }
+ ]
+}

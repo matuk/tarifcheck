@@ -1,0 +1,30 @@
+{
+ "id": "INT02-04",
+ "focus": "Menge pro Sitzung: Grundkonsultation in zwei Zeilen doppelt erfasst",
+ "rule_types": [
+  "QUANTITY_SESSION"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 37,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Rückenschmerzen. Untersuchung der Lendenwirbelsäule, Instruktion von Übungen. Dauer 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  }
+ ]
+}

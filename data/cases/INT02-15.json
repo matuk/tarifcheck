@@ -1,0 +1,27 @@
+{
+ "id": "INT02-15",
+ "focus": "«Nur kumulierbar mit»: Vorsorgeuntersuchung mit erlaubter kapillärer Blutentnahme",
+ "rule_types": [
+  "ONLY_CUMULABLE",
+  "AGE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 0,
+   "months": 0,
+   "days": 14
+  }
+ },
+ "documentation": "Vorsorgeuntersuchung im 1. Lebensmonat bei einem 14 Tage alten Knaben. Kapilläre Blutentnahme an der Ferse durch die Praxisassistentin.",
+ "services": [
+  {
+   "code": "CG.00.0020",
+   "quantity": 1
+  },
+  {
+   "code": "AK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

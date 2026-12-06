@@ -2,12 +2,12 @@
 
 Analyse von `Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx` (technische Version 1.4c_260402) vom 5. Dezember 2026.
 
-Die Datei enthält TARDOC in der technischen Version **1.4c_260402** mit 1'388 Tarifpositionen. Die Positionstypen sind H (Hauptleistung, 1'042), Z (Zuschlag, 254), R (Wechselzeit, 86) und B (prozentualer Zuschlag, 6). Die Regeln stehen als halbstrukturierter Text in der Spalte «Regeln bezogen auf die Tarifmechanik». Alle 10'703 Regelzeilen lassen sich acht Mustern zuordnen, also deterministisch parsen (Stand Import INT-00, Zahlen aus `import_report.json`).
+Die Datei enthält TARDOC in der technischen Version **1.4c_260402** mit 1'388 Tarifpositionen. Die Positionstypen sind H (Hauptleistung, 1'042), Z (Zuschlag, 254), R (Referenzleistung nach GI-06, 86: Wechselzeiten, aber auch Befundungen wie GG.30.0020) und B (prozentualer Zuschlag, 6). Die Regeln stehen als halbstrukturierter Text in der Spalte «Regeln bezogen auf die Tarifmechanik». Alle 10'703 Regelzeilen lassen sich acht Mustern zuordnen, also deterministisch parsen (Stand Import INT-00, Zahlen aus `import_report.json`).
 
 | Regeltyp | Zeilen | Beispiel aus dem Katalog | In der Demo? |
 | --- | --- | --- | --- |
 | Nicht kumulierbar mit | 4'258 | Nicht kumulierbar mit AA.00.0030 | Ja |
-| Kumulierbar mit | 4'188 | Kumulierbar mit AR.00.0020 Wechselzeit … | Ja, nach Annahme A-01 (siehe `open_questions.md`) |
+| Kumulierbar mit | 4'188 | Kumulierbar mit AR.00.0020 Wechselzeit … | Ja, nach Annahme A-01 (siehe `open_questions.md`): als Erlaubnis, und bei Referenzleistungen als Pflicht, eine der genannten Positionen zu erfassen |
 | Mengenbegrenzung | 1'315 | ≤ 1 Mal pro Sitzung, ≤ 1 Mal pro Seite, ≤ 4 Sitzungen pro 360 Tage | Pro Sitzung, Seite, Hauptleistung: ja (1'093 Zeilen). Pro Tag, N Tage, Probe, Patient und weitere Einheiten: nein (222 Zeilen) |
 | Zuschlag zu | 519 | Zuschlag zu AA.00.0010 | Ja |
 | Seitenangabe Pflicht | 167 | Bei dieser Leistung muss die Seite angegeben werden | Ja |
@@ -34,5 +34,25 @@ Viele Regeln gelten für ganze Kapitel oder Leistungsgruppen («Für alle Tarifp
 ## Hinweis für die Testfälle
 
 Die Folgeposition der Konsultation (AA.00.0020) zählt pro 1 Minute und ist auf höchstens 15-mal pro Sitzung begrenzt, nicht pro 5 Minuten. Die synthetischen Fälle müssen das abbilden.
+
+## Umsetzung in der Regelprüfung (INT-02)
+
+Ein Fall ist eine Sitzung (Entscheid D-12). Die Mengen werden pro Code summiert. Positionen vom Typ B und Regelzeilen ausserhalb der Demo werden nie angewendet.
+
+| Befundtyp | Auslöser | Quelle am Befund | Annahme |
+| --- | --- | --- | --- |
+| `UNKNOWN_CODE` | Code steht weder im TARDOC-Katalog noch im Katalog der ambulanten Pauschalen | Katalogversion | – |
+| `NOT_CUMULABLE` | Zwei erfasste Codes, einer nennt den anderen in «Nicht kumulierbar mit», und keine Erlaubnis einer tieferen Hierarchiestufe hebt das Verbot auf | Regelzeile, GI-15, GI-16 | A-02 bei Gleichstand |
+| `ONLY_CUMULABLE` | Position mit «Nur kumulierbar mit» steht neben einem nicht erlaubten Code | Regelzeile | A-01, A-03 |
+| `REFERENCE_MISSING` | Referenzleistung mit eigener «Kumulierbar mit»-Liste, keine der genannten Positionen erfasst | Regelzeile, GI-06 | A-01 |
+| `SUPPLEMENT_WITHOUT_MAIN` | Zuschlag ohne eine seiner Hauptleistungen | Regelzeile, GI-06 | – (A-04 als Einstellung) |
+| `QUANTITY_SESSION` | Menge über «pro Sitzung» | Regelzeile, GI-15 | – |
+| `QUANTITY_SIDE` | Menge pro dokumentierter Seite über «pro Seite» | Regelzeile, GI-17 | – |
+| `QUANTITY_MAIN_SERVICE` | Menge des Zuschlags über Begrenzung mal Menge der erfassten Hauptleistungen | Regelzeile | – (A-06: nicht bei Typ R) |
+| `SIDE_MISSING` | Seitenangabe verlangt (Regelzeile oder «pro Seite» in der Bezeichnung), aber nicht erfasst | Regelzeile, GI-17 | – |
+| `SEX`, `AGE` | Geschlecht oder Alter der Patientin, des Patienten passt nicht | Regelzeile | A-07 bei `AGE` |
+| `FLAT_RATE_MIX` | Pauschale und TARDOC-Einzelleistungen in derselben Behandlung | Anhang B, Ziff. 6.1 Abs. 1 | – |
+
+Rangfolge bei Verbot gegen Erlaubnis (GI-16): Kapitel, Unterkapitel, dann Position und Leistungsgruppe. Die tiefere Stufe gilt. Bei Gleichstand gilt das Verbot (A-02).
 
 Offene Auslegungsfragen und Annahmen: `docs/open_questions.md`.

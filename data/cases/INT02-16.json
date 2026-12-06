@@ -1,0 +1,30 @@
+{
+ "id": "INT02-16",
+ "focus": "«Nur kumulierbar mit» auf Kapitelebene mit zusammengesetztem Ziel (A-03): Hausarztkonsultation neben Leistung ausserhalb LG-053",
+ "rule_types": [
+  "ONLY_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Hausärztliche Konsultation, 10 Minuten. Zusätzlich präoperative anästhesiologische Evaluation, 15 Minuten.",
+ "services": [
+  {
+   "code": "CA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "CA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "WA.00.0010",
+   "quantity": 15
+  }
+ ]
+}

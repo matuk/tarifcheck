@@ -7,3 +7,11 @@ file = "Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx"
 technical_version = "1.4c_260402"
 url = "https://oaat-otma.ch/fileadmin/redaktion/dokumente/DE/Gesamt-Tarifsystem/Vertraege_und_Anhaenge/Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx"
 sha256 = "df4961dd22e6983f0829dbc556092afdb8f86f129ff17e39ae0ca6bce95af256"
+flat_rates = "1.1c"
+
+# Catalogue of outpatient flat rates (Annex A1). Only codes and titles are imported.
+[flat_rates."1.1c"]
+file = "Anhang_A1_Katalog_der_Ambulanten_Pauschalen_v1.1c.xlsx"
+printed_version = "v1.1c"
+url = "https://oaat-otma.ch/fileadmin/redaktion/dokumente/DE/Gesamt-Tarifsystem/Vertraege_und_Anhaenge/Anhang_A1_Katalog_der_Ambulanten_Pauschalen_v1.1c.xlsx"
+sha256 = "72371deebdbd3b090a5f45b59142933a27f3dbc6e6a45e6eaee36b143ddfea2a"

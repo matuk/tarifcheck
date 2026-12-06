@@ -1,0 +1,22 @@
+{
+ "id": "INT02-05",
+ "focus": "Unbekannter Code: alter TARMED-Code statt TARDOC",
+ "rule_types": [
+  "UNKNOWN_CODE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 62,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Blutdruckkontrolle. Blutdruck 148/92 mmHg, Medikation wird angepasst. Dauer 5 Minuten.",
+ "services": [
+  {
+   "code": "00.0010",
+   "quantity": 1
+  }
+ ]
+}

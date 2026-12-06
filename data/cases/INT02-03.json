@@ -1,0 +1,26 @@
+{
+ "id": "INT02-03",
+ "focus": "Menge pro Sitzung genau an der Grenze: 15 Folgeminuten",
+ "rule_types": [
+  "QUANTITY_SESSION"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Verlaufskonsultation bei Diabetes mellitus Typ 2. Besprechung der Blutzuckerwerte und Anpassung der Medikation. Dauer 20 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 15
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "INT02-28",
+ "focus": "Alter: Kinderuntersuchung bei einem Erwachsenen erfasst",
+ "rule_types": [
+  "AGE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 34,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Umfassende körperliche Untersuchung bei Eintritt in die Sprechstunde. Alle Organsysteme unauffällig.",
+ "services": [
+  {
+   "code": "CG.00.0010",
+   "quantity": 1
+  }
+ ]
+}

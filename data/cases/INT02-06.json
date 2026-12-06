@@ -1,0 +1,27 @@
+{
+ "id": "INT02-06",
+ "focus": "Unbekannter Code: Tippfehler in der letzten Ziffer",
+ "rule_types": [
+  "UNKNOWN_CODE",
+  "SUPPLEMENT_WITHOUT_MAIN"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 29,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Halsschmerzen. Racheninspektion, Schnelltest negativ. Dauer 8 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0021",
+   "quantity": 3
+  }
+ ]
+}

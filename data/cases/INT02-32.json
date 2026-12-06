@@ -1,0 +1,26 @@
+{
+ "id": "INT02-32",
+ "focus": "Pauschale und Einzelleistung in derselben Behandlung",
+ "rule_types": [
+  "FLAT_RATE_MIX"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 74,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Ambulanter Katarakt-Eingriff am rechten Auge. Vor dem Eingriff kurze Konsultation, 5 Minuten.",
+ "services": [
+  {
+   "code": "C02.15C",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  }
+ ]
+}

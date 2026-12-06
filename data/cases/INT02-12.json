@@ -1,0 +1,27 @@
+{
+ "id": "INT02-12",
+ "focus": "Rangfolge GI-16: Kapitelverbot durch Leistungsgruppe aufgehoben, Positionsverbot der Gegenseite bleibt",
+ "rule_types": [
+  "NOT_CUMULABLE",
+  "ONLY_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Telemedizinische hausärztliche Konsultation per Video, 5 Minuten. Dabei Nachbesprechung der Koloskopie vom Vortag, 5 Minuten.",
+ "services": [
+  {
+   "code": "CA.05.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0060",
+   "quantity": 5
+  }
+ ]
+}
