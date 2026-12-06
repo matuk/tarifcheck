@@ -25,7 +25,8 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
-      - run: pip install -e ".[dev]"
+      # mcp: the SAP-style mock is tested through a real stdio round trip
+      - run: pip install -e ".[dev,mcp]"
       - name: Restore the imported catalogue
         id: tariff
         uses: actions/cache@v4

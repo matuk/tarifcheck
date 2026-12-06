@@ -247,3 +247,24 @@ def test_sample_queue_holds_the_current_rule_findings(catalog, flat_rates):
         assert entry.rule_findings == expected, entry.case_id
         assert entry.catalog_version == EXPECTED["technical_version"]
         assert all(catalog.has_code(finding.code) for finding in entry.doc_findings)
+
+
+# --- SAP-style mock (INT-05) ------------------------------------------------------------
+
+
+def test_all_repository_cases_and_their_rule_findings_are_the_same_through_the_mock(
+    catalog, flat_rates
+):
+    pytest.importorskip("mcp")
+    from tarifcheck.sources import SapMockSource, check_tariff_version
+
+    source = SapMockSource(REPO_ROOT / "data" / "cases", DATA_DIR)
+    from_mock = source.load_all()
+    from_files = load_cases(REPO_ROOT / "data" / "cases")
+    assert len(from_mock) == len(from_files) >= 82
+    check_tariff_version(source, EXPECTED["technical_version"])
+    for mock_case, file_case in zip(from_mock, from_files, strict=True):
+        assert mock_case == file_case.model_copy(update={"difficulty": (), "rule_types": ()})
+        assert check_case(mock_case, catalog, flat_rates) == check_case(
+            file_case, catalog, flat_rates
+        )

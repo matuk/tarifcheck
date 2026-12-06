@@ -351,3 +351,37 @@ def test_queue_marks_a_refused_case_and_rejects_an_unknown_case(doc_project, cap
     assert entry.doc_check_error and len(entry.findings) == 1
     assert main([*queue_arguments(common, tmp_path), "--case", "nope"]) == 2
     assert "Unknown cases: ['nope']" in capsys.readouterr().err
+
+
+# --- case source (INT-05) ------------------------------------------------------------------
+
+
+def test_check_and_queue_read_through_the_mock_when_it_is_the_source(project, monkeypatch, capsys):
+    pytest.importorskip("mcp")
+    from tarifcheck.review import load_queue
+
+    common, _, tmp_path = project
+    monkeypatch.setenv("TARIFCHECK_SOURCE", "sap_mock")
+    cases = ["--cases", str(tmp_path / "cases")]
+    assert main([*common, "check", "T-1", *cases]) == 0  # a case ID, not a file
+    findings = json.loads(capsys.readouterr().out)
+    assert [(f["type"], f["code"]) for f in findings] == [("FLAT_RATE_MIX", "Z98.01A")]
+
+    assert main(queue_arguments(common, tmp_path)) == 0
+    assert "Source: sap_mock." in capsys.readouterr().out
+    from_mock = load_queue(tmp_path / "review" / "queue.json")
+    monkeypatch.setenv("TARIFCHECK_SOURCE", "file")
+    assert main(queue_arguments(common, tmp_path)) == 0
+    from_files = load_queue(tmp_path / "review" / "queue.json")
+    assert [e.findings for e in from_mock.entries] == [e.findings for e in from_files.entries]
+
+    monkeypatch.setenv("TARIFCHECK_SOURCE", "sap_mock")
+    assert main([*common, "check", "nope", *cases]) == 2
+    assert "Unknown case 'nope'" in capsys.readouterr().err
+
+
+def test_an_unknown_source_is_reported(project, monkeypatch, capsys):
+    common, _, tmp_path = project
+    monkeypatch.setenv("TARIFCHECK_SOURCE", "excel")
+    assert main(queue_arguments(common, tmp_path)) == 2
+    assert "Unknown $TARIFCHECK_SOURCE 'excel'" in capsys.readouterr().err

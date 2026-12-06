@@ -38,6 +38,7 @@ from tarifcheck.review import (
     save_queue,
     summarize,
 )
+from tarifcheck.sources import SOURCE_FILE, SOURCE_SAP_MOCK, source_name
 
 ENV_QUEUE = "TARIFCHECK_QUEUE"
 ENV_SAMPLE_QUEUE = "TARIFCHECK_SAMPLE_QUEUE"
@@ -54,6 +55,7 @@ DECISION_LABELS = {CONFIRMED: "Bestätigt", REJECTED: "Verworfen", None: "Offen"
 SIDE_LABELS = {"L": "links", "R": "rechts", None: "-"}
 NOT_CHECKED = "nicht geprüft"
 TABLE_GENERATION = "table_generation"
+SOURCE_LABELS = {SOURCE_FILE: "Dateien", SOURCE_SAP_MOCK: "SAP-Mock (MCP, synthetische Daten)"}
 CASE_COLUMN = "Fall"
 
 
@@ -103,6 +105,20 @@ def _sample_notice(queue: Queue) -> str:
     return (
         f"Beispiel-Queue aus dem Repository{when}: Regelprüfung{doc}. "
         "Eigene Prüfung: python -m tarifcheck queue [--with-claude]"
+    )
+
+
+def _load_cases(source: str, directory: Path, data_dir: Path, catalog_version: str) -> list[Case]:
+    """Files are read on every run. The mock is read once: each read starts a server."""
+    if source == SOURCE_FILE:
+        return load_review_cases(directory, data_dir=data_dir, catalog_version=catalog_version)
+    return _load_cases_once(source, str(directory), str(data_dir), catalog_version)
+
+
+@st.cache_resource
+def _load_cases_once(source: str, directory: str, data_dir: str, catalog_version: str):
+    return load_review_cases(
+        Path(directory), data_dir=Path(data_dir), catalog_version=catalog_version
     )
 
 
@@ -313,7 +329,11 @@ def main() -> None:
     st.caption(NOTICE)
 
     catalog, flat_rates = _tariff(str(_path(ENV_DATA_DIR, DEFAULT_DATA_DIR)))
-    cases = {case.id: case for case in load_review_cases(_path(ENV_CASES, DEFAULT_CASES_DIR))}
+    data_dir = _path(ENV_DATA_DIR, DEFAULT_DATA_DIR)
+    loaded = _load_cases(
+        source_name(), _path(ENV_CASES, DEFAULT_CASES_DIR), data_dir, catalog.meta.technical_version
+    )
+    cases = {case.id: case for case in loaded}
     log = AuditLog(_path(ENV_AUDIT, DEFAULT_AUDIT_PATH))
     sample_path = _path(ENV_SAMPLE_QUEUE, SAMPLE_QUEUE_PATH)
     queue, queue_path = _load_or_build_queue(
@@ -337,6 +357,7 @@ def main() -> None:
 
     options = [CASE_LIST, *(entry.case_id for entry in queue.entries)]
     view = st.sidebar.selectbox("Ansicht", options, key="view")
+    st.sidebar.caption(f"Quelle: {SOURCE_LABELS[source_name()]}")
     st.sidebar.caption(f"Queue: {queue_path}")
     st.sidebar.caption(f"Audit-Log: {log.path}")
     if view == CASE_LIST:
