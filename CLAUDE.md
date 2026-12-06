@@ -102,6 +102,7 @@ src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate,
 src/sap_mock_mcp/           MCP server: list_cases, get_case, get_service_items (read-only)
 app/                        Streamlit review app (reads the queue, writes only the audit log)
 review/queue.json           review queue (generated, in .gitignore)
+data/review/sample_queue.json  committed sample queue for the app (D-34); regenerate after case or prompt changes
 audit/audit.jsonl           append-only audit log (generated, in .gitignore)
 tests/
 docs/                       PRD, architecture, ADRs

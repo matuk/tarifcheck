@@ -37,6 +37,7 @@ def app_env(tmp_path, workbook_path, monkeypatch):
     monkeypatch.setenv("TARIFCHECK_DATA_DIR", str(data_dir))
     monkeypatch.setenv("TARIFCHECK_CASES", str(cases))
     monkeypatch.setenv("TARIFCHECK_QUEUE", str(tmp_path / "review" / "queue.json"))
+    monkeypatch.setenv("TARIFCHECK_SAMPLE_QUEUE", str(tmp_path / "sample" / "queue.json"))
     monkeypatch.setenv("TARIFCHECK_AUDIT", str(tmp_path / "audit" / "audit.jsonl"))
     return tmp_path
 
@@ -138,3 +139,21 @@ def test_a_click_on_the_case_column_opens_that_case(app_env):
     assert click((1, "Thema")) is None  # only the case column opens a case
     assert click((1, "Fall")) == "T-2"
     assert click() == "T-2"  # deselecting changes nothing
+
+
+def test_without_a_local_queue_the_committed_sample_is_shown(app_env):
+    from tarifcheck.cli import load_tariff
+    from tarifcheck.review import build_queue, load_review_cases, save_queue
+
+    catalog, flat_rates = load_tariff(None, app_env / "tariff")
+    cases = load_review_cases(app_env / "cases")
+    save_queue(build_queue(cases, catalog, flat_rates), app_env / "sample" / "queue.json")
+
+    app = start_app()
+    assert not app.exception
+    assert "Beispiel-Queue aus dem Repository" in texts(app)
+    assert "noch keine Review-Queue" not in texts(app)
+    assert len(app.dataframe[0].value) == 2
+    assert not (app_env / "review" / "queue.json").exists()  # the sample is not copied
+    start_app()
+    assert [line["event"] for line in audit_lines(app_env)] == ["finding_queued"]  # logged once

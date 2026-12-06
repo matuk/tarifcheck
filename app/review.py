@@ -25,6 +25,7 @@ from tarifcheck.review import (
     DEFAULT_AUDIT_PATH,
     DEFAULT_QUEUE_PATH,
     REJECTED,
+    SAMPLE_QUEUE_PATH,
     AuditLog,
     Queue,
     QueueEntry,
@@ -39,6 +40,7 @@ from tarifcheck.review import (
 )
 
 ENV_QUEUE = "TARIFCHECK_QUEUE"
+ENV_SAMPLE_QUEUE = "TARIFCHECK_SAMPLE_QUEUE"
 ENV_AUDIT = "TARIFCHECK_AUDIT"
 ENV_CASES = "TARIFCHECK_CASES"
 ENV_DATA_DIR = "TARIFCHECK_DATA_DIR"
@@ -67,15 +69,41 @@ def _tariff(data_dir: str) -> tuple[Catalog, FlatRateCatalog | None]:
     return load_tariff(None, Path(data_dir))
 
 
-def _load_or_build_queue(path: Path, cases: list[Case], catalog, flat_rates, log) -> Queue:
-    """Without a queue the app builds one from the rule check, so one command starts it."""
+def _load_or_build_queue(
+    path: Path, sample: Path, cases: list[Case], catalog, flat_rates, log
+) -> tuple[Queue, Path]:
+    """The local queue, else the committed sample, else a new one from the rule check.
+
+    One command starts the app in every case. Returns the queue and the file it is from.
+    """
     if path.is_file():
-        return load_queue(path)
+        return load_queue(path), path
+    if sample.is_file():
+        queue = load_queue(sample)
+        log.record_queue(queue)  # logs each finding once, however often the app starts
+        return queue, sample
     queue = build_queue(cases, catalog, flat_rates)
     save_queue(queue, path)
     log.record_queue(queue)
     st.session_state["queue_built"] = True
-    return queue
+    return queue, path
+
+
+def _sample_notice(queue: Queue) -> str:
+    checks = sorted(
+        {
+            f"{e.doc_check.model}, Prompt {e.doc_check.prompt_version}"
+            for e in queue.entries
+            if e.doc_check
+        }
+    )
+    dates = sorted({entry.checked_at[:10] for entry in queue.entries})
+    doc = f" und Dokumentationsprüfung ({'; '.join(checks)})" if checks else ""
+    when = f" vom {dates[-1]}" if dates else ""
+    return (
+        f"Beispiel-Queue aus dem Repository{when}: Regelprüfung{doc}. "
+        "Eigene Prüfung: python -m tarifcheck queue [--with-claude]"
+    )
 
 
 def _title(code: str, catalog: Catalog, flat_rates: FlatRateCatalog | None) -> str:
@@ -287,9 +315,18 @@ def main() -> None:
     catalog, flat_rates = _tariff(str(_path(ENV_DATA_DIR, DEFAULT_DATA_DIR)))
     cases = {case.id: case for case in load_review_cases(_path(ENV_CASES, DEFAULT_CASES_DIR))}
     log = AuditLog(_path(ENV_AUDIT, DEFAULT_AUDIT_PATH))
-    queue_path = _path(ENV_QUEUE, DEFAULT_QUEUE_PATH)
-    queue = _load_or_build_queue(queue_path, list(cases.values()), catalog, flat_rates, log)
-    if st.session_state.get("queue_built"):
+    sample_path = _path(ENV_SAMPLE_QUEUE, SAMPLE_QUEUE_PATH)
+    queue, queue_path = _load_or_build_queue(
+        _path(ENV_QUEUE, DEFAULT_QUEUE_PATH),
+        sample_path,
+        list(cases.values()),
+        catalog,
+        flat_rates,
+        log,
+    )
+    if queue_path == sample_path:
+        st.info(_sample_notice(queue))
+    elif st.session_state.get("queue_built"):
         st.info(
             "Es gab noch keine Review-Queue. Sie wurde mit der Regelprüfung erstellt; "
             "die Dokumentationsprüfung startet mit: python -m tarifcheck queue --with-claude"

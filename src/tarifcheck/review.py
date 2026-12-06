@@ -24,6 +24,9 @@ from tarifcheck.rules import check_case
 
 DEFAULT_QUEUE_PATH = Path("review/queue.json")
 DEFAULT_AUDIT_PATH = Path("audit/audit.jsonl")
+# Committed queue of all repository cases, shown by the app until a local queue exists
+# (decision D-34). Refresh it with `queue --with-claude --queue data/review/sample_queue.json`.
+SAMPLE_QUEUE_PATH = Path("data/review/sample_queue.json")
 REVIEWER = "demo"  # no login in the demo (intents/INT-04.md, non-goals)
 FINDING_ID_LENGTH = 12
 

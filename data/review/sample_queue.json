@@ -1,0 +1,2885 @@
+{
+ "entries": [
+  {
+   "case_id": "INT01-01",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:09+00:00"
+  },
+  {
+   "case_id": "INT01-02",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:11+00:00"
+  },
+  {
+   "case_id": "INT01-03",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:12+00:00"
+  },
+  {
+   "case_id": "INT01-04",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:14+00:00"
+  },
+  {
+   "case_id": "INT01-05",
+   "findings": [
+    {
+     "case_id": "INT01-05",
+     "type": "MISSING",
+     "code": "TK.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Ruhe-EKG geschrieben und beurteilt",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0010 «Elektrokardiogramm (EKG)» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:16+00:00"
+  },
+  {
+   "case_id": "INT01-06",
+   "findings": [
+    {
+     "case_id": "INT01-06",
+     "type": "MISSING",
+     "code": "TG.05.0030",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Kleine Lungenfunktionsprüfung (kleine Spirometrie) in der Sprechstunde durchgeführt",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TG.05.0030 «Kleine Spirometrie» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:17+00:00"
+  },
+  {
+   "case_id": "INT01-07",
+   "findings": [
+    {
+     "case_id": "INT01-07",
+     "type": "MISSING",
+     "code": "GK.05.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Sono des ganzen Abdomens durchgeführt",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GK.05.0010 «Sonografie, Untersuchung ganzes Abdomen» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:19+00:00"
+  },
+  {
+   "case_id": "INT01-08",
+   "findings": [
+    {
+     "case_id": "INT01-08",
+     "type": "MISSING",
+     "code": "GG.00.0430",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Röntgen Knie rechts in zwei Ebenen (2 Aufnahmen)",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0430 «+ Röntgen Knie, jede weitere Aufnahme, pro Seite» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:21+00:00"
+  },
+  {
+   "case_id": "INT01-09",
+   "findings": [
+    {
+     "case_id": "INT01-09",
+     "type": "MISSING",
+     "code": "AK.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Venöse Blutentnhame durch die MPA",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AK.00.0020 «Nichtärztliche Blutentnahme (venös)» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:23+00:00"
+  },
+  {
+   "case_id": "INT01-10",
+   "findings": [
+    {
+     "case_id": "INT01-10",
+     "type": "MISSING",
+     "code": "MK.15.0050",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Wundversorgung mit Naht über die ganze Länge von 3 cm",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "MK.15.0050 «+ Wundversorgung ohne Einbezug komplexer Strukturen, jeder weitere 1 cm» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-10",
+     "type": "MISSING",
+     "code": "AA.20.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Lokalanästhesie durch den behandelnden Arzt an einer Lokalisation",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.20.0010 «Lokalanästhesie durch den Nichtanästhesisten (Operateur), pro Lokalisation» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:26+00:00"
+  },
+  {
+   "case_id": "INT01-11",
+   "findings": [
+    {
+     "case_id": "INT01-11",
+     "type": "QUANTITY",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dauer der Konsultation 12 Minuten.",
+     "billed_quantity": 10,
+     "documented_quantity": 7,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.»: Menge 10 erfasst, laut Dokumentation 7.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-11",
+     "type": "MISSING",
+     "code": "AG.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Intraartikuläre Injektion in das rechte Kniegelenk durchgeführt.",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AG.00.0010 «Gelenkpunktion (inkl. Ganglion, Gelenkzyste, Bursa), erstes Gelenk» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:28+00:00"
+  },
+  {
+   "case_id": "INT01-12",
+   "findings": [
+    {
+     "case_id": "INT01-12",
+     "type": "UNSUPPORTED",
+     "code": "TK.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0010 «Elektrokardiogramm (EKG)» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:30+00:00"
+  },
+  {
+   "case_id": "INT01-13",
+   "findings": [
+    {
+     "case_id": "INT01-13",
+     "type": "UNSUPPORTED",
+     "code": "GG.00.0160",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Auf ein Röntgen des Thorax wurde verzichtet.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0160 «Röntgen Thorax und/oder Rippen, inkl. Sternum, erste Aufnahme» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:32+00:00"
+  },
+  {
+   "case_id": "INT01-14",
+   "findings": [
+    {
+     "case_id": "INT01-14",
+     "type": "QUANTITY",
+     "code": "TK.00.0050",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "EKG-Rhythmusstreifen über 5 Minuten aufgezeichnet",
+     "billed_quantity": 2,
+     "documented_quantity": 5,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0050 «EKG-Rhythmusstreifen, pro 1 Min.»: Menge 2 erfasst, laut Dokumentation 5.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-14",
+     "type": "UNSUPPORTED",
+     "code": "TG.05.0030",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Die kleine Spirometrie wird beim nächsten Termin durchgeführt.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TG.05.0030 «Kleine Spirometrie» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:34+00:00"
+  },
+  {
+   "case_id": "INT01-15",
+   "findings": [
+    {
+     "case_id": "INT01-15",
+     "type": "UNSUPPORTED",
+     "code": "AK.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Die venöse Blutentnahme hat der Patient abgelehnt.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AK.00.0020 «Nichtärztliche Blutentnahme (venös)» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:36+00:00"
+  },
+  {
+   "case_id": "INT01-16",
+   "findings": [
+    {
+     "case_id": "INT01-16",
+     "type": "UNSUPPORTED",
+     "code": "GG.00.0470",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "nur eine Aufnahme (ap)",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0470 «+ Röntgen oberes Sprunggelenk (OSG), jede weitere Aufnahme, pro Seite» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:38+00:00"
+  },
+  {
+   "case_id": "INT01-17",
+   "findings": [
+    {
+     "case_id": "INT01-17",
+     "type": "UNSUPPORTED",
+     "code": "GG.00.0340",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Die Hand selbst wurde nicht geröntgt.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0340 «Röntgen Hand, erste Aufnahme, pro Seite» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-17",
+     "type": "UNSUPPORTED",
+     "code": "GG.00.0350",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Die Hand selbst wurde nicht geröntgt.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0350 «+ Röntgen Hand, jede weitere Aufnahme, pro Seite» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-17",
+     "type": "MISSING",
+     "code": "GG.00.0320",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Röntgen Handgelenk links in zwei Ebenen (2 Aufnahmen)",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0320 «Röntgen Handgelenk, erste Aufnahme, pro Seite» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-17",
+     "type": "MISSING",
+     "code": "GG.00.0330",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Röntgen Handgelenk links in zwei Ebenen (2 Aufnahmen)",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0330 «+ Röntgen Handgelenk, jede weitere Aufnahme, pro Seite» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:40+00:00"
+  },
+  {
+   "case_id": "INT01-18",
+   "findings": [
+    {
+     "case_id": "INT01-18",
+     "type": "UNSUPPORTED",
+     "code": "AA.05.0060",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "keine körperliche Untersuchung",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.05.0060 «Untersuchung: Abdomen» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT01-18",
+     "type": "UNSUPPORTED",
+     "code": "TK.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0010 «Elektrokardiogramm (EKG)» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:42+00:00"
+  },
+  {
+   "case_id": "INT01-19",
+   "findings": [
+    {
+     "case_id": "INT01-19",
+     "type": "QUANTITY",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dauer der Konsultation 20 Minuten",
+     "billed_quantity": 10,
+     "documented_quantity": 15,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.»: Menge 10 erfasst, laut Dokumentation 15.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:44+00:00"
+  },
+  {
+   "case_id": "INT01-20",
+   "findings": [
+    {
+     "case_id": "INT01-20",
+     "type": "QUANTITY",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dauer der Konsultation 10 Minuten",
+     "billed_quantity": 15,
+     "documented_quantity": 5,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.»: Menge 15 erfasst, laut Dokumentation 5.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:46+00:00"
+  },
+  {
+   "case_id": "INT01-21",
+   "findings": [
+    {
+     "case_id": "INT01-21",
+     "type": "QUANTITY",
+     "code": "GG.00.0110",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "3 Aufnahmen (ap, seitlich und eine Schrägaufnahme)",
+     "billed_quantity": 1,
+     "documented_quantity": 2,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0110 «+ Röntgen Lendenwirbelsäule (LWS), jede weitere Aufnahme»: Menge 1 erfasst, laut Dokumentation 2.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:47+00:00"
+  },
+  {
+   "case_id": "INT01-22",
+   "findings": [
+    {
+     "case_id": "INT01-22",
+     "type": "QUANTITY",
+     "code": "MK.15.0050",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Wundversorgung mit Naht über die ganze Länge von 4 cm",
+     "billed_quantity": 1,
+     "documented_quantity": 3,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "MK.15.0050 «+ Wundversorgung ohne Einbezug komplexer Strukturen, jeder weitere 1 cm»: Menge 1 erfasst, laut Dokumentation 3.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:49+00:00"
+  },
+  {
+   "case_id": "INT01-23",
+   "findings": [
+    {
+     "case_id": "INT01-23",
+     "type": "QUANTITY",
+     "code": "AK.00.0080",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Wundtoilette und Verbandswechsel durch die MPA, Dauer 8 Minuten",
+     "billed_quantity": 4,
+     "documented_quantity": 8,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AK.00.0080 «Nichtärztliche Wundtoilette und Verbandswechsel, pro 1 Min.»: Menge 4 erfasst, laut Dokumentation 8.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:51+00:00"
+  },
+  {
+   "case_id": "INT01-24",
+   "findings": [
+    {
+     "case_id": "INT01-24",
+     "type": "QUANTITY",
+     "code": "AA.25.0030",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Zeitaufwand 12 Min.",
+     "billed_quantity": 20,
+     "documented_quantity": 12,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.25.0030 «Erstellung eines ärztlichen Berichts zuhanden des Versicherers, pro 1 Min.»: Menge 20 erfasst, laut Dokumentation 12.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:52+00:00"
+  },
+  {
+   "case_id": "INT02-01",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:54+00:00"
+  },
+  {
+   "case_id": "INT02-02",
+   "findings": [
+    {
+     "case_id": "INT02-02",
+     "type": "QUANTITY_SESSION",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": "AA.00.0020/1",
+     "rule_text": "<= 15 Mal pro Sitzung",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0020, Zeile 1",
+      "GI-15"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0020 ist 16-mal erfasst, erlaubt ist <= 15 Mal pro Sitzung.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:55+00:00"
+  },
+  {
+   "case_id": "INT02-03",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:20:59+00:00"
+  },
+  {
+   "case_id": "INT02-04",
+   "findings": [
+    {
+     "case_id": "INT02-04",
+     "type": "QUANTITY_SESSION",
+     "code": "AA.00.0010",
+     "related_codes": [],
+     "rule_id": "AA.00.0010/1",
+     "rule_text": "<= 1 Mal pro Sitzung",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0010, Zeile 1",
+      "GI-15"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0010 ist 2-mal erfasst, erlaubt ist <= 1 Mal pro Sitzung.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:01+00:00"
+  },
+  {
+   "case_id": "INT02-05",
+   "findings": [
+    {
+     "case_id": "INT02-05",
+     "type": "UNKNOWN_CODE",
+     "code": "00.0010",
+     "related_codes": [],
+     "rule_id": "tarifcheck/unknown_code",
+     "rule_text": null,
+     "sources": [
+      "Katalog TARDOC 1.4c_260402, Blatt Tarifpositionen"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Der Code 00.0010 ist im TARDOC-Katalog 1.4c_260402 nicht enthalten.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:02+00:00"
+  },
+  {
+   "case_id": "INT02-06",
+   "findings": [
+    {
+     "case_id": "INT02-06",
+     "type": "UNKNOWN_CODE",
+     "code": "AA.00.0021",
+     "related_codes": [],
+     "rule_id": "tarifcheck/unknown_code",
+     "rule_text": null,
+     "sources": [
+      "Katalog TARDOC 1.4c_260402, Blatt Tarifpositionen"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Der Code AA.00.0021 ist im TARDOC-Katalog 1.4c_260402 nicht enthalten.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-06",
+     "type": "MISSING",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dauer 8 Minuten",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {
+    "code_not_in_catalogue": 1
+   },
+   "checked_at": "2026-12-06T21:21:06+00:00"
+  },
+  {
+   "case_id": "INT02-07",
+   "findings": [
+    {
+     "case_id": "INT02-07",
+     "type": "NOT_CUMULABLE",
+     "code": "AA.00.0010",
+     "related_codes": [
+      "AA.00.0030"
+     ],
+     "rule_id": "AA.00.0010/2",
+     "rule_text": "Nicht kumulierbar mit AA.00.0030 Besuch, erste 5 Min.",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0010, Zeile 2",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0010 ist in derselben Sitzung nicht kumulierbar mit AA.00.0030.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-07",
+     "type": "UNSUPPORTED",
+     "code": "AA.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Hausbesuch bei der Patientin wegen Schwindel.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0010 «Ärztliche Konsultation, erste 5 Min.» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:09+00:00"
+  },
+  {
+   "case_id": "INT02-08",
+   "findings": [
+    {
+     "case_id": "INT02-08",
+     "type": "NOT_CUMULABLE",
+     "code": "AA.00.0010",
+     "related_codes": [
+      "WA.00.0010"
+     ],
+     "rule_id": "AA.00.0010/13",
+     "rule_text": "Für alle Tarifpositionen des (Unter-) Kapitels AA gilt: Nicht kumulierbar mit WA.00.0010 Präoperative anästhesiologische Evaluation, pro 1 Min.",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0010, Zeile 13",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0010 ist in derselben Sitzung nicht kumulierbar mit WA.00.0010.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:10+00:00"
+  },
+  {
+   "case_id": "INT02-09",
+   "findings": [
+    {
+     "case_id": "INT02-09",
+     "type": "NOT_CUMULABLE",
+     "code": "AA.00.0010",
+     "related_codes": [
+      "EA.00.0010"
+     ],
+     "rule_id": "AA.00.0010/8",
+     "rule_text": "Nicht kumulierbar mit EA Psychiatrie",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0010, Zeile 8",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0010 ist in derselben Sitzung nicht kumulierbar mit EA.00.0010.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-09",
+     "type": "UNSUPPORTED",
+     "code": "AA.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0010 «Ärztliche Konsultation, erste 5 Min.» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:11+00:00"
+  },
+  {
+   "case_id": "INT02-10",
+   "findings": [
+    {
+     "case_id": "INT02-10",
+     "type": "NOT_CUMULABLE",
+     "code": "AA.15.0010",
+     "related_codes": [
+      "CG.15.0010"
+     ],
+     "rule_id": "AA.15.0010/19",
+     "rule_text": "Für alle Tarifpositionen der Leistungsgruppe LG-002 gilt: Nicht kumulierbar mit CG.15.0010 Zuschlag für Leistungen bei Kindern bis 12 Jahren",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.15.0010, Zeile 19",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.15.0010 ist in derselben Sitzung nicht kumulierbar mit CG.15.0010.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-10",
+     "type": "MISSING",
+     "code": "AA.05.0060",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Untersuchung des Abdomens",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.05.0060 «Untersuchung: Abdomen» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:14+00:00"
+  },
+  {
+   "case_id": "INT02-11",
+   "findings": [
+    {
+     "case_id": "INT02-11",
+     "type": "ONLY_CUMULABLE",
+     "code": "CG.00.0020",
+     "related_codes": [
+      "CG.00.0130"
+     ],
+     "rule_id": "CG.00.0020/3",
+     "rule_text": "Nur kumulierbar mit AK.00.0010 Nichtärztliche Blutentnahme (kapillär)",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CG.00.0020, Zeile 3",
+      "GI-15"
+     ],
+     "assumptions": [
+      "A-01"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CG.00.0020 ist nur mit bestimmten Leistungen kumulierbar, nicht mit CG.00.0130.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-11",
+     "type": "NOT_CUMULABLE",
+     "code": "CG.00.0130",
+     "related_codes": [
+      "CG.00.0020"
+     ],
+     "rule_id": "CG.00.0130/6",
+     "rule_text": "Nicht kumulierbar mit CG.00.0020 Vorsorgeuntersuchung im 1. Monat",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CG.00.0130, Zeile 6",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CG.00.0130 ist in derselben Sitzung nicht kumulierbar mit CG.00.0020.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:15+00:00"
+  },
+  {
+   "case_id": "INT02-12",
+   "findings": [
+    {
+     "case_id": "INT02-12",
+     "type": "NOT_CUMULABLE",
+     "code": "CA.05.0010",
+     "related_codes": [
+      "AA.00.0060"
+     ],
+     "rule_id": "CA.05.0010/2",
+     "rule_text": "Nicht kumulierbar mit AA.00 Ärztliche allgemeine Grundleistungen",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CA.05.0010, Zeile 2",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CA.05.0010 ist in derselben Sitzung nicht kumulierbar mit AA.00.0060.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:17+00:00"
+  },
+  {
+   "case_id": "INT02-13",
+   "findings": [
+    {
+     "case_id": "INT02-13",
+     "type": "NOT_CUMULABLE",
+     "code": "CA.10.0010",
+     "related_codes": [
+      "CG.15.0010"
+     ],
+     "rule_id": "CA.10.0010/8",
+     "rule_text": "Für alle Tarifpositionen des (Unter-) Kapitels CA.10 gilt: Nicht kumulierbar mit CG.15.0010 Zuschlag für Leistungen bei Kindern bis 12 Jahren",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CA.10.0010, Zeile 8",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [
+      "A-02"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CA.10.0010 ist in derselben Sitzung nicht kumulierbar mit CG.15.0010.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:18+00:00"
+  },
+  {
+   "case_id": "INT02-14",
+   "findings": [
+    {
+     "case_id": "INT02-14",
+     "type": "ONLY_CUMULABLE",
+     "code": "CG.00.0020",
+     "related_codes": [
+      "AA.00.0010"
+     ],
+     "rule_id": "CG.00.0020/3",
+     "rule_text": "Nur kumulierbar mit AK.00.0010 Nichtärztliche Blutentnahme (kapillär)",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CG.00.0020, Zeile 3",
+      "GI-15"
+     ],
+     "assumptions": [
+      "A-01"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CG.00.0020 ist nur mit bestimmten Leistungen kumulierbar, nicht mit AA.00.0010.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:20+00:00"
+  },
+  {
+   "case_id": "INT02-15",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:21+00:00"
+  },
+  {
+   "case_id": "INT02-16",
+   "findings": [
+    {
+     "case_id": "INT02-16",
+     "type": "ONLY_CUMULABLE",
+     "code": "CA.00.0010",
+     "related_codes": [
+      "WA.00.0010"
+     ],
+     "rule_id": "CA.00.0010/8",
+     "rule_text": "Für alle Tarifpositionen des (Unter-) Kapitels CA.00 gilt: Nur kumulierbar mit LG-053 Positionen, kumulierbar mit hausärztlichen Leistungen aus den Kapiteln [CA.00], [CA.05], [CA.10]",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CA.00.0010, Zeile 8",
+      "GI-15"
+     ],
+     "assumptions": [
+      "A-01",
+      "A-03"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CA.00.0010 ist nur mit bestimmten Leistungen kumulierbar, nicht mit WA.00.0010.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-16",
+     "type": "ONLY_CUMULABLE",
+     "code": "CA.00.0020",
+     "related_codes": [
+      "WA.00.0010"
+     ],
+     "rule_id": "CA.00.0020/4",
+     "rule_text": "Für alle Tarifpositionen des (Unter-) Kapitels CA.00 gilt: Nur kumulierbar mit LG-053 Positionen, kumulierbar mit hausärztlichen Leistungen aus den Kapiteln [CA.00], [CA.05], [CA.10]",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CA.00.0020, Zeile 4",
+      "GI-15"
+     ],
+     "assumptions": [
+      "A-01",
+      "A-03"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CA.00.0020 ist nur mit bestimmten Leistungen kumulierbar, nicht mit WA.00.0010.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:22+00:00"
+  },
+  {
+   "case_id": "INT02-17",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:23+00:00"
+  },
+  {
+   "case_id": "INT02-18",
+   "findings": [
+    {
+     "case_id": "INT02-18",
+     "type": "REFERENCE_MISSING",
+     "code": "AR.00.0020",
+     "related_codes": [],
+     "rule_id": "AR.00.0020/2",
+     "rule_text": "Kumulierbar mit AA.20.0010 Lokalanästhesie durch den Nichtanästhesisten (Operateur), pro Lokalisation",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AR.00.0020, Zeile 2",
+      "GI-06"
+     ],
+     "assumptions": [
+      "A-01"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Die Referenzleistung AR.00.0020 ist ohne eine der Leistungen erfasst, mit denen sie laut Katalog kumulierbar ist.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:25+00:00"
+  },
+  {
+   "case_id": "INT02-19",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:26+00:00"
+  },
+  {
+   "case_id": "INT02-20",
+   "findings": [
+    {
+     "case_id": "INT02-20",
+     "type": "SUPPLEMENT_WITHOUT_MAIN",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": "AA.00.0020/2",
+     "rule_text": "Zuschlag zu AA.00.0010 Ärztliche Konsultation, erste 5 Min.",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0020, Zeile 2",
+      "GI-06"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Der Zuschlag AA.00.0020 ist ohne Hauptleistung erfasst (verlangt: AA.00.0010).",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-20",
+     "type": "UNSUPPORTED",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Gespräch 5 Minuten",
+     "billed_quantity": 5,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:28+00:00"
+  },
+  {
+   "case_id": "INT02-21",
+   "findings": [
+    {
+     "case_id": "INT02-21",
+     "type": "SIDE_MISSING",
+     "code": "GG.00.0240",
+     "related_codes": [],
+     "rule_id": "GG.00.0240/2",
+     "rule_text": "Bei dieser Leistung muss die Seite angegeben werden.",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», GG.00.0240, Zeile 2",
+      "GI-17"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Bei GG.00.0240 muss die Seite angegeben werden, sie fehlt.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:29+00:00"
+  },
+  {
+   "case_id": "INT02-22",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:31+00:00"
+  },
+  {
+   "case_id": "INT02-23",
+   "findings": [
+    {
+     "case_id": "INT02-23",
+     "type": "QUANTITY_SIDE",
+     "code": "GG.00.0240",
+     "related_codes": [],
+     "rule_id": "GG.00.0240/3",
+     "rule_text": "<= 1 Mal pro Seite",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», GG.00.0240, Zeile 3",
+      "GI-17"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "GG.00.0240 ist zu oft erfasst (Seite L: 2-mal), erlaubt ist <= 1 Mal pro Seite.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-23",
+     "type": "QUANTITY",
+     "code": "GG.00.0240",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "zwei Aufnahmen",
+     "billed_quantity": 2,
+     "documented_quantity": 1,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0240 «Röntgen Schultergelenk/Scapula/AC-Gelenk, erste Aufnahme, pro Seite»: Menge 2 erfasst, laut Dokumentation 1.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-23",
+     "type": "MISSING",
+     "code": "GG.00.0250",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "zwei Aufnahmen",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0250 «+ Röntgen Schultergelenk/Scapula/AC-Gelenk, jede weitere Aufnahme, pro Seite» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:32+00:00"
+  },
+  {
+   "case_id": "INT02-24",
+   "findings": [
+    {
+     "case_id": "INT02-24",
+     "type": "QUANTITY_MAIN_SERVICE",
+     "code": "MK.20.0100",
+     "related_codes": [
+      "MK.20.0090"
+     ],
+     "rule_id": "MK.20.0100/1",
+     "rule_text": "<= 1 Mal pro Hauptleistung",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», MK.20.0100, Zeile 1"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "MK.20.0100 ist 2-mal erfasst bei 1 Hauptleistung(en) (MK.20.0090), erlaubt ist <= 1 Mal pro Hauptleistung.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:34+00:00"
+  },
+  {
+   "case_id": "INT02-25",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:35+00:00"
+  },
+  {
+   "case_id": "INT02-26",
+   "findings": [
+    {
+     "case_id": "INT02-26",
+     "type": "SEX",
+     "code": "KD.05.0050",
+     "related_codes": [],
+     "rule_id": "KD.05.0050/2",
+     "rule_text": "weiblich",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», KD.05.0050, Zeile 2"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "KD.05.0050 ist nur für das Geschlecht «weiblich» vorgesehen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:36+00:00"
+  },
+  {
+   "case_id": "INT02-27",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:38+00:00"
+  },
+  {
+   "case_id": "INT02-28",
+   "findings": [
+    {
+     "case_id": "INT02-28",
+     "type": "AGE",
+     "code": "CG.00.0010",
+     "related_codes": [],
+     "rule_id": "CG.00.0010/1",
+     "rule_text": "<= 16 Jahre (+0 Tage)",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CG.00.0010, Zeile 1"
+     ],
+     "assumptions": [
+      "A-07"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CG.00.0010 verlangt das Alter «<= 16 Jahre (+0 Tage)», erfasst sind 34 Jahre, 0 Monate, 0 Tage.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:39+00:00"
+  },
+  {
+   "case_id": "INT02-29",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:41+00:00"
+  },
+  {
+   "case_id": "INT02-30",
+   "findings": [
+    {
+     "case_id": "INT02-30",
+     "type": "AGE",
+     "code": "CG.00.0030",
+     "related_codes": [],
+     "rule_id": "CG.00.0030/3",
+     "rule_text": "< 2 Monate (+30 Tage)",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», CG.00.0030, Zeile 3"
+     ],
+     "assumptions": [
+      "A-07"
+     ],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "CG.00.0030 verlangt das Alter «< 2 Monate (+30 Tage)», erfasst sind 0 Jahre, 6 Monate, 0 Tage.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-30",
+     "type": "UNSUPPORTED",
+     "code": "CG.00.0030",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "sechs Monate alten Mädchen",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "CG.00.0030 «Vorsorgeuntersuchung im 2. Monat» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-30",
+     "type": "MISSING",
+     "code": "CG.00.0050",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Vorsorgeuntersuchung bei einem sechs Monate alten Mädchen",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "CG.00.0050 «Vorsorgeuntersuchung im 6. Monat» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:43+00:00"
+  },
+  {
+   "case_id": "INT02-31",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:44+00:00"
+  },
+  {
+   "case_id": "INT02-32",
+   "findings": [
+    {
+     "case_id": "INT02-32",
+     "type": "FLAT_RATE_MIX",
+     "code": "C02.15C",
+     "related_codes": [
+      "AA.00.0010"
+     ],
+     "rule_id": "tarifcheck/flat_rate_mix",
+     "rule_text": null,
+     "sources": [
+      "Anhang B (Anwendungsmodalitäten), Ziff. 6.1 Abs. 1"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Die Pauschale C02.15C ist zusammen mit TARDOC-Einzelleistungen erfasst (AA.00.0010). Innerhalb einer ambulanten Behandlung ist die Kombination ausgeschlossen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {
+    "code_not_in_catalogue": 1
+   },
+   "checked_at": "2026-12-06T21:21:46+00:00"
+  },
+  {
+   "case_id": "INT02-33",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:47+00:00"
+  },
+  {
+   "case_id": "INT02-34",
+   "findings": [
+    {
+     "case_id": "INT02-34",
+     "type": "NOT_CUMULABLE",
+     "code": "AA.00.0010",
+     "related_codes": [
+      "AA.00.0030"
+     ],
+     "rule_id": "AA.00.0010/2",
+     "rule_text": "Nicht kumulierbar mit AA.00.0030 Besuch, erste 5 Min.",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0010, Zeile 2",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0010 ist in derselben Sitzung nicht kumulierbar mit AA.00.0030. Das gilt auch für die erfassten Zuschläge AA.00.0020.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-34",
+     "type": "QUANTITY_SESSION",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": "AA.00.0020/1",
+     "rule_text": "<= 15 Mal pro Sitzung",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», AA.00.0020, Zeile 1",
+      "GI-15"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "AA.00.0020 ist 18-mal erfasst, erlaubt ist <= 15 Mal pro Sitzung.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-34",
+     "type": "SIDE_MISSING",
+     "code": "GG.00.0240",
+     "related_codes": [],
+     "rule_id": "GG.00.0240/2",
+     "rule_text": "Bei dieser Leistung muss die Seite angegeben werden.",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», GG.00.0240, Zeile 2",
+      "GI-17"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Bei GG.00.0240 muss die Seite angegeben werden, sie fehlt.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-34",
+     "type": "UNSUPPORTED",
+     "code": "AA.00.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Hausbesuch nach Sturz in der Wohnung",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0010 «Ärztliche Konsultation, erste 5 Min.» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-34",
+     "type": "UNSUPPORTED",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Hausbesuch nach Sturz in der Wohnung",
+     "billed_quantity": 18,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT02-34",
+     "type": "MISSING",
+     "code": "AA.00.0040",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "23 Minuten",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0040 «+ Besuch, jede weitere 1 Min.» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:51+00:00"
+  },
+  {
+   "case_id": "INT03-01",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:53+00:00"
+  },
+  {
+   "case_id": "INT03-02",
+   "findings": [
+    {
+     "case_id": "INT03-02",
+     "type": "MISSING",
+     "code": "TK.00.0110",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Fahrradergometrie mit 12 Ableitungen bis 125 Watt",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0110 «Belastungs-EKG, Ergometrie» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:54+00:00"
+  },
+  {
+   "case_id": "INT03-03",
+   "findings": [
+    {
+     "case_id": "INT03-03",
+     "type": "MISSING",
+     "code": "MK.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dermatoskopie der beiden atypischen Pigmentmale",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "MK.00.0020 «Auflichtmikroskopische Untersuchung des Integuments» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:56+00:00"
+  },
+  {
+   "case_id": "INT03-04",
+   "findings": [
+    {
+     "case_id": "INT03-04",
+     "type": "MISSING",
+     "code": "TK.05.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "TTE durchgeführt (M-Mode, 2-D, Doppler und Farb-Doppler)",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.05.0010 «Echokardiografie, transthorakal, qualitative und quantitative Untersuchung» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:57+00:00"
+  },
+  {
+   "case_id": "INT03-05",
+   "findings": [
+    {
+     "case_id": "INT03-05",
+     "type": "UNSUPPORTED",
+     "code": "GG.00.0160",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Hier wurde heute kein Röntgen angefertigt.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0160 «Röntgen Thorax und/oder Rippen, inkl. Sternum, erste Aufnahme» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:21:59+00:00"
+  },
+  {
+   "case_id": "INT03-06",
+   "findings": [
+    {
+     "case_id": "INT03-06",
+     "type": "UNSUPPORTED",
+     "code": "TG.05.0040",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Die Messung erfolgte ohne Bronchodilatation",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TG.05.0040 «+ Bronchodilatation bei kleiner Spirometrie» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:01+00:00"
+  },
+  {
+   "case_id": "INT03-07",
+   "findings": [
+    {
+     "case_id": "INT03-07",
+     "type": "QUANTITY",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Beginn der Konsultation 14.05 Uhr, Ende 14.23 Uhr.",
+     "billed_quantity": 8,
+     "documented_quantity": 13,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.»: Menge 8 erfasst, laut Dokumentation 13.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:03+00:00"
+  },
+  {
+   "case_id": "INT03-08",
+   "findings": [
+    {
+     "case_id": "INT03-08",
+     "type": "QUANTITY",
+     "code": "MK.20.0030",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Nagelextraktion an der Grosszehe und an der zweiten Zehe, also zwei Nägel",
+     "billed_quantity": 1,
+     "documented_quantity": 2,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "MK.20.0030 «Nagelextraktion, pro Nagel»: Menge 1 erfasst, laut Dokumentation 2.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:05+00:00"
+  },
+  {
+   "case_id": "INT03-09",
+   "findings": [
+    {
+     "case_id": "INT03-09",
+     "type": "QUANTITY",
+     "code": "GG.00.0430",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "links 2 Aufnahmen",
+     "billed_quantity": 1,
+     "documented_quantity": 2,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0430 «+ Röntgen Knie, jede weitere Aufnahme, pro Seite»: Menge 1 erfasst, laut Dokumentation 2.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:08+00:00"
+  },
+  {
+   "case_id": "INT03-10",
+   "findings": [
+    {
+     "case_id": "INT03-10",
+     "type": "UNSUPPORTED",
+     "code": "GK.00.0090",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GK.00.0090 «Sonografie, Untersuchung Schilddrüse» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:09+00:00"
+  },
+  {
+   "case_id": "INT03-11",
+   "findings": [
+    {
+     "case_id": "INT03-11",
+     "type": "FLAT_RATE_MIX",
+     "code": "C02.15C",
+     "related_codes": [
+      "AA.00.0010",
+      "AA.00.0020"
+     ],
+     "rule_id": "tarifcheck/flat_rate_mix",
+     "rule_text": null,
+     "sources": [
+      "Anhang B (Anwendungsmodalitäten), Ziff. 6.1 Abs. 1"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Die Pauschale C02.15C ist zusammen mit TARDOC-Einzelleistungen erfasst (AA.00.0010, AA.00.0020). Innerhalb einer ambulanten Behandlung ist die Kombination ausgeschlossen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT03-11",
+     "type": "QUANTITY",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dauer der Konsultation 5 Minuten",
+     "billed_quantity": 5,
+     "documented_quantity": 0,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.»: Menge 5 erfasst, laut Dokumentation 0.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {
+    "code_not_in_catalogue": 1
+   },
+   "checked_at": "2026-12-06T21:22:13+00:00"
+  },
+  {
+   "case_id": "INT03-12",
+   "findings": [
+    {
+     "case_id": "INT03-12",
+     "type": "NOT_CUMULABLE",
+     "code": "TK.00.0050",
+     "related_codes": [
+      "TK.00.0110"
+     ],
+     "rule_id": "TK.00.0050/6",
+     "rule_text": "Nicht kumulierbar mit TK.00.0110 Belastungs-EKG, Ergometrie",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», TK.00.0050, Zeile 6",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "TK.00.0050 ist in derselben Sitzung nicht kumulierbar mit TK.00.0110.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT03-12",
+     "type": "UNSUPPORTED",
+     "code": "TK.00.0050",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 3,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0050 «EKG-Rhythmusstreifen, pro 1 Min.» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:14+00:00"
+  },
+  {
+   "case_id": "INT03-13",
+   "findings": [],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:16+00:00"
+  },
+  {
+   "case_id": "INT03-14",
+   "findings": [
+    {
+     "case_id": "INT03-14",
+     "type": "QUANTITY",
+     "code": "AA.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Dauer der Konsultation 17 Minuten.",
+     "billed_quantity": 8,
+     "documented_quantity": 12,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.00.0020 «+ Ärztliche Konsultation, jede weitere 1 Min.»: Menge 8 erfasst, laut Dokumentation 12.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT03-14",
+     "type": "MISSING",
+     "code": "TK.00.0150",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "wurde heute ein Holter-EKG-Gerät für 24 Stunden angelegt",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0150 «Holter-EKG, Anlegen inkl. Entfernen» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:18+00:00"
+  },
+  {
+   "case_id": "INT03-15",
+   "findings": [
+    {
+     "case_id": "INT03-15",
+     "type": "MISSING",
+     "code": "TG.05.0040",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "danach Inhalation von Salbutamol und nach 15 Minuten erneut drei Messungen",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TG.05.0040 «+ Bronchodilatation bei kleiner Spirometrie» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:20+00:00"
+  },
+  {
+   "case_id": "INT03-16",
+   "findings": [
+    {
+     "case_id": "INT03-16",
+     "type": "MISSING",
+     "code": "GK.00.0090",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Sono der Schildrüse inkl. regionaler Lymphknoten",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GK.00.0090 «Sonografie, Untersuchung Schilddrüse» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:22+00:00"
+  },
+  {
+   "case_id": "INT03-17",
+   "findings": [
+    {
+     "case_id": "INT03-17",
+     "type": "UNSUPPORTED",
+     "code": "TK.00.0110",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Die vorgesehene Ergometrie musste wegen eines Gerätedefekts auf nächste Woche verschoben werden.",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0110 «Belastungs-EKG, Ergometrie» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:23+00:00"
+  },
+  {
+   "case_id": "INT03-18",
+   "findings": [
+    {
+     "case_id": "INT03-18",
+     "type": "UNSUPPORTED",
+     "code": "AA.20.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "auf Wunsch des Patienten ohne Lokalanästhesie",
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AA.20.0010 «Lokalanästhesie durch den Nichtanästhesisten (Operateur), pro Lokalisation» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:25+00:00"
+  },
+  {
+   "case_id": "INT03-19",
+   "findings": [
+    {
+     "case_id": "INT03-19",
+     "type": "QUANTITY",
+     "code": "AK.00.0080",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "von 10.10 Uhr bis 10.19 Uhr",
+     "billed_quantity": 5,
+     "documented_quantity": 9,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AK.00.0080 «Nichtärztliche Wundtoilette und Verbandswechsel, pro 1 Min.»: Menge 5 erfasst, laut Dokumentation 9.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:26+00:00"
+  },
+  {
+   "case_id": "INT03-20",
+   "findings": [
+    {
+     "case_id": "INT03-20",
+     "type": "QUANTITY",
+     "code": "TK.00.0050",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "über eine Viertelstunde aufgezeichnet",
+     "billed_quantity": 5,
+     "documented_quantity": 15,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TK.00.0050 «EKG-Rhythmusstreifen, pro 1 Min.»: Menge 5 erfasst, laut Dokumentation 15.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:28+00:00"
+  },
+  {
+   "case_id": "INT03-21",
+   "findings": [
+    {
+     "case_id": "INT03-21",
+     "type": "UNSUPPORTED",
+     "code": "GG.00.0250",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "eine Vergleichsaufnahme der linken Schulter ap (1 Aufnahme)",
+     "billed_quantity": 2,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "GG.00.0250 «+ Röntgen Schultergelenk/Scapula/AC-Gelenk, jede weitere Aufnahme, pro Seite» ist erfasst, die Dokumentation spricht dagegen.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:30+00:00"
+  },
+  {
+   "case_id": "INT03-22",
+   "findings": [
+    {
+     "case_id": "INT03-22",
+     "type": "MISSING",
+     "code": "MK.20.0010",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "quote",
+     "quote": "Inzision und Drainage des oberflächlichen Abszesses",
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "MK.20.0010 «Inzision/Drainage oberflächlicher/subkutanen Prozess (Hämatom, Abszess, Zyste usw.)» ist dokumentiert, aber nicht erfasst.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT03-22",
+     "type": "UNSUPPORTED",
+     "code": "TG.05.0030",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "TG.05.0030 «Kleine Spirometrie» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:32+00:00"
+  },
+  {
+   "case_id": "INT03-23",
+   "findings": [
+    {
+     "case_id": "INT03-23",
+     "type": "FLAT_RATE_MIX",
+     "code": "C02.15C",
+     "related_codes": [
+      "AA.00.0010",
+      "AK.00.0020"
+     ],
+     "rule_id": "tarifcheck/flat_rate_mix",
+     "rule_text": null,
+     "sources": [
+      "Anhang B (Anwendungsmodalitäten), Ziff. 6.1 Abs. 1"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "Die Pauschale C02.15C ist zusammen mit TARDOC-Einzelleistungen erfasst (AA.00.0010, AK.00.0020). Innerhalb einer ambulanten Behandlung ist die Kombination ausgeschlossen.",
+     "catalog_version": "1.4c_260402"
+    },
+    {
+     "case_id": "INT03-23",
+     "type": "UNSUPPORTED",
+     "code": "AK.00.0020",
+     "related_codes": [],
+     "rule_id": null,
+     "rule_text": null,
+     "sources": [],
+     "assumptions": [],
+     "evidence": "not_documented",
+     "quote": null,
+     "billed_quantity": 1,
+     "documented_quantity": null,
+     "prompt_version": "v1",
+     "model": "claude-sonnet-5-5",
+     "message": "AK.00.0020 «Nichtärztliche Blutentnahme (venös)» ist erfasst, aber nicht dokumentiert.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {
+    "code_not_in_catalogue": 1
+   },
+   "checked_at": "2026-12-06T21:22:33+00:00"
+  },
+  {
+   "case_id": "INT03-24",
+   "findings": [
+    {
+     "case_id": "INT03-24",
+     "type": "NOT_CUMULABLE",
+     "code": "TK.00.0050",
+     "related_codes": [
+      "TK.00.0110"
+     ],
+     "rule_id": "TK.00.0050/6",
+     "rule_text": "Nicht kumulierbar mit TK.00.0110 Belastungs-EKG, Ergometrie",
+     "sources": [
+      "Tarifpositionen, «Regeln bezogen auf die Tarifmechanik», TK.00.0050, Zeile 6",
+      "GI-15",
+      "GI-16"
+     ],
+     "assumptions": [],
+     "evidence": null,
+     "quote": null,
+     "billed_quantity": null,
+     "documented_quantity": null,
+     "prompt_version": null,
+     "model": null,
+     "message": "TK.00.0050 ist in derselben Sitzung nicht kumulierbar mit TK.00.0110.",
+     "catalog_version": "1.4c_260402"
+    }
+   ],
+   "catalog_version": "1.4c_260402",
+   "doc_check": {
+    "model": "claude-sonnet-5-5",
+    "prompt_version": "v1"
+   },
+   "doc_check_error": null,
+   "dropped": {},
+   "checked_at": "2026-12-06T21:22:35+00:00"
+  }
+ ]
+}

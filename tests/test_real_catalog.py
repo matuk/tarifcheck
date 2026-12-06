@@ -231,3 +231,19 @@ def test_split_cases_have_only_the_labelled_rule_findings_and_gold_codes_exist(c
             if expected.type in DOC_FINDING_TYPES:
                 assert catalog.has_code(expected.code)
                 assert (expected.code in billed) == (expected.type.value != "MISSING"), case_id
+
+
+# --- review app (INT-04) ----------------------------------------------------------------
+
+
+def test_sample_queue_holds_the_current_rule_findings(catalog, flat_rates):
+    """The committed sample must not drift from the rule check or the catalogue version."""
+    from tarifcheck.review import SAMPLE_QUEUE_PATH, load_queue
+
+    queue = load_queue(REPO_ROOT / SAMPLE_QUEUE_PATH)
+    cases = {case.id: case for case in load_cases(REPO_ROOT / "data" / "cases")}
+    for entry in queue.entries:
+        expected = tuple(check_case(cases[entry.case_id], catalog, flat_rates))
+        assert entry.rule_findings == expected, entry.case_id
+        assert entry.catalog_version == EXPECTED["technical_version"]
+        assert all(catalog.has_code(finding.code) for finding in entry.doc_findings)

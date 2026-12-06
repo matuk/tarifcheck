@@ -216,3 +216,25 @@ def test_summary_counts_open_and_decided_and_tells_unchecked_from_zero(tmp_path)
     summary = summarize(entry, log.states())
     assert (summary.rule_findings, summary.doc_findings) == (1, 1)
     assert (summary.open, summary.decided) == (1, 1)
+
+
+# --- committed sample queue (decision D-34) ---------------------------------------------
+
+
+def test_sample_queue_covers_every_repository_case_with_verbatim_quotes():
+    from conftest import REPO_ROOT
+
+    from tarifcheck.cases import load_cases
+    from tarifcheck.review import SAMPLE_QUEUE_PATH
+
+    queue = load_queue(REPO_ROOT / SAMPLE_QUEUE_PATH)
+    cases = {case.id: case for case in load_cases(REPO_ROOT / "data" / "cases")}
+    assert [entry.case_id for entry in queue.entries] == sorted(cases)
+    for entry in queue.entries:
+        assert entry.doc_check_ran, entry.case_id
+        documentation = " ".join(cases[entry.case_id].documentation.split())
+        billed = {item.code for item in cases[entry.case_id].services}
+        for finding in entry.doc_findings:
+            assert finding.case_id == entry.case_id
+            assert finding.quote is None or finding.quote in documentation, entry.case_id
+            assert (finding.code in billed) == (finding.type is not T.MISSING), entry.case_id

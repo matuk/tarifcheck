@@ -6,7 +6,7 @@
 | Reihenfolge | 4 |
 | Anforderungen | FR-06 |
 | Voraussetzung | INT-01 bis INT-03 (INT-05 folgt danach, Entscheid D-29) |
-| Unterlagen | `docs/decisions.md` (D-01, D-29 bis D-33) |
+| Unterlagen | `docs/decisions.md` (D-01, D-29 bis D-34) |
 
 > *Als Codierfachperson will ich Fall und Befunde auf einer Seite sehen und jeden Befund bestätigen oder verwerfen, damit die Prüfung schneller geht als heute.*
 
@@ -16,7 +16,7 @@
 
 ## Ergebnis
 
-- **Start:** `streamlit run app/review.py` (nach `pip install -e ".[app]"`). Ohne Queue erstellt die App eine aus der Regelprüfung. `python -m tarifcheck queue --with-claude` ergänzt die Dokumentationsprüfung.
+- **Start:** `streamlit run app/review.py` (nach `pip install -e ".[app]"`). Ohne lokale Queue zeigt die App die Beispiel-Queue aus dem Repository (Entscheid D-34), mit Befunden aus Regeln und Claude. `python -m tarifcheck queue --with-claude` ergänzt die Dokumentationsprüfung.
 - **Fallliste:** pro Fall die Zahl der Befunde aus Regeln und aus Claude, offene und entschiedene Befunde, Filter auf offene. Ein Klick auf die Fallnummer öffnet den Fall. Ohne Dokumentationsprüfung steht «nicht geprüft» statt 0.
 - **Fallansicht:** links die Dokumentation mit markierten Zitaten (nummeriert wie die Befunde) und die erfassten Leistungen mit Bezeichnung, rechts die Befunde getrennt nach «Regelprüfung» und «Dokumentationsprüfung (Claude)», mit Bezeichnung des Codes, Beleg, Quelle, Annahmen, Katalogversion, Modell und Prompt-Version.
 - **Entscheid:** Bestätigen, Verwerfen oder nur kommentieren. Jeder Entscheid ist eine Zeile in `audit/audit.jsonl` (Entscheide D-31, D-32).
@@ -26,5 +26,5 @@
 ### Offene Punkte
 
 - Die CI installiert Streamlit nicht; der Smoke-Test der App läuft nur lokal (Entscheid D-33).
-- Queue und Audit-Log sind lokale Dateien. Wer das Repository klont, sieht Befunde von Claude erst nach einem eigenen Lauf mit API-Schlüssel.
+- Die Beispiel-Queue wird nicht automatisch erneuert; nach Änderungen an Fällen oder Prompt braucht es einen neuen Lauf mit API-Schlüssel (Entscheid D-34). Ihre 12 Befunde von Claude zu den Regelfällen (INT02) sind nicht gegen Gold-Labels geprüft.
 - Die Markierung zeigt die Zitate der Dokumentationsbefunde; Regelbefunde haben kein Zitat.
