@@ -17,7 +17,7 @@
 ## Ergebnis
 
 - **Start:** `streamlit run app/review.py` (nach `pip install -e ".[app]"`). Ohne Queue erstellt die App eine aus der Regelprüfung. `python -m tarifcheck queue --with-claude` ergänzt die Dokumentationsprüfung.
-- **Fallliste:** pro Fall die Zahl der Befunde aus Regeln und aus Claude, offene und entschiedene Befunde, Filter auf offene. Ein Klick auf eine Zeile öffnet den Fall. Ohne Dokumentationsprüfung steht «nicht geprüft» statt 0.
+- **Fallliste:** pro Fall die Zahl der Befunde aus Regeln und aus Claude, offene und entschiedene Befunde, Filter auf offene. Ein Klick auf die Fallnummer öffnet den Fall. Ohne Dokumentationsprüfung steht «nicht geprüft» statt 0.
 - **Fallansicht:** links die Dokumentation mit markierten Zitaten (nummeriert wie die Befunde) und die erfassten Leistungen mit Bezeichnung, rechts die Befunde getrennt nach «Regelprüfung» und «Dokumentationsprüfung (Claude)», mit Bezeichnung des Codes, Beleg, Quelle, Annahmen, Katalogversion, Modell und Prompt-Version.
 - **Entscheid:** Bestätigen, Verwerfen oder nur kommentieren. Jeder Entscheid ist eine Zeile in `audit/audit.jsonl` (Entscheide D-31, D-32).
 - **Tests:** `tests/test_review.py` (Queue, Audit-Log, Markierung), `tests/test_cli.py` (Befehl `queue`), `tests/test_app.py` (Smoke-Test der App mit Klick auf einen Entscheid).

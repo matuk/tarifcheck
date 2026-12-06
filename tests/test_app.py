@@ -120,7 +120,7 @@ def test_documentation_findings_are_highlighted_in_the_text(app_env, monkeypatch
     assert "[2] UNSUPPORTED · ZZ.00.0010: Testkonsultation, erste 5 Min." in page
 
 
-def test_a_selected_table_row_opens_that_case(app_env):
+def test_a_click_on_the_case_column_opens_that_case(app_env):
     """The selection callback of the table, called the way Streamlit calls it."""
     import importlib.util
 
@@ -129,9 +129,12 @@ def test_a_selected_table_row_opens_that_case(app_env):
     spec = importlib.util.spec_from_file_location("review_app", APP)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)  # renders once in bare mode
-    st.session_state["table"] = {"selection": {"rows": [1]}}
-    module._open_selected_case("table", ["T-1", "T-2"])
-    assert st.session_state["view"] == "T-2"
-    st.session_state["table"] = {"selection": {"rows": []}}  # deselecting changes nothing
-    module._open_selected_case("table", ["T-1", "T-2"])
-    assert st.session_state["view"] == "T-2"
+
+    def click(*cells):
+        st.session_state["table"] = {"selection": {"cells": list(cells)}}
+        module._open_selected_case("table", ["T-1", "T-2"])
+        return st.session_state.get("view")
+
+    assert click((1, "Thema")) is None  # only the case column opens a case
+    assert click((1, "Fall")) == "T-2"
+    assert click() == "T-2"  # deselecting changes nothing

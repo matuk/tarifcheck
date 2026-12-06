@@ -52,6 +52,7 @@ DECISION_LABELS = {CONFIRMED: "Bestätigt", REJECTED: "Verworfen", None: "Offen"
 SIDE_LABELS = {"L": "links", "R": "rechts", None: "-"}
 NOT_CHECKED = "nicht geprüft"
 TABLE_GENERATION = "table_generation"
+CASE_COLUMN = "Fall"
 
 
 type TitleLookup = Callable[[str], str]
@@ -95,9 +96,10 @@ def _open_case(view: str) -> None:
 
 
 def _open_selected_case(table_key: str, case_ids: list[str]) -> None:
-    rows = st.session_state[table_key]["selection"]["rows"]
-    if rows:
-        _open_case(case_ids[rows[0]])
+    """A click on a cell of the column "Fall" opens that case; other cells do nothing."""
+    cells = st.session_state[table_key]["selection"]["cells"]
+    if cells and cells[0][1] == CASE_COLUMN:
+        _open_case(case_ids[cells[0][0]])
 
 
 def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, ReviewState]) -> None:
@@ -111,7 +113,7 @@ def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, Revi
         doc = NOT_CHECKED if summary.doc_findings is None else str(summary.doc_findings)
         rows.append(
             {
-                "Fall": entry.case_id,
+                CASE_COLUMN: entry.case_id,
                 "Thema": cases[entry.case_id].focus,
                 "Befunde Regeln": summary.rule_findings,
                 "Befunde Claude": doc,
@@ -121,7 +123,7 @@ def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, Revi
         )
     total = sum(row["Offen"] for row in rows)
     st.caption(
-        f"{len(rows)} Fälle, {total} offene Befunde. Ein Klick auf eine Zeile öffnet den Fall."
+        f"{len(rows)} Fälle, {total} offene Befunde. Ein Klick auf die Fallnummer öffnet den Fall."
     )
     # A new key per opened case, so the table comes back without a selected row.
     key = f"case_table_{st.session_state.get(TABLE_GENERATION, 0)}"
@@ -130,8 +132,8 @@ def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, Revi
         hide_index=True,
         width="stretch",
         key=key,
-        on_select=partial(_open_selected_case, key, [row["Fall"] for row in rows]),
-        selection_mode="single-row",
+        on_select=partial(_open_selected_case, key, [row[CASE_COLUMN] for row in rows]),
+        selection_mode="single-cell",  # no checkbox column
     )
 
 
