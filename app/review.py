@@ -162,11 +162,13 @@ def _show_finding(
 ) -> None:
     identifier = finding_id(finding)
     with st.container(border=True):
-        st.markdown(f"**[{number}] {finding.type.value} · {finding.code}**")
-        st.markdown(f"{finding.code}: {title_of(finding.code)}")
+        heading = f"[{number}] {finding.type.value} · {finding.code}: {title_of(finding.code)}"
+        st.markdown(f"**{heading}**")
         for code in finding.related_codes:
             st.caption(f"Beteiligt: {code}: {title_of(code)}")
-        st.write(finding.message)
+        # The message and the catalogue line it rests on, as one statement.
+        rule = f" Regel im Katalog: «{finding.rule_text}»" if finding.rule_text else ""
+        st.write(finding.message + rule)
         if finding.quote:
             st.markdown(f"Zitat: «{finding.quote}»")
         elif finding.evidence is Evidence.NOT_DOCUMENTED:
@@ -175,8 +177,6 @@ def _show_finding(
             st.markdown(
                 f"Erfasst: {finding.billed_quantity}, dokumentiert: {finding.documented_quantity}"
             )
-        if finding.rule_text:
-            st.markdown(f"Regel: {finding.rule_text}")
         for assumption in finding.assumptions:
             st.badge(f"Annahme {assumption}", color="orange")
         origin = [f"Katalog {finding.catalog_version}"]

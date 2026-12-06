@@ -75,8 +75,10 @@ def test_case_view_shows_both_sections_and_a_decision_reaches_the_audit_log(app_
     assert not app.exception
     page = texts(app)
     assert "Regelprüfung" in page and "Dokumentationsprüfung (Claude)" in page
-    assert "FLAT_RATE_MIX · Z98.01A" in page and "Entscheid: **Offen**" in page
-    assert "Z98.01A: Testpauschale A (ambulante Pauschale)" in page
+    assert (
+        "[1] FLAT_RATE_MIX · Z98.01A: Testpauschale A (ambulante Pauschale)" in page
+        and "Entscheid: **Offen**" in page
+    )
     assert "Beteiligt: ZZ.00.0010: Testkonsultation, erste 5 Min." in page
     services = app.dataframe[0].value.to_dict("records")
     assert services[1]["Bezeichnung"] == "Testpauschale A (ambulante Pauschale)"
@@ -115,7 +117,7 @@ def test_documentation_findings_are_highlighted_in_the_text(app_env, monkeypatch
     page = texts(app)
     assert "<mark>Synthetischer Testfall</mark><sup>[2]</sup>." in page
     assert "Modell claude-sonnet-5-5, Prompt v1" in page
-    assert "UNSUPPORTED · ZZ.00.0010" in page
+    assert "[2] UNSUPPORTED · ZZ.00.0010: Testkonsultation, erste 5 Min." in page
 
 
 def test_a_selected_table_row_opens_that_case(app_env):
