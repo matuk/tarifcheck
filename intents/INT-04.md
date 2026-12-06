@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Status | Umgesetzt am 2026-12-06 |
+| Status | Umgesetzt am 2026-12-06, PR https://github.com/matuk/tarifcheck/pull/6 |
 | Reihenfolge | 4 |
 | Anforderungen | FR-06 |
 | Voraussetzung | INT-01 bis INT-03 (INT-05 folgt danach, Entscheid D-29) |
