@@ -1,6 +1,9 @@
 {
  "id": "INT02-28",
  "focus": "Alter: Kinderuntersuchung bei einem Erwachsenen erfasst",
+ "difficulty": [
+  "patient"
+ ],
  "rule_types": [
   "AGE"
  ],

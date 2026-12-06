@@ -1,0 +1,35 @@
+{
+ "id": "INT03-17",
+ "focus": "Ergometrie erfasst, wegen Gerätedefekt verschoben",
+ "difficulty": [
+  "negation"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur kardiologischen Standortbestimmung vor einer Operation. Ruhe-EKG mit 12 Ableitungen geschrieben und ausgewertet: unauffällig. Die vorgesehene Ergometrie musste wegen eines Gerätedefekts auf nächste Woche verschoben werden. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "TK.00.0110",
+   "quantity": 1
+  }
+ ]
+}

@@ -1,6 +1,9 @@
 {
  "id": "INT02-05",
  "focus": "Unbekannter Code: alter TARMED-Code statt TARDOC",
+ "difficulty": [
+  "unknown_code"
+ ],
  "rule_types": [
   "UNKNOWN_CODE"
  ],

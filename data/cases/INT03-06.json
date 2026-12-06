@@ -1,0 +1,35 @@
+{
+ "id": "INT03-06",
+ "focus": "Spirometrie ohne Bronchodilatation, Zuschlag ist erfasst",
+ "difficulty": [
+  "negation"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Kontrolle bei Asthma bronchiale. Kleine Spirometrie mit drei Messungen: FEV1 im Normbereich. Die Messung erfolgte ohne Bronchodilatation, da die Patientin kurz zuvor ihr Notfallspray benutzt hatte. Dauer der Konsultation 11 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 6
+  },
+  {
+   "code": "TG.05.0030",
+   "quantity": 1
+  },
+  {
+   "code": "TG.05.0040",
+   "quantity": 1
+  }
+ ]
+}

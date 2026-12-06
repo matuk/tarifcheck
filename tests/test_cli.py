@@ -279,3 +279,23 @@ def test_api_error_is_reported_without_a_traceback(doc_project, capsys):
     use(client)
     assert main([*evaluation, "--split", "dev"]) == 2
     assert "error: Claude API: AnthropicError: no credentials" in capsys.readouterr().err
+
+
+def test_eval_baseline_and_report_run_offline(doc_project, capsys):
+    common, evaluation, _, tmp_path, use = doc_project
+    baseline = [arg if arg != "claude" else "baseline" for arg in evaluation]
+    assert main([*baseline, "--split", "dev"]) == 0  # a reference run never fails on quality
+    assert "3 cases" in capsys.readouterr().out
+    assert (tmp_path / "results" / "baseline_v1_dev.json").is_file()
+    assert main(baseline) == 2
+    assert "--mode baseline needs --split" in capsys.readouterr().err
+
+    use(FakeClient(*PERFECT_REPORTS))
+    assert main([*evaluation, "--split", "dev"]) == 0
+    capsys.readouterr()
+    out = ["--out", str(tmp_path / "results")]
+    assert main([*common, "report", "--split", "dev", *out]) == 0
+    text = (tmp_path / "results" / f"comparison_{TECHNICAL_VERSION}_dev.md").read_text("utf-8")
+    assert "| Finding type | keyword-baseline v1 | claude-sonnet-5-5 doc_check_v1 |" in text
+    assert main([*common, "report", "--split", "test", *out]) == 2
+    assert "No eval results for split 'test'" in capsys.readouterr().err

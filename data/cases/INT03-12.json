@@ -1,0 +1,39 @@
+{
+ "id": "INT03-12",
+ "focus": "Ausschluss Ergometrie und Rhythmusstreifen, der Rhythmusstreifen ist zudem nicht dokumentiert",
+ "difficulty": [
+  "mixed",
+  "exclusion",
+  "not_mentioned"
+ ],
+ "rule_types": [
+  "NOT_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Abklärung von Thoraxschmerzen bei Belastung. Belastungs-EKG auf dem Fahrradergometer mit 12 Ableitungen bis 150 Watt, Abbruch wegen Erschöpfung, keine Ischämiezeichen. Besprechung des Befundes. Dauer der Konsultation 12 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 7
+  },
+  {
+   "code": "TK.00.0110",
+   "quantity": 1
+  },
+  {
+   "code": "TK.00.0050",
+   "quantity": 3
+  }
+ ]
+}

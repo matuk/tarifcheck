@@ -1,6 +1,10 @@
 {
  "id": "INT02-24",
  "focus": "Menge pro Hauptleistung überschritten: zwei Zuschläge zu einer Hauptleistung",
+ "difficulty": [
+  "quantity",
+  "dependency"
+ ],
  "rule_types": [
   "QUANTITY_MAIN_SERVICE"
  ],

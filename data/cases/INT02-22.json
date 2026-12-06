@@ -1,6 +1,10 @@
 {
  "id": "INT02-22",
  "focus": "Seitenangabe vorhanden: Röntgen beider Schultern in zwei Zeilen",
+ "difficulty": [
+  "clean",
+  "side"
+ ],
  "rule_types": [
   "SIDE_MISSING",
   "QUANTITY_SIDE",

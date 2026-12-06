@@ -1,6 +1,9 @@
 {
  "id": "INT02-30",
  "focus": "Alter in Monaten: Vorsorgeuntersuchung des 2. Monats bei einem sechs Monate alten Kind",
+ "difficulty": [
+  "patient"
+ ],
  "rule_types": [
   "AGE"
  ],

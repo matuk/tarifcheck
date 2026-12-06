@@ -1,0 +1,28 @@
+{
+ "id": "INT03-16",
+ "focus": "Tippfehler und Abkürzung: Sono der Schilddrüse ist nicht erfasst",
+ "difficulty": [
+  "typo",
+  "synonym"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen eines tastbaren Knotens am Hals. Sono der Schildrüse inkl. regionaler Lymphknoten: Knoten rechts von 8 mm, echoarm, glatt begrenzt, Lymphknoten unauffällig. Verlaufskontrolle in sechs Monaten. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  }
+ ]
+}

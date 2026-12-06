@@ -1,6 +1,9 @@
 {
  "id": "INT02-08",
  "focus": "Ausschluss über eine Kapitelregel: Grundleistung neben präoperativer Anästhesie-Evaluation",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE"
  ],

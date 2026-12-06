@@ -1,6 +1,10 @@
 {
  "id": "INT02-17",
  "focus": "«Nur kumulierbar mit» auf Kapitelebene: Hausarztkonsultation mit Beratung und Blutentnahme",
+ "difficulty": [
+  "clean",
+  "exclusion"
+ ],
  "rule_types": [
   "ONLY_CUMULABLE",
   "NOT_CUMULABLE",

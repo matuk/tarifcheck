@@ -1,0 +1,35 @@
+{
+ "id": "INT03-11",
+ "focus": "Pauschale neben Einzelleistungen, dazu Folgeminuten ohne Beleg",
+ "difficulty": [
+  "mixed",
+  "flat_rate",
+  "quantity"
+ ],
+ "rule_types": [
+  "FLAT_RATE_MIX"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Ambulanter Katarakt-Eingriff am linken Auge. Vor dem Eingriff kurze Konsultation zur Klärung letzter Fragen, Dauer der Konsultation 5 Minuten.",
+ "services": [
+  {
+   "code": "C02.15C",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  }
+ ]
+}

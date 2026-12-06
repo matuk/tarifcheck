@@ -1,6 +1,9 @@
 {
  "id": "INT01-12",
  "focus": "Erfasstes EKG wird in der Dokumentation nicht erwähnt",
+ "difficulty": [
+  "not_mentioned"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

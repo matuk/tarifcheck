@@ -1,6 +1,9 @@
 {
  "id": "INT02-32",
  "focus": "Pauschale und Einzelleistung in derselben Behandlung",
+ "difficulty": [
+  "flat_rate"
+ ],
  "rule_types": [
   "FLAT_RATE_MIX"
  ],

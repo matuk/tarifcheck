@@ -1,0 +1,37 @@
+{
+ "id": "INT03-22",
+ "focus": "Langer Bericht: Spirometrie erfasst und nicht erwähnt, Abszessinzision fehlt",
+ "difficulty": [
+  "long_text",
+  "not_mentioned",
+  "direct"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen einer schmerzhaften Schwellung am Rücken seit fünf Tagen, kein Fieber. Befund: geröteter, fluktuierender Abszess von 2 cm Durchmesser paravertebral rechts. Lokalanästhesie durch den behandelnden Arzt an einer Lokalisation. Danach Inzision und Drainage des oberflächlichen Abszesses, Spülung, Einlage einer Lasche. Der Patient wurde über die Nachsorge informiert, Kontrolle in zwei Tagen. Dauer der Konsultation 15 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 10
+  },
+  {
+   "code": "AA.20.0010",
+   "quantity": 1
+  },
+  {
+   "code": "TG.05.0030",
+   "quantity": 1
+  }
+ ]
+}

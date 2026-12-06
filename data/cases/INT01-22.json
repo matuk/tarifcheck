@@ -1,6 +1,9 @@
 {
  "id": "INT01-22",
  "focus": "Wundlänge 4 cm dokumentiert, 2 cm erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

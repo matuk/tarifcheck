@@ -1,6 +1,9 @@
 {
  "id": "INT02-07",
  "focus": "Ausschluss auf Positionsebene: Konsultation und Besuch in derselben Sitzung",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE"
  ],

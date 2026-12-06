@@ -1,6 +1,9 @@
 {
  "id": "INT02-16",
  "focus": "«Nur kumulierbar mit» auf Kapitelebene mit zusammengesetztem Ziel (A-03): Hausarztkonsultation neben Leistung ausserhalb LG-053",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "ONLY_CUMULABLE"
  ],

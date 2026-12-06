@@ -1,6 +1,9 @@
 {
  "id": "INT01-15",
  "focus": "Blutentnahme erfasst, vom Patienten abgelehnt",
+ "difficulty": [
+  "negation"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

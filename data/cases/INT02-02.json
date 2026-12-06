@@ -1,6 +1,9 @@
 {
  "id": "INT02-02",
  "focus": "Menge pro Sitzung überschritten: 16 statt höchstens 15 Folgeminuten",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [
   "QUANTITY_SESSION"
  ],

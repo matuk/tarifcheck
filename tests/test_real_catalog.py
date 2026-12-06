@@ -204,7 +204,8 @@ def test_catalogue_block_lists_every_position_once(catalog):
     assert all(len(line.split("\t")) == 3 for line in lines)
 
 
-def test_documentation_cases_are_clean_for_the_rule_check_and_gold_codes_exist(catalog, flat_rates):
+def test_split_cases_have_only_the_labelled_rule_findings_and_gold_codes_exist(catalog, flat_rates):
+    """Documentation cases are clean for the rule check, except the labelled mixed cases."""
     from tarifcheck.evaluate import load_gold, load_split
     from tarifcheck.findings import DOC_FINDING_TYPES
 
@@ -217,8 +218,16 @@ def test_documentation_cases_are_clean_for_the_rule_check_and_gold_codes_exist(c
     ]
     assert len(in_splits) == len(set(in_splits)) and set(in_splits) <= set(cases)
     for case_id in in_splits:
-        assert check_case(cases[case_id], catalog, flat_rates) == [], case_id
-        billed = {item.code for item in cases[case_id].services}
+        if case_id not in gold.cases:
+            continue  # proposed, not yet labelled by a human; the eval refuses such a case
+        case = cases[case_id]
+        expected_rules = {(e.type, e.code) for e in gold.cases[case_id]} - {
+            (e.type, e.code) for e in gold.cases[case_id] if e.type in DOC_FINDING_TYPES
+        }
+        found = {(f.type, f.code) for f in check_case(case, catalog, flat_rates)}
+        assert found == expected_rules, case_id
+        billed = {item.code for item in case.services}
         for expected in gold.cases[case_id]:
-            assert expected.type in DOC_FINDING_TYPES and catalog.has_code(expected.code)
-            assert (expected.code in billed) == (expected.type.value != "MISSING"), case_id
+            if expected.type in DOC_FINDING_TYPES:
+                assert catalog.has_code(expected.code)
+                assert (expected.code in billed) == (expected.type.value != "MISSING"), case_id

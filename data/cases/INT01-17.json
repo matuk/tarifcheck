@@ -1,6 +1,10 @@
 {
  "id": "INT01-17",
  "focus": "Falsche Region erfasst: Hand statt Handgelenk",
+ "difficulty": [
+  "negation",
+  "synonym"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

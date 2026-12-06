@@ -1,6 +1,9 @@
 {
  "id": "INT02-04",
  "focus": "Menge pro Sitzung: Grundkonsultation in zwei Zeilen doppelt erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [
   "QUANTITY_SESSION"
  ],

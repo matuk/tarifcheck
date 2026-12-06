@@ -92,11 +92,13 @@ src/tarifcheck/tariff_import.py   download + import of the OAAT Excel file
 tests/fixtures/mini_catalog.json  small synthetic catalogue for unit tests
 data/cases/                 synthetic cases (German)
 evals/gold_INT-xx.json      expected findings, one file per intent (human only)
+evals/proposals/            proposed gold labels for review, deleted once the human has written the gold file
 evals/splits.json           dev/test split of case IDs
-evals/results/              reports per mode and model version
+evals/results/              reports and metrics (.md, .json) per mode and model version, comparison reports
 intents/INT-xx.md           intents
 prompts/                    versioned prompts
-src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate, cli
+src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate, report, cli
+.github/workflows/ci.yml    lint, tests, rule eval, baseline and comparison report (no API key)
 src/sap_mock_mcp/           MCP server: list_cases, get_case, get_service_items (read-only)
 app/                        Streamlit review app
 tests/
@@ -110,8 +112,9 @@ pip install -e ".[dev]"
 python -m tarifcheck.tariff_import --version 1.4c   # downloads and converts TARDOC and the flat-rate codes
 pytest -q && ruff check .
 python -m tarifcheck eval --mode rules              # offline, deterministic rule check
-python -m tarifcheck eval --mode baseline           # offline
-python -m tarifcheck eval --mode claude --split dev # needs ANTHROPIC_API_KEY
+python -m tarifcheck eval --mode baseline --split dev   # keyword baseline, no API key
+python -m tarifcheck eval --mode claude --split dev     # needs ANTHROPIC_API_KEY
+python -m tarifcheck report --split dev                 # comparison of baseline and Claude runs
 python -m sap_mock_mcp                              # start the SAP mock (stdio)
 streamlit run app/review.py                         # review app
 ```
@@ -121,6 +124,8 @@ streamlit run app/review.py                         # review app
 - Metrics are matched on `(type, code)`: precision and recall per finding type, rules and documentation reported separately, keyword baseline vs. Claude.
 - **Split:** improve prompts only on `dev`. `test` runs only for the final report of an intent.
 - Every new rule and every finding type needs at least one positive and one negative case.
+- Every case carries at least one `difficulty` tag; reports show recall per difficulty.
+- After a change that affects rule or baseline results, rerun those evals and `report` and commit `evals/results/`; CI fails when they are stale.
 - On errors, do an error analysis per case (false positives / missed) before changing the prompt.
 
 ## Privacy and IP

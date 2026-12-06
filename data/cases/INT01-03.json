@@ -1,6 +1,10 @@
 {
  "id": "INT01-03",
  "focus": "Sauberer Fall mit Verneinung: kein Röntgen, kein EKG",
+ "difficulty": [
+  "clean",
+  "negation"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

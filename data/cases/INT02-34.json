@@ -1,6 +1,11 @@
 {
  "id": "INT02-34",
  "focus": "Mehrere Regeln in einem Fall: Menge, Ausschluss und fehlende Seite",
+ "difficulty": [
+  "quantity",
+  "exclusion",
+  "side"
+ ],
  "rule_types": [
   "QUANTITY_SESSION",
   "NOT_CUMULABLE",

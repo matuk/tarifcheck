@@ -1,6 +1,11 @@
 {
  "id": "INT02-25",
  "focus": "Menge pro Hauptleistung eingehalten: zwei Tumoren, je eine zusätzliche Beurteilung",
+ "difficulty": [
+  "clean",
+  "quantity",
+  "dependency"
+ ],
  "rule_types": [
   "QUANTITY_MAIN_SERVICE",
   "SUPPLEMENT_WITHOUT_MAIN"

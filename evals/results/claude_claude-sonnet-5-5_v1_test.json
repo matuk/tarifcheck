@@ -1,0 +1,161 @@
+{
+ "mode": "claude",
+ "catalog_version": "1.4c_260402",
+ "gold_path": "evals/gold_INT-*.json",
+ "cases": 24,
+ "by_type": {
+  "MISSING": {
+   "true_positives": 10,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 8,
+   "negative_cases": 16
+  },
+  "UNSUPPORTED": {
+   "true_positives": 10,
+   "false_positives": 1,
+   "missed": 0,
+   "positive_cases": 8,
+   "negative_cases": 16
+  },
+  "QUANTITY": {
+   "true_positives": 7,
+   "false_positives": 0,
+   "missed": 1,
+   "positive_cases": 8,
+   "negative_cases": 16
+  }
+ },
+ "total": {
+  "true_positives": 27,
+  "false_positives": 1,
+  "missed": 1,
+  "positive_cases": 20,
+  "negative_cases": 4
+ },
+ "errors": [
+  {
+   "case_id": "INT03-21",
+   "focus": "Schulter rechts zwei Aufnahmen, links eine: weitere Aufnahme für beide Seiten erfasst",
+   "false_positives": [
+    [
+     "UNSUPPORTED",
+     "GG.00.0250"
+    ]
+   ],
+   "missed": [
+    [
+     "QUANTITY",
+     "GG.00.0250"
+    ]
+   ]
+  }
+ ],
+ "findings_by_assumption": {},
+ "uncovered": [],
+ "thresholds": {
+  "precision": 0.85,
+  "recall": 0.9,
+  "require_coverage": true
+ },
+ "label": "claude_claude-sonnet-5-5_v1_test",
+ "details": {
+  "Split": "`test` (`evals/splits.json`)",
+  "Model": "`claude-sonnet-5-5`",
+  "Prompt": "`doc_check_v1`",
+  "Tokens": "cache_creation_input_tokens 58010, cache_read_input_tokens 1334230, input_tokens 36073, output_tokens 2571"
+ },
+ "system": "claude-sonnet-5-5 doc_check_v1",
+ "split": "test",
+ "usage": {
+  "cache_creation_input_tokens": 58010,
+  "cache_read_input_tokens": 1334230,
+  "input_tokens": 36073,
+  "output_tokens": 2571
+ },
+ "by_difficulty": {
+  "clean": {
+   "cases": 3,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "direct": {
+   "cases": 1,
+   "expected": 2,
+   "correct": 2,
+   "false_positives": 0
+  },
+  "exclusion": {
+   "cases": 1,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "flat_rate": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "implied": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "long_text": {
+   "cases": 3,
+   "expected": 4,
+   "correct": 4,
+   "false_positives": 0
+  },
+  "mixed": {
+   "cases": 2,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "negation": {
+   "cases": 9,
+   "expected": 12,
+   "correct": 12,
+   "false_positives": 0
+  },
+  "not_mentioned": {
+   "cases": 3,
+   "expected": 5,
+   "correct": 5,
+   "false_positives": 0
+  },
+  "quantity": {
+   "cases": 10,
+   "expected": 13,
+   "correct": 12,
+   "false_positives": 1
+  },
+  "side": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 1
+  },
+  "synonym": {
+   "cases": 4,
+   "expected": 8,
+   "correct": 8,
+   "false_positives": 0
+  },
+  "typo": {
+   "cases": 3,
+   "expected": 2,
+   "correct": 2,
+   "false_positives": 0
+  }
+ },
+ "dropped": {
+  "code_not_in_catalogue": 1
+ },
+ "failed_cases": {},
+ "passed": false
+}

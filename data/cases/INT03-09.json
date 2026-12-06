@@ -1,0 +1,43 @@
+{
+ "id": "INT03-09",
+ "focus": "Beide Knie in zwei Ebenen, zweite Aufnahme nur für eine Seite erfasst",
+ "difficulty": [
+  "quantity",
+  "side"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schmerzen in beiden Kniegelenken. Röntgen beider Kniegelenke, jeweils in zwei Ebenen (rechts 2 Aufnahmen, links 2 Aufnahmen): beidseits mässige Gonarthrose. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0420",
+   "quantity": 1,
+   "side": "R"
+  },
+  {
+   "code": "GG.00.0430",
+   "quantity": 1,
+   "side": "R"
+  },
+  {
+   "code": "GG.00.0420",
+   "quantity": 1,
+   "side": "L"
+  }
+ ]
+}

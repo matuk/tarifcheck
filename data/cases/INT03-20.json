@@ -1,0 +1,31 @@
+{
+ "id": "INT03-20",
+ "focus": "Dauer als Wort: Rhythmusstreifen über eine Viertelstunde, 5 Minuten erfasst",
+ "difficulty": [
+  "quantity"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen unregelmässigem Puls. EKG-Rhythmusstreifen mit drei Ableitungen über eine Viertelstunde aufgezeichnet: einzelne Extrasystolen, sonst Sinusrhythmus. Dauer der Konsultation 20 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 15
+  },
+  {
+   "code": "TK.00.0050",
+   "quantity": 5
+  }
+ ]
+}

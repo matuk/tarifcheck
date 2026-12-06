@@ -1,6 +1,9 @@
 {
  "id": "INT01-21",
  "focus": "Drei Röntgenaufnahmen der LWS dokumentiert, zwei erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

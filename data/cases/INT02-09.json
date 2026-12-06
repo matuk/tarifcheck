@@ -1,6 +1,9 @@
 {
  "id": "INT02-09",
  "focus": "Ausschluss mit einem Kapitel als Ziel: Konsultation neben psychiatrischer Leistung",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE"
  ],

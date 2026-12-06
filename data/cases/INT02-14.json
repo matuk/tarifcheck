@@ -1,6 +1,9 @@
 {
  "id": "INT02-14",
  "focus": "«Nur kumulierbar mit»: Vorsorgeuntersuchung neben einer Konsultation",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "ONLY_CUMULABLE",
   "AGE"

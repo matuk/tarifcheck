@@ -1,6 +1,9 @@
 {
  "id": "INT01-06",
  "focus": "Umschreibung: kleine Lungenfunktion ist nicht erfasst",
+ "difficulty": [
+  "synonym"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

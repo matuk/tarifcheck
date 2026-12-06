@@ -1,0 +1,27 @@
+{
+ "id": "INT03-03",
+ "focus": "Fachbegriff: Dermatoskopie ist nicht erfasst",
+ "difficulty": [
+  "synonym"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen zweier dunkler Hautflecken am Rücken, die sich laut Ehefrau verändert haben. Dermatoskopie der beiden atypischen Pigmentmale mit Erstellung des Dermatoskopie-Scores und Fotodokumentation: kein Hinweis auf Malignität. Kontrolle in sechs Monaten. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  }
+ ]
+}

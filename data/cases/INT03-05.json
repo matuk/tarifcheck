@@ -1,0 +1,31 @@
+{
+ "id": "INT03-05",
+ "focus": "Auswärts angefertigtes Röntgen ist erfasst",
+ "difficulty": [
+  "negation"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen anhaltendem Husten nach einer Lungenentzündung. Das auswärts beim Hausarzt angefertigte Röntgenbild des Thorax vom Vortag wurde mitbeurteilt: Infiltrat rückläufig. Hier wurde heute kein Röntgen angefertigt. Dauer der Konsultation 9 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 4
+  },
+  {
+   "code": "GG.00.0160",
+   "quantity": 1
+  }
+ ]
+}

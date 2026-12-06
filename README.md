@@ -69,4 +69,21 @@ Credentials come from the environment: run `ant auth login`, or set `ANTHROPIC_A
 
 `eval --mode claude` needs `--split dev` or `--split test` ([`evals/splits.json`](evals/splits.json)) and passes when every finding type reaches precision 0.85 and recall 0.9. Prompts are improved on `dev` only; `test` runs once for the final report of an intent.
 
+## Evals and comparison report
+
+```bash
+python -m tarifcheck eval --mode baseline --split test   # keyword baseline, no API key
+python -m tarifcheck eval --mode claude --split test     # live calls
+TARIFCHECK_MODEL=claude-haiku-5-5 python -m tarifcheck eval --mode claude --split test
+python -m tarifcheck report --split test                 # builds the comparison from the result files
+```
+
+The documentation eval has 48 synthetic German cases, 24 in `dev` and 24 in `test`. Every case carries one or more difficulty tags (negation, synonym, typo, quantity, exclusion, flat rate, long text, mixed with a rule finding, clean, and others), and every report shows recall per difficulty.
+
+The keyword baseline is the reference: it matches the words of catalogue titles in the documentation and knows nothing about negation, paraphrase or typing errors. Its findings pass the same guardrails as Claude's. It has no target.
+
+Every run writes a report and a metrics file to [`evals/results/`](evals/results). `report` reads the metrics files of a split and writes `comparison_<catalogue>_<split>.md`, with precision and recall per finding type, recall per difficulty, guardrail drops and tokens per case for each system.
+
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) downloads the catalogue with the import script, then runs lint, tests, the rule eval, the baseline and the comparison reports without an API key, and fails when the committed results are stale. The Claude eval is a manual job that uses a repository secret.
+
 The full README follows with intent INT-06.

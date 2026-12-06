@@ -1,6 +1,9 @@
 {
  "id": "INT01-09",
  "focus": "Tippfehler: venöse Blutentnahme ist nicht erfasst",
+ "difficulty": [
+  "typo"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

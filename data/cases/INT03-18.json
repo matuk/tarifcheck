@@ -1,0 +1,35 @@
+{
+ "id": "INT03-18",
+ "focus": "Wundversorgung ausdrücklich ohne Lokalanästhesie, Lokalanästhesie erfasst",
+ "difficulty": [
+  "negation"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schnittwunde am linken Zeigefinger, Wundlänge 1 cm, keine tieferen Strukturen betroffen. Wundversorgung mit einer Einzelknopfnaht, auf Wunsch des Patienten ohne Lokalanästhesie. Dauer der Konsultation 7 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 2
+  },
+  {
+   "code": "MK.15.0030",
+   "quantity": 1
+  },
+  {
+   "code": "AA.20.0010",
+   "quantity": 1
+  }
+ ]
+}

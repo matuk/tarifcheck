@@ -1,6 +1,10 @@
 {
  "id": "INT01-14",
  "focus": "Geplante Spirometrie erfasst, Rhythmusstreifen mit falscher Menge",
+ "difficulty": [
+  "negation",
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

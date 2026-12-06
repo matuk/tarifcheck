@@ -1,6 +1,9 @@
 {
  "id": "INT01-10",
  "focus": "Lokalanästhesie und weitere Zentimeter der Wundversorgung sind nicht erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

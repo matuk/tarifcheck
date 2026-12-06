@@ -1,6 +1,9 @@
 {
  "id": "INT02-12",
  "focus": "Rangfolge GI-16: Kapitelverbot durch Leistungsgruppe aufgehoben, Positionsverbot der Gegenseite bleibt",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE",
   "ONLY_CUMULABLE"

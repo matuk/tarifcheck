@@ -1,6 +1,10 @@
 {
  "id": "INT01-01",
  "focus": "Sauberer Fall: Konsultation und EKG",
+ "difficulty": [
+  "clean",
+  "direct"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

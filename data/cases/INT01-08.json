@@ -1,6 +1,9 @@
 {
  "id": "INT01-08",
  "focus": "Zweite Röntgenaufnahme des Knies ist nicht erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

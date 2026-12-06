@@ -1,6 +1,9 @@
 {
  "id": "INT02-21",
  "focus": "Seitenangabe fehlt: Röntgen Schulter ohne Seite",
+ "difficulty": [
+  "side"
+ ],
  "rule_types": [
   "SIDE_MISSING",
   "QUANTITY_SIDE"
