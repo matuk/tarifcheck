@@ -1,0 +1,35 @@
+{
+ "id": "INT03-23",
+ "focus": "Pauschale neben Einzelleistungen, dazu eine nicht dokumentierte Blutentnahme",
+ "difficulty": [
+  "mixed",
+  "flat_rate",
+  "not_mentioned"
+ ],
+ "rule_types": [
+  "FLAT_RATE_MIX"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Ambulanter Katarakt-Eingriff am rechten Auge. Vor dem Eingriff Konsultation zur Klärung letzter Fragen, Dauer der Konsultation 5 Minuten.",
+ "services": [
+  {
+   "code": "C02.15C",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AK.00.0020",
+   "quantity": 1
+  }
+ ]
+}

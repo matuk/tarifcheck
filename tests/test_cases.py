@@ -71,3 +71,11 @@ def test_repository_cases_load_and_name_known_finding_types():
 def test_repository_cases_use_swiss_spelling():
     for path in CASES_DIR.glob("*.json"):
         assert "ß" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_every_repository_case_names_its_difficulty():
+    """intents/INT-03.md: every case has a clear difficulty."""
+    cases = load_cases(CASES_DIR)
+    assert len(cases) >= 30
+    assert not [case.id for case in cases if not case.difficulty]
+    assert not [case.id for case in cases if len(set(case.difficulty)) != len(case.difficulty)]

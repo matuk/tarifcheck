@@ -1,6 +1,9 @@
 {
  "id": "INT01-13",
  "focus": "Verneinung: Röntgen erfasst, laut Dokumentation darauf verzichtet",
+ "difficulty": [
+  "negation"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

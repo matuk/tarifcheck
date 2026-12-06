@@ -1,6 +1,10 @@
 {
  "id": "INT01-02",
  "focus": "Sauberer Fall mit Abkürzung: Rx Thorax in zwei Ebenen",
+ "difficulty": [
+  "clean",
+  "synonym"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

@@ -1,0 +1,38 @@
+{
+ "id": "INT03-24",
+ "focus": "Ausschluss Ergometrie und Rhythmusstreifen, beide dokumentiert: nur die Regel schlägt an",
+ "difficulty": [
+  "mixed",
+  "exclusion"
+ ],
+ "rule_types": [
+  "NOT_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Abklärung von Herzstolpern unter Belastung. Belastungs-EKG auf dem Fahrradergometer mit 12 Ableitungen bis 100 Watt, dabei gehäufte Extrasystolen. Im Anschluss EKG-Rhythmusstreifen mit drei Ableitungen über 3 Minuten in Ruhe: Sinusrhythmus. Dauer der Konsultation 12 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 7
+  },
+  {
+   "code": "TK.00.0110",
+   "quantity": 1
+  },
+  {
+   "code": "TK.00.0050",
+   "quantity": 3
+  }
+ ]
+}

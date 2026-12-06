@@ -1,6 +1,9 @@
 {
  "id": "INT02-11",
  "focus": "Einseitiger Ausschluss: die Regel steht nur bei der zweiten Position",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE",
   "ONLY_CUMULABLE",

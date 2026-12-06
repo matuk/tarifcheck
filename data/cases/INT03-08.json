@@ -1,0 +1,35 @@
+{
+ "id": "INT03-08",
+ "focus": "Zwei Nägel extrahiert, einer erfasst",
+ "difficulty": [
+  "quantity"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen eingewachsener, eitriger Zehennägel am linken Fuss. Lokalanästhesie durch die behandelnde Ärztin an zwei Lokalisationen (Grosszehe und zweite Zehe). Danach Nagelextraktion an der Grosszehe und an der zweiten Zehe, also zwei Nägel. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "AA.20.0010",
+   "quantity": 2
+  },
+  {
+   "code": "MK.20.0030",
+   "quantity": 1
+  }
+ ]
+}

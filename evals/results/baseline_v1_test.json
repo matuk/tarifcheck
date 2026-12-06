@@ -1,0 +1,346 @@
+{
+ "mode": "baseline",
+ "catalog_version": "1.4c_260402",
+ "gold_path": "evals/gold_INT-*.json",
+ "cases": 24,
+ "by_type": {
+  "MISSING": {
+   "true_positives": 1,
+   "false_positives": 5,
+   "missed": 9,
+   "positive_cases": 8,
+   "negative_cases": 16
+  },
+  "UNSUPPORTED": {
+   "true_positives": 4,
+   "false_positives": 0,
+   "missed": 6,
+   "positive_cases": 8,
+   "negative_cases": 16
+  },
+  "QUANTITY": {
+   "true_positives": 5,
+   "false_positives": 0,
+   "missed": 3,
+   "positive_cases": 8,
+   "negative_cases": 16
+  }
+ },
+ "total": {
+  "true_positives": 10,
+  "false_positives": 5,
+  "missed": 18,
+  "positive_cases": 20,
+  "negative_cases": 4
+ },
+ "errors": [
+  {
+   "case_id": "INT01-08",
+   "focus": "Zweite Röntgenaufnahme des Knies ist nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "GG.00.0430"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-09",
+   "focus": "Tippfehler: venöse Blutentnahme ist nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "AK.00.0020"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-10",
+   "focus": "Lokalanästhesie und weitere Zentimeter der Wundversorgung sind nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "AA.20.0010"
+    ],
+    [
+     "MISSING",
+     "MK.15.0050"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-11",
+   "focus": "Verneinung als Falle, Gelenkinjektion ohne passende Tarifposition, Minuten stimmen nicht",
+   "false_positives": [
+    [
+     "MISSING",
+     "GG.00.0420"
+    ]
+   ],
+   "missed": []
+  },
+  {
+   "case_id": "INT01-14",
+   "focus": "Geplante Spirometrie erfasst, Rhythmusstreifen mit falscher Menge",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "TG.05.0030"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-15",
+   "focus": "Blutentnahme erfasst, vom Patienten abgelehnt",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "AK.00.0020"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-17",
+   "focus": "Falsche Region erfasst: Hand statt Handgelenk",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "GG.00.0330"
+    ],
+    [
+     "UNSUPPORTED",
+     "GG.00.0340"
+    ],
+    [
+     "UNSUPPORTED",
+     "GG.00.0350"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-13",
+   "focus": "Langer Bericht, alles erfasst, mehrere Verneinungen als Falle",
+   "false_positives": [
+    [
+     "MISSING",
+     "AA.05.0060"
+    ],
+    [
+     "MISSING",
+     "GG.00.0180"
+    ],
+    [
+     "MISSING",
+     "GK.05.0020"
+    ]
+   ],
+   "missed": []
+  },
+  {
+   "case_id": "INT03-14",
+   "focus": "Langer Bericht: Langzeit-EKG angelegt und nicht erfasst, Minuten falsch",
+   "false_positives": [
+    [
+     "MISSING",
+     "TK.00.0160"
+    ]
+   ],
+   "missed": [
+    [
+     "MISSING",
+     "TK.00.0150"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-15",
+   "focus": "Umschreibung: Messung nach Salbutamol, Zuschlag Bronchodilatation fehlt",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "TG.05.0040"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-16",
+   "focus": "Tippfehler und Abkürzung: Sono der Schilddrüse ist nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "GK.00.0090"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-17",
+   "focus": "Ergometrie erfasst, wegen Gerätedefekt verschoben",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "TK.00.0110"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-18",
+   "focus": "Wundversorgung ausdrücklich ohne Lokalanästhesie, Lokalanästhesie erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "AA.20.0010"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-19",
+   "focus": "Verbandswechsel nur mit Uhrzeiten dokumentiert, zu wenige Minuten erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "AK.00.0080"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-20",
+   "focus": "Dauer als Wort: Rhythmusstreifen über eine Viertelstunde, 5 Minuten erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "TK.00.0050"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-21",
+   "focus": "Schulter rechts zwei Aufnahmen, links eine: weitere Aufnahme für beide Seiten erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "GG.00.0250"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-22",
+   "focus": "Langer Bericht: Spirometrie erfasst und nicht erwähnt, Abszessinzision fehlt",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "MK.20.0010"
+    ]
+   ]
+  }
+ ],
+ "findings_by_assumption": {},
+ "uncovered": [],
+ "thresholds": null,
+ "label": "baseline_v1_test",
+ "details": {
+  "Split": "`test` (`evals/splits.json`)",
+  "System": "`keyword-baseline v1`"
+ },
+ "system": "keyword-baseline v1",
+ "split": "test",
+ "usage": {},
+ "by_difficulty": {
+  "clean": {
+   "cases": 3,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 3
+  },
+  "direct": {
+   "cases": 1,
+   "expected": 2,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "exclusion": {
+   "cases": 1,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "flat_rate": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "implied": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "long_text": {
+   "cases": 3,
+   "expected": 4,
+   "correct": 2,
+   "false_positives": 4
+  },
+  "mixed": {
+   "cases": 2,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "negation": {
+   "cases": 9,
+   "expected": 12,
+   "correct": 5,
+   "false_positives": 4
+  },
+  "not_mentioned": {
+   "cases": 3,
+   "expected": 5,
+   "correct": 4,
+   "false_positives": 0
+  },
+  "quantity": {
+   "cases": 10,
+   "expected": 13,
+   "correct": 5,
+   "false_positives": 2
+  },
+  "side": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "synonym": {
+   "cases": 4,
+   "expected": 8,
+   "correct": 2,
+   "false_positives": 1
+  },
+  "typo": {
+   "cases": 3,
+   "expected": 2,
+   "correct": 0,
+   "false_positives": 0
+  }
+ },
+ "dropped": {
+  "quantity_not_different": 21
+ },
+ "failed_cases": {},
+ "passed": true
+}

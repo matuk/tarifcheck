@@ -1,0 +1,218 @@
+{
+ "mode": "rules",
+ "catalog_version": "1.4c_260402",
+ "gold_path": "evals/gold_INT-*.json",
+ "cases": 82,
+ "by_type": {
+  "UNKNOWN_CODE": {
+   "true_positives": 2,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 2,
+   "negative_cases": 2
+  },
+  "NOT_CUMULABLE": {
+   "true_positives": 10,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 10,
+   "negative_cases": 3
+  },
+  "ONLY_CUMULABLE": {
+   "true_positives": 4,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 3,
+   "negative_cases": 4
+  },
+  "REFERENCE_MISSING": {
+   "true_positives": 1,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 1,
+   "negative_cases": 1
+  },
+  "SUPPLEMENT_WITHOUT_MAIN": {
+   "true_positives": 1,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 1,
+   "negative_cases": 3
+  },
+  "QUANTITY_SESSION": {
+   "true_positives": 3,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 3,
+   "negative_cases": 5
+  },
+  "QUANTITY_SIDE": {
+   "true_positives": 1,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 1,
+   "negative_cases": 2
+  },
+  "QUANTITY_MAIN_SERVICE": {
+   "true_positives": 1,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 1,
+   "negative_cases": 1
+  },
+  "SIDE_MISSING": {
+   "true_positives": 2,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 2,
+   "negative_cases": 2
+  },
+  "SEX": {
+   "true_positives": 1,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 1,
+   "negative_cases": 1
+  },
+  "AGE": {
+   "true_positives": 2,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 2,
+   "negative_cases": 7
+  },
+  "FLAT_RATE_MIX": {
+   "true_positives": 3,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 3,
+   "negative_cases": 1
+  }
+ },
+ "total": {
+  "true_positives": 31,
+  "false_positives": 0,
+  "missed": 0,
+  "positive_cases": 27,
+  "negative_cases": 55
+ },
+ "errors": [],
+ "findings_by_assumption": {
+  "A-01": 5,
+  "A-02": 1,
+  "A-03": 2,
+  "A-07": 2
+ },
+ "uncovered": [],
+ "thresholds": {
+  "precision": 1.0,
+  "recall": 1.0,
+  "require_coverage": true
+ },
+ "label": null,
+ "details": {},
+ "system": null,
+ "split": null,
+ "usage": {},
+ "by_difficulty": {
+  "clean": {
+   "cases": 17,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "dependency": {
+   "cases": 5,
+   "expected": 3,
+   "correct": 3,
+   "false_positives": 0
+  },
+  "direct": {
+   "cases": 4,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "exclusion": {
+   "cases": 14,
+   "expected": 16,
+   "correct": 16,
+   "false_positives": 0
+  },
+  "flat_rate": {
+   "cases": 4,
+   "expected": 3,
+   "correct": 3,
+   "false_positives": 0
+  },
+  "implied": {
+   "cases": 1,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "long_text": {
+   "cases": 6,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "mixed": {
+   "cases": 4,
+   "expected": 4,
+   "correct": 4,
+   "false_positives": 0
+  },
+  "negation": {
+   "cases": 14,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "not_mentioned": {
+   "cases": 6,
+   "expected": 2,
+   "correct": 2,
+   "false_positives": 0
+  },
+  "patient": {
+   "cases": 6,
+   "expected": 3,
+   "correct": 3,
+   "false_positives": 0
+  },
+  "quantity": {
+   "cases": 26,
+   "expected": 8,
+   "correct": 8,
+   "false_positives": 0
+  },
+  "side": {
+   "cases": 6,
+   "expected": 5,
+   "correct": 5,
+   "false_positives": 0
+  },
+  "synonym": {
+   "cases": 10,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "typo": {
+   "cases": 4,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "unknown_code": {
+   "cases": 2,
+   "expected": 2,
+   "correct": 2,
+   "false_positives": 0
+  }
+ },
+ "dropped": {},
+ "failed_cases": {},
+ "passed": true
+}

@@ -1,6 +1,9 @@
 {
  "id": "INT02-26",
  "focus": "Geschlecht: Insemination bei männlichem Patienten erfasst",
+ "difficulty": [
+  "patient"
+ ],
  "rule_types": [
   "SEX"
  ],

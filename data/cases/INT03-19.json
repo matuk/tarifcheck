@@ -1,0 +1,31 @@
+{
+ "id": "INT03-19",
+ "focus": "Verbandswechsel nur mit Uhrzeiten dokumentiert, zu wenige Minuten erfasst",
+ "difficulty": [
+  "quantity"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Wundkontrolle am rechten Unterschenkel. Die Wunde ist sauber, keine Rötung. Wundtoilette und Verbandswechsel durch die MPA von 10.10 Uhr bis 10.19 Uhr. Dauer der Konsultation 6 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 1
+  },
+  {
+   "code": "AK.00.0080",
+   "quantity": 5
+  }
+ ]
+}

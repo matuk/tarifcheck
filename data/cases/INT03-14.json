@@ -1,0 +1,33 @@
+{
+ "id": "INT03-14",
+ "focus": "Langer Bericht: Langzeit-EKG angelegt und nicht erfasst, Minuten falsch",
+ "difficulty": [
+  "long_text",
+  "synonym",
+  "quantity"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen anfallsartigem Herzrasen, zuletzt vor drei Tagen, jeweils wenige Minuten. Anamnese: kein Schwindel, keine Synkope, mässiger Kaffeekonsum. Ruhe-EKG mit 12 Ableitungen geschrieben und ausgewertet: Sinusrhythmus, keine Präexzitation. Zur weiteren Abklärung wurde heute ein Holter-EKG-Gerät für 24 Stunden angelegt, der Patient bringt es morgen zum Entfernen zurück. Die Befundung folgt separat. Dauer der Konsultation 17 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 8
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

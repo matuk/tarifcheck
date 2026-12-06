@@ -1,6 +1,10 @@
 {
  "id": "INT02-33",
  "focus": "Pauschale allein",
+ "difficulty": [
+  "clean",
+  "flat_rate"
+ ],
  "rule_types": [
   "FLAT_RATE_MIX",
   "UNKNOWN_CODE"

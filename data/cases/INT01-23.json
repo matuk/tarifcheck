@@ -1,6 +1,9 @@
 {
  "id": "INT01-23",
  "focus": "Verbandswechsel 8 Minuten dokumentiert, 4 Minuten erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

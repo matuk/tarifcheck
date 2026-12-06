@@ -1,6 +1,9 @@
 {
  "id": "INT02-10",
  "focus": "Ausschluss über eine Leistungsgruppenregel: Aktenstudium neben Kinderzuschlag",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE",
   "AGE"

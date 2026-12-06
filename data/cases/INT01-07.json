@@ -1,6 +1,9 @@
 {
  "id": "INT01-07",
  "focus": "Abkürzung: Sono des ganzen Abdomens ist nicht erfasst",
+ "difficulty": [
+  "synonym"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

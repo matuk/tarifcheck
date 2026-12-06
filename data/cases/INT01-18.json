@@ -1,6 +1,10 @@
 {
  "id": "INT01-18",
  "focus": "Reines Gespräch, zwei erfasste Leistungen sind nicht dokumentiert",
+ "difficulty": [
+  "not_mentioned",
+  "negation"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

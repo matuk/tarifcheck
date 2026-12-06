@@ -1,0 +1,159 @@
+{
+ "catalog_version": "1.4c_260402",
+ "cases": {
+  "INT03-01": [],
+  "INT03-02": [
+   {
+    "type": "MISSING",
+    "code": "TK.00.0110"
+   }
+  ],
+  "INT03-03": [
+   {
+    "type": "MISSING",
+    "code": "MK.00.0020"
+   }
+  ],
+  "INT03-04": [
+   {
+    "type": "MISSING",
+    "code": "TK.05.0010"
+   }
+  ],
+  "INT03-05": [
+   {
+    "type": "UNSUPPORTED",
+    "code": "GG.00.0160"
+   }
+  ],
+  "INT03-06": [
+   {
+    "type": "UNSUPPORTED",
+    "code": "TG.05.0040"
+   }
+  ],
+  "INT03-07": [
+   {
+    "type": "QUANTITY",
+    "code": "AA.00.0020"
+   }
+  ],
+  "INT03-08": [
+   {
+    "type": "QUANTITY",
+    "code": "MK.20.0030"
+   }
+  ],
+  "INT03-09": [
+   {
+    "type": "QUANTITY",
+    "code": "GG.00.0430"
+   }
+  ],
+  "INT03-10": [
+   {
+    "type": "UNSUPPORTED",
+    "code": "GK.00.0090"
+   }
+  ],
+  "INT03-11": [
+   {
+    "type": "FLAT_RATE_MIX",
+    "code": "C02.15C"
+   },
+   {
+    "type": "UNSUPPORTED",
+    "code": "AA.00.0020"
+   }
+  ],
+  "INT03-12": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "TK.00.0050"
+   },
+   {
+    "type": "UNSUPPORTED",
+    "code": "TK.00.0050"
+   }
+  ],
+  "INT03-13": [],
+  "INT03-14": [
+   {
+    "type": "MISSING",
+    "code": "TK.00.0150"
+   },
+   {
+    "type": "QUANTITY",
+    "code": "AA.00.0020"
+   }
+  ],
+  "INT03-15": [
+   {
+    "type": "MISSING",
+    "code": "TG.05.0040"
+   }
+  ],
+  "INT03-16": [
+   {
+    "type": "MISSING",
+    "code": "GK.00.0090"
+   }
+  ],
+  "INT03-17": [
+   {
+    "type": "UNSUPPORTED",
+    "code": "TK.00.0110"
+   }
+  ],
+  "INT03-18": [
+   {
+    "type": "UNSUPPORTED",
+    "code": "AA.20.0010"
+   }
+  ],
+  "INT03-19": [
+   {
+    "type": "QUANTITY",
+    "code": "AK.00.0080"
+   }
+  ],
+  "INT03-20": [
+   {
+    "type": "QUANTITY",
+    "code": "TK.00.0050"
+   }
+  ],
+  "INT03-21": [
+   {
+    "type": "QUANTITY",
+    "code": "GG.00.0250"
+   }
+  ],
+  "INT03-22": [
+   {
+    "type": "MISSING",
+    "code": "MK.20.0010"
+   },
+   {
+    "type": "UNSUPPORTED",
+    "code": "TG.05.0030"
+   }
+  ],
+  "INT03-23": [
+   {
+    "type": "FLAT_RATE_MIX",
+    "code": "C02.15C"
+   },
+   {
+    "type": "UNSUPPORTED",
+    "code": "AK.00.0020"
+   }
+  ],
+  "INT03-24": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "TK.00.0050"
+   }
+  ]
+ }
+}

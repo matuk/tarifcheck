@@ -1,6 +1,9 @@
 {
  "id": "INT01-19",
  "focus": "Konsultation 20 Minuten dokumentiert, 15 Minuten erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

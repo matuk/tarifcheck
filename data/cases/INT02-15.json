@@ -1,6 +1,10 @@
 {
  "id": "INT02-15",
  "focus": "«Nur kumulierbar mit»: Vorsorgeuntersuchung mit erlaubter kapillärer Blutentnahme",
+ "difficulty": [
+  "clean",
+  "exclusion"
+ ],
  "rule_types": [
   "ONLY_CUMULABLE",
   "AGE"

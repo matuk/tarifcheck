@@ -76,6 +76,19 @@ RULE_THRESHOLDS = Thresholds()
 DOC_THRESHOLDS = Thresholds(precision=0.85, recall=0.9)  # intents/INT-01.md
 
 
+class DifficultyMetrics(BaseModel):
+    """How the cases of one difficulty went (a case may carry several difficulties)."""
+
+    cases: int = 0
+    expected: int = 0
+    correct: int = 0
+    false_positives: int = 0
+
+    @property
+    def recall(self) -> float | None:
+        return self.correct / self.expected if self.expected else None
+
+
 class CaseError(BaseModel):
     case_id: str
     focus: str
@@ -93,16 +106,24 @@ class EvalResult(BaseModel):
     errors: list[CaseError]
     findings_by_assumption: dict[str, int]
     uncovered: list[str]  # finding types without a positive and a negative case
-    thresholds: Thresholds = RULE_THRESHOLDS
+    thresholds: Thresholds | None = RULE_THRESHOLDS  # None: a reference run without a target
     label: str | None = None  # file name of the report; default: mode and catalogue version
     details: dict[str, str] = {}  # split, model, prompt version, token usage
+    system: str | None = None  # what produced the findings, for the comparison report
+    split: str | None = None
+    usage: dict[str, int] = {}  # token counts of all requests of the run
+    by_difficulty: dict[str, DifficultyMetrics] = {}
     dropped: dict[str, int] = {}  # findings dropped by the guardrails, per reason
     failed_cases: dict[str, str] = {}  # cases without a usable answer of the model
 
     @property
     def passed(self) -> bool:
         """Every finding type reaches the thresholds and no case failed."""
-        if self.failed_cases or self.total.true_positives == 0:
+        if self.failed_cases:
+            return False
+        if self.thresholds is None:
+            return True
+        if self.total.true_positives == 0:
             return False
         if self.thresholds.require_coverage and self.uncovered:
             return False
@@ -150,8 +171,11 @@ def evaluate(
     types: tuple[FindingType, ...],
     catalog_version: str,
     gold_path: Path = DEFAULT_GOLD_PATH,
-    thresholds: Thresholds = RULE_THRESHOLDS,
+    thresholds: Thresholds | None = RULE_THRESHOLDS,
     subset: bool = False,
+    system: str | None = None,
+    split: str | None = None,
+    usage: dict[str, int] | None = None,
     every_case_exercises_every_type: bool = False,
     label: str | None = None,
     details: dict[str, str] | None = None,
@@ -182,6 +206,7 @@ def evaluate(
     by_type = {kind.value: TypeMetrics() for kind in types}
     errors: list[CaseError] = []
     assumptions: Counter[str] = Counter()
+    by_difficulty: dict[str, DifficultyMetrics] = {}
     for case in cases:
         expected = {(g.type.value, g.code) for g in gold.cases[case.id] if g.type in types}
         reported_findings = [f for f in findings.get(case.id, []) if f.type in types]
@@ -194,6 +219,12 @@ def evaluate(
             by_type[kind].false_positives += 1
         for kind, _ in expected - reported:
             by_type[kind].missed += 1
+        for difficulty in case.difficulty:
+            metrics = by_difficulty.setdefault(difficulty.value, DifficultyMetrics())
+            metrics.cases += 1
+            metrics.expected += len(expected)
+            metrics.correct += len(expected & reported)
+            metrics.false_positives += len(reported - expected)
         expected_types = {kind for kind, _ in expected}
         for kind in expected_types:
             by_type[kind].positive_cases += 1
@@ -228,6 +259,10 @@ def evaluate(
         findings_by_assumption=dict(sorted(assumptions.items())),
         uncovered=[k for k, m in by_type.items() if not (m.positive_cases and m.negative_cases)],
         thresholds=thresholds,
+        system=system,
+        split=split,
+        usage=dict(sorted((usage or {}).items())),
+        by_difficulty=dict(sorted(by_difficulty.items())),
         label=label,
         details=details or {},
         dropped=dict(sorted((dropped or {}).items())),
@@ -256,7 +291,7 @@ def render_report(result: EvalResult) -> str:
         f"({result.total.true_positives} correct, {result.total.false_positives} false positives, "
         f"{result.total.missed} missed)",
         f"- Result: {'PASSED' if result.passed else 'FAILED'} "
-        f"(target: {result.thresholds.describe()})",
+        f"(target: {result.thresholds.describe() if result.thresholds else 'none, reference run'})",
         *[f"- {name}: {value}" for name, value in result.details.items()],
         "",
         "| Finding type | Precision | Recall | Correct | False positives | Missed "
@@ -283,6 +318,15 @@ def render_report(result: EvalResult) -> str:
         lines += [f"| {name} | {count} |" for name, count in result.findings_by_assumption.items()]
     else:
         lines.append("None.")
+    if result.by_difficulty:
+        lines += ["", "## Recall per difficulty", ""]
+        lines += ["| Difficulty | Cases | Expected | Correct | Recall | False positives |"]
+        lines += ["| --- | --- | --- | --- | --- | --- |"]
+        lines += [
+            f"| `{name}` | {m.cases} | {m.expected} | {m.correct} | {_ratio(m.recall)} "
+            f"| {m.false_positives} |"
+            for name, m in result.by_difficulty.items()
+        ]
     lines += ["", "## Error analysis per case", ""]
     if result.errors:
         for error in result.errors:
@@ -305,6 +349,11 @@ def write_results(
     stem = result.label or f"{result.mode}_{result.catalog_version}"
     report = out_dir / f"{stem}.md"
     report.write_text(render_report(result), encoding="utf-8")
+    # Metrics as data, committed: the comparison report is built from these files.
+    summary = result.model_dump(mode="json") | {"passed": result.passed}
+    (out_dir / f"{stem}.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
     dump = {
         case_id: [finding.model_dump(mode="json") for finding in found]
         for case_id, found in sorted(findings.items())

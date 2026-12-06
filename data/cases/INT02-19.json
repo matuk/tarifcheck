@@ -1,6 +1,10 @@
 {
  "id": "INT02-19",
  "focus": "Referenzleistung mit Bezug: Wechselzeit Chirurgie neben Wundversorgung",
+ "difficulty": [
+  "clean",
+  "dependency"
+ ],
  "rule_types": [
   "REFERENCE_MISSING",
   "NOT_CUMULABLE",

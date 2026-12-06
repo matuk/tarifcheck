@@ -1,6 +1,10 @@
 {
  "id": "INT01-11",
  "focus": "Verneinung als Falle, Gelenkinjektion ohne passende Tarifposition, Minuten stimmen nicht",
+ "difficulty": [
+  "negation",
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

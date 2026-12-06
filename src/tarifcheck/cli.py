@@ -2,7 +2,9 @@
 
 python -m tarifcheck check data/cases/<case>.json [--with-claude]
 python -m tarifcheck eval --mode rules
+python -m tarifcheck eval --mode baseline --split dev    # keyword baseline, offline
 python -m tarifcheck eval --mode claude --split dev      # live calls, needs credentials
+python -m tarifcheck report --split dev                  # baseline next to the Claude runs
 """
 
 import argparse
@@ -13,6 +15,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
+from tarifcheck.baseline import BASELINE_NAME, BASELINE_VERSION, check_case_with_baseline
 from tarifcheck.cases import DEFAULT_CASES_DIR, load_case, load_cases
 from tarifcheck.catalog import (
     DEFAULT_DATA_DIR,
@@ -43,12 +46,14 @@ from tarifcheck.evaluate import (
 )
 from tarifcheck.findings import DOC_FINDING_TYPES, RULE_FINDING_TYPES, Finding
 from tarifcheck.pipeline import run_case
+from tarifcheck.report import write_comparison
 from tarifcheck.rules import check_case
 from tarifcheck.tariff_import import SOURCES_FILENAME, TariffImportError, load_sources
 
 ENV_TARIFF_VERSION = "TARIFCHECK_TARIFF_VERSION"
 MODE_RULES = "rules"
 MODE_CLAUDE = "claude"
+MODE_BASELINE = "baseline"
 
 
 class CliError(Exception):
@@ -98,18 +103,53 @@ def _check(args: argparse.Namespace) -> int:
     return 0
 
 
-def _eval_claude(args: argparse.Namespace) -> int:
-    """Documentation check on one split. One live request per case, in sequence, so that
-    every request after the first reads the catalogue from the prompt cache."""
+def _split_cases(args: argparse.Namespace):
     if not args.split:
-        raise CliError("--mode claude needs --split dev or --split test")
-    catalog, _ = _load_tariff(args.tariff_version, args.data_dir)
-    gold = load_gold(args.gold)
+        raise CliError(f"--mode {args.mode} needs --split dev or --split test")
     wanted = load_split(args.split, args.splits)
     by_id = {case.id: case for case in load_cases(args.cases)}
     if absent := [case_id for case_id in wanted if case_id not in by_id]:
         raise CliError(f"Split {args.split!r} names cases that do not exist: {absent}")
-    cases = [by_id[case_id] for case_id in wanted]
+    return [by_id[case_id] for case_id in wanted]
+
+
+def _eval_baseline(args: argparse.Namespace) -> int:
+    """Keyword baseline on one split: offline, deterministic, a reference without a target."""
+    catalog, _ = _load_tariff(args.tariff_version, args.data_dir)
+    cases = _split_cases(args)
+    findings: dict[str, list[Finding]] = {}
+    dropped: Counter[str] = Counter()
+    for case in cases:
+        result = check_case_with_baseline(case, catalog)
+        findings[case.id] = result.findings
+        dropped.update(result.drops)
+    system = f"{BASELINE_NAME} {BASELINE_VERSION}"
+    result = evaluate(
+        cases,
+        load_gold(args.gold),
+        findings,
+        mode=args.mode,
+        types=DOC_FINDING_TYPES,
+        catalog_version=catalog.meta.technical_version,
+        gold_path=args.gold,
+        thresholds=None,
+        subset=True,
+        every_case_exercises_every_type=True,
+        system=system,
+        split=args.split,
+        label=f"baseline_{BASELINE_VERSION}_{args.split}",
+        details={"Split": f"`{args.split}` (`{args.splits}`)", "System": f"`{system}`"},
+        dropped=dropped,
+    )
+    return _report(result, findings, args.out)
+
+
+def _eval_claude(args: argparse.Namespace) -> int:
+    """Documentation check on one split. One live request per case, in sequence, so that
+    every request after the first reads the catalogue from the prompt cache."""
+    catalog, _ = _load_tariff(args.tariff_version, args.data_dir)
+    gold = load_gold(args.gold)
+    cases = _split_cases(args)
     prompt = load_prompt(args.prompt_version, args.prompts)
     client, model = _make_client(), _model()
 
@@ -155,6 +195,9 @@ def _eval_claude(args: argparse.Namespace) -> int:
         thresholds=DOC_THRESHOLDS,
         subset=True,
         every_case_exercises_every_type=True,
+        system=f"{model} doc_check_{prompt.version}",
+        split=args.split,
+        usage=usage,
         label=f"claude_{model}_{prompt.version}_{args.split}",
         details=details,
         dropped=dropped,
@@ -177,6 +220,8 @@ def _report(result, findings, out: Path) -> int:
 def _eval(args: argparse.Namespace) -> int:
     if args.mode == MODE_CLAUDE:
         return _eval_claude(args)
+    if args.mode == MODE_BASELINE:
+        return _eval_baseline(args)
     catalog, flat_rates = _load_tariff(args.tariff_version, args.data_dir)
     cases = load_cases(args.cases)
     gold = load_gold(args.gold)
@@ -192,6 +237,11 @@ def _eval(args: argparse.Namespace) -> int:
         gold_path=args.gold,
     )
     return _report(result, findings, args.out)
+
+
+def _comparison(args: argparse.Namespace) -> int:
+    print(f"Report: {write_comparison(args.split, args.out)}")
+    return 0
 
 
 def _add_prompt_arguments(command: argparse.ArgumentParser) -> None:
@@ -221,8 +271,9 @@ def main(argv: list[str] | None = None) -> int:
     check.set_defaults(run=_check)
 
     evaluation = commands.add_parser("eval", help="compare findings with the gold labels")
-    evaluation.add_argument("--mode", choices=[MODE_RULES, MODE_CLAUDE], required=True)
-    evaluation.add_argument("--split", help="dev or test; required for --mode claude")
+    modes = [MODE_RULES, MODE_BASELINE, MODE_CLAUDE]
+    evaluation.add_argument("--mode", choices=modes, required=True)
+    evaluation.add_argument("--split", help="dev or test; required for baseline and claude")
     evaluation.add_argument("--splits", type=Path, default=DEFAULT_SPLITS_PATH)
     _add_prompt_arguments(evaluation)
     evaluation.add_argument("--cases", type=Path, default=DEFAULT_CASES_DIR)
@@ -232,6 +283,11 @@ def main(argv: list[str] | None = None) -> int:
         "--labelled-only", action="store_true", help="skip cases that have no gold labels yet"
     )
     evaluation.set_defaults(run=_eval)
+
+    comparison = commands.add_parser("report", help="compare the baseline with the Claude runs")
+    comparison.add_argument("--split", required=True, help="dev or test")
+    comparison.add_argument("--out", type=Path, default=DEFAULT_RESULTS_DIR)
+    comparison.set_defaults(run=_comparison)
 
     args = parser.parse_args(argv)
     try:

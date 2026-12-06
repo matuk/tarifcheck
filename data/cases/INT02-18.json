@@ -1,6 +1,9 @@
 {
  "id": "INT02-18",
  "focus": "Referenzleistung ohne Bezug: Wechselzeit Chirurgie neben einer reinen Konsultation",
+ "difficulty": [
+  "dependency"
+ ],
  "rule_types": [
   "REFERENCE_MISSING"
  ],

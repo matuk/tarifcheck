@@ -1,6 +1,10 @@
 {
  "id": "INT02-03",
  "focus": "Menge pro Sitzung genau an der Grenze: 15 Folgeminuten",
+ "difficulty": [
+  "clean",
+  "quantity"
+ ],
  "rule_types": [
   "QUANTITY_SESSION"
  ],

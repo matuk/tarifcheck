@@ -1,6 +1,9 @@
 {
  "id": "INT01-05",
  "focus": "Dokumentiertes EKG ist nicht erfasst",
+ "difficulty": [
+  "direct"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

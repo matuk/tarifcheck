@@ -1,6 +1,10 @@
 {
  "id": "INT02-23",
  "focus": "Menge pro Seite überschritten: erste Aufnahme derselben Seite zweimal",
+ "difficulty": [
+  "side",
+  "quantity"
+ ],
  "rule_types": [
   "QUANTITY_SIDE",
   "SIDE_MISSING"

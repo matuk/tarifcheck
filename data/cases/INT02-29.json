@@ -1,6 +1,10 @@
 {
  "id": "INT02-29",
  "focus": "Alter passend: Kinderuntersuchung bei einem neunjährigen Mädchen",
+ "difficulty": [
+  "clean",
+  "patient"
+ ],
  "rule_types": [
   "AGE"
  ],

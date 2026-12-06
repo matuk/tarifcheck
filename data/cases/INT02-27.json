@@ -1,6 +1,10 @@
 {
  "id": "INT02-27",
  "focus": "Geschlecht passend: Insemination bei einer Patientin",
+ "difficulty": [
+  "clean",
+  "patient"
+ ],
  "rule_types": [
   "SEX"
  ],

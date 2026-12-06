@@ -1,0 +1,45 @@
+{
+ "id": "INT03-01",
+ "focus": "Langer Bericht, alles erfasst, geplante Leistung als Falle",
+ "difficulty": [
+  "clean",
+  "long_text",
+  "negation"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Zuweisung durch den Hausarzt wegen Belastungsdyspnoe seit drei Monaten. Anamnese: Nichtraucher, arterielle Hypertonie unter Therapie, keine Thoraxschmerzen, keine Synkopen. Status: kardiopulmonal kompensiert, keine Beinödeme. Ruhe-EKG mit 12 Ableitungen geschrieben und ausgewertet: Sinusrhythmus, Frequenz 72/min, keine Repolarisationsstörungen. Röntgen Thorax in zwei Ebenen (2 Aufnahmen): Herzgrösse normal, keine Stauung. Venöse Blutentnahme durch die MPA für BNP und Blutbild. Beurteilung: Ursache der Dyspnoe noch unklar. Procedere: Ein Belastungs-EKG wird für die kommende Woche geplant, danach Besprechung. Dauer der Konsultation 18 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 13
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0160",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0170",
+   "quantity": 1
+  },
+  {
+   "code": "AK.00.0020",
+   "quantity": 1
+  }
+ ]
+}

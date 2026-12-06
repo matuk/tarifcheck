@@ -1,0 +1,40 @@
+{
+ "id": "INT03-10",
+ "focus": "Langer Bericht, erfasste Sonografie der Schilddrüse kommt nicht vor",
+ "difficulty": [
+  "long_text",
+  "not_mentioned"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Müdigkeit und Gewichtszunahme seit einem halben Jahr. Anamnese: keine Kälteintoleranz, Stuhlgang regelmässig, Schlaf unruhig. Familienanamnese unauffällig. Ruhe-EKG mit 12 Ableitungen geschrieben und ausgewertet: Sinusrhythmus, Frequenz 58/min. Venöse Blutentnahme durch die MPA für TSH, Blutbild und Ferritin. Beurteilung: Abklärung läuft, die Laborresultate werden telefonisch mitgeteilt. Dauer der Konsultation 14 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 9
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AK.00.0020",
+   "quantity": 1
+  },
+  {
+   "code": "GK.00.0090",
+   "quantity": 1
+  }
+ ]
+}

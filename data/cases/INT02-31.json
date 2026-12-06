@@ -1,6 +1,10 @@
 {
  "id": "INT02-31",
  "focus": "Alter in Monaten passend: Vorsorgeuntersuchung des 2. Monats mit 1 Monat und 10 Tagen",
+ "difficulty": [
+  "clean",
+  "patient"
+ ],
  "rule_types": [
   "AGE"
  ],

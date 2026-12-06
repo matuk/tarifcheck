@@ -1,6 +1,10 @@
 {
  "id": "INT01-16",
  "focus": "Weitere Röntgenaufnahme erfasst, dokumentiert ist nur eine Aufnahme",
+ "difficulty": [
+  "quantity",
+  "negation"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

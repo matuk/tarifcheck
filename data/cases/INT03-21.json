@@ -1,0 +1,48 @@
+{
+ "id": "INT03-21",
+ "focus": "Schulter rechts zwei Aufnahmen, links eine: weitere Aufnahme für beide Seiten erfasst",
+ "difficulty": [
+  "quantity",
+  "side"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schmerzen in der rechten Schulter nach Sturz. Röntgen der rechten Schulter ap und axial (2 Aufnahmen) sowie eine Vergleichsaufnahme der linken Schulter ap (1 Aufnahme): keine Fraktur. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 1,
+   "side": "R"
+  },
+  {
+   "code": "GG.00.0250",
+   "quantity": 1,
+   "side": "R"
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 1,
+   "side": "L"
+  },
+  {
+   "code": "GG.00.0250",
+   "quantity": 1,
+   "side": "L"
+  }
+ ]
+}

@@ -1,6 +1,10 @@
 {
  "id": "INT02-01",
  "focus": "Sauberer Fall: Konsultation von 15 Minuten",
+ "difficulty": [
+  "clean",
+  "direct"
+ ],
  "rule_types": [
   "QUANTITY_SESSION",
   "SUPPLEMENT_WITHOUT_MAIN",

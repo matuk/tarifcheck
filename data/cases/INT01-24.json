@@ -1,6 +1,9 @@
 {
  "id": "INT01-24",
  "focus": "Bericht an den Versicherer 12 Minuten dokumentiert, 20 Minuten erfasst",
+ "difficulty": [
+  "quantity"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "female",

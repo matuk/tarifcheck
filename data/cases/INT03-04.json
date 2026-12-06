@@ -1,0 +1,27 @@
+{
+ "id": "INT03-04",
+ "focus": "Abkürzung: TTE ist nicht erfasst",
+ "difficulty": [
+  "synonym"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen eines neu aufgefallenen Herzgeräuschs. TTE durchgeführt (M-Mode, 2-D, Doppler und Farb-Doppler): normale linksventrikuläre Funktion, leichte Mitralinsuffizienz. Besprechung des Befundes. Dauer der Konsultation 12 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 7
+  }
+ ]
+}

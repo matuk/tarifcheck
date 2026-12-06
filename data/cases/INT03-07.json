@@ -1,0 +1,27 @@
+{
+ "id": "INT03-07",
+ "focus": "Dauer nur als Beginn und Ende dokumentiert, zu wenige Minuten erfasst",
+ "difficulty": [
+  "quantity"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Besprechung der Befunde nach Abklärung einer Anämie. Ausführliche Erklärung der Resultate und der weiteren Schritte, Fragen des Patienten beantwortet. Beginn der Konsultation 14.05 Uhr, Ende 14.23 Uhr.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 8
+  }
+ ]
+}

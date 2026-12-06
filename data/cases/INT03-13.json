@@ -1,0 +1,37 @@
+{
+ "id": "INT03-13",
+ "focus": "Langer Bericht, alles erfasst, mehrere Verneinungen als Falle",
+ "difficulty": [
+  "clean",
+  "long_text",
+  "negation"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Oberbauchbeschwerden nach dem Essen seit zwei Wochen. Anamnese: kein Erbrechen, kein Gewichtsverlust, Stuhl unauffällig, keine Schmerzmittel. Kapilläre Blutentnahme durch die MPA zur Blutzuckerbestimmung: 5,4 mmol/l. Ruhe-EKG mit 12 Ableitungen geschrieben und ausgewertet, um eine kardiale Ursache auszuschliessen: unauffällig. Eine Sonografie des Abdomens ist bei fehlenden Alarmzeichen vorerst nicht nötig, auf ein Röntgen wurde verzichtet. Procedere: Versuch mit einem Säureblocker, Kontrolle in drei Wochen. Dauer der Konsultation 16 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 11
+  },
+  {
+   "code": "AK.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

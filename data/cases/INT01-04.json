@@ -1,6 +1,10 @@
 {
  "id": "INT01-04",
  "focus": "Sauberer Fall mit Tippfehlern: Wundversorgung in Lokalanästhesie",
+ "difficulty": [
+  "clean",
+  "typo"
+ ],
  "rule_types": [],
  "patient": {
   "sex": "male",

@@ -26,6 +26,27 @@ class Side(StrEnum):
     RIGHT = "R"
 
 
+class Difficulty(StrEnum):
+    """What makes a case hard, for the eval report (intents/INT-03.md)."""
+
+    CLEAN = "clean"  # documentation and billing agree; no finding expected
+    DIRECT = "direct"  # the service is named in plain words
+    NEGATION = "negation"  # waived, declined, postponed, planned, not performed
+    SYNONYM = "synonym"  # paraphrase or abbreviation instead of the catalogue wording
+    TYPO = "typo"  # typing error in the key term or in a code
+    QUANTITY = "quantity"  # minutes, images, centimetres, counts
+    NOT_MENTIONED = "not_mentioned"  # billed, absent from the documentation
+    IMPLIED = "implied"  # the service follows from the text without being named
+    LONG_TEXT = "long_text"  # a long report with several services
+    EXCLUSION = "exclusion"  # cumulation rules
+    FLAT_RATE = "flat_rate"  # flat rate next to single services
+    DEPENDENCY = "dependency"  # supplement or reference service and its main service
+    SIDE = "side"  # side required or counted per side
+    PATIENT = "patient"  # sex or age of the patient
+    UNKNOWN_CODE = "unknown_code"  # code outside the catalogue
+    MIXED = "mixed"  # a rule finding and a documentation finding in one case
+
+
 class PatientAge(_Model):
     """Completed age, e.g. 16 years and 12 days, or 2 months and 5 days."""
 
@@ -54,6 +75,7 @@ class ServiceItem(_Model):
 class Case(_Model):
     id: str
     focus: str  # what the case is about, in German
+    difficulty: tuple[Difficulty, ...] = ()  # every repository case names at least one
     rule_types: tuple[str, ...] = ()  # finding types the case exercises, with or without finding
     patient: Patient
     documentation: str  # clinical documentation, German free text

@@ -1,0 +1,313 @@
+{
+ "mode": "baseline",
+ "catalog_version": "1.4c_260402",
+ "gold_path": "evals/gold_INT-*.json",
+ "cases": 24,
+ "by_type": {
+  "MISSING": {
+   "true_positives": 1,
+   "false_positives": 2,
+   "missed": 5,
+   "positive_cases": 6,
+   "negative_cases": 18
+  },
+  "UNSUPPORTED": {
+   "true_positives": 2,
+   "false_positives": 0,
+   "missed": 6,
+   "positive_cases": 8,
+   "negative_cases": 16
+  },
+  "QUANTITY": {
+   "true_positives": 2,
+   "false_positives": 1,
+   "missed": 5,
+   "positive_cases": 7,
+   "negative_cases": 17
+  }
+ },
+ "total": {
+  "true_positives": 5,
+  "false_positives": 3,
+  "missed": 16,
+  "positive_cases": 21,
+  "negative_cases": 3
+ },
+ "errors": [
+  {
+   "case_id": "INT01-05",
+   "focus": "Dokumentiertes EKG ist nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "TK.00.0010"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-07",
+   "focus": "Abkürzung: Sono des ganzen Abdomens ist nicht erfasst",
+   "false_positives": [
+    [
+     "MISSING",
+     "AA.05.0060"
+    ]
+   ],
+   "missed": [
+    [
+     "MISSING",
+     "GK.05.0010"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-13",
+   "focus": "Verneinung: Röntgen erfasst, laut Dokumentation darauf verzichtet",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "GG.00.0160"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-16",
+   "focus": "Weitere Röntgenaufnahme erfasst, dokumentiert ist nur eine Aufnahme",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "GG.00.0470"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-21",
+   "focus": "Drei Röntgenaufnahmen der LWS dokumentiert, zwei erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "GG.00.0110"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT01-22",
+   "focus": "Wundlänge 4 cm dokumentiert, 2 cm erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "MK.15.0050"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-02",
+   "focus": "Langer Bericht: Fahrradergometrie ist nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "TK.00.0110"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-03",
+   "focus": "Fachbegriff: Dermatoskopie ist nicht erfasst",
+   "false_positives": [
+    [
+     "MISSING",
+     "AA.05.0080"
+    ]
+   ],
+   "missed": [
+    [
+     "MISSING",
+     "MK.00.0020"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-04",
+   "focus": "Abkürzung: TTE ist nicht erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "MISSING",
+     "TK.05.0010"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-05",
+   "focus": "Auswärts angefertigtes Röntgen ist erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "GG.00.0160"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-06",
+   "focus": "Spirometrie ohne Bronchodilatation, Zuschlag ist erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "TG.05.0040"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-07",
+   "focus": "Dauer nur als Beginn und Ende dokumentiert, zu wenige Minuten erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "AA.00.0020"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-08",
+   "focus": "Zwei Nägel extrahiert, einer erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "MK.20.0030"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-09",
+   "focus": "Beide Knie in zwei Ebenen, zweite Aufnahme nur für eine Seite erfasst",
+   "false_positives": [],
+   "missed": [
+    [
+     "QUANTITY",
+     "GG.00.0430"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-11",
+   "focus": "Pauschale neben Einzelleistungen, dazu Folgeminuten ohne Beleg",
+   "false_positives": [
+    [
+     "QUANTITY",
+     "AA.00.0020"
+    ]
+   ],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "AA.00.0020"
+    ]
+   ]
+  },
+  {
+   "case_id": "INT03-12",
+   "focus": "Ausschluss Ergometrie und Rhythmusstreifen, der Rhythmusstreifen ist zudem nicht dokumentiert",
+   "false_positives": [],
+   "missed": [
+    [
+     "UNSUPPORTED",
+     "TK.00.0050"
+    ]
+   ]
+  }
+ ],
+ "findings_by_assumption": {},
+ "uncovered": [],
+ "thresholds": null,
+ "label": "baseline_v1_dev",
+ "details": {
+  "Split": "`dev` (`evals/splits.json`)",
+  "System": "`keyword-baseline v1`"
+ },
+ "system": "keyword-baseline v1",
+ "split": "dev",
+ "usage": {},
+ "by_difficulty": {
+  "clean": {
+   "cases": 3,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "direct": {
+   "cases": 2,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "exclusion": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "flat_rate": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 1
+  },
+  "long_text": {
+   "cases": 3,
+   "expected": 2,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "mixed": {
+   "cases": 2,
+   "expected": 2,
+   "correct": 0,
+   "false_positives": 1
+  },
+  "negation": {
+   "cases": 5,
+   "expected": 4,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "not_mentioned": {
+   "cases": 3,
+   "expected": 3,
+   "correct": 2,
+   "false_positives": 0
+  },
+  "quantity": {
+   "cases": 9,
+   "expected": 9,
+   "correct": 2,
+   "false_positives": 1
+  },
+  "side": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "synonym": {
+   "cases": 6,
+   "expected": 5,
+   "correct": 1,
+   "false_positives": 2
+  }
+ },
+ "dropped": {
+  "quantity_not_different": 21
+ },
+ "failed_cases": {},
+ "passed": true
+}

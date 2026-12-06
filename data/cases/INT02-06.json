@@ -1,6 +1,10 @@
 {
  "id": "INT02-06",
  "focus": "Unbekannter Code: Tippfehler in der letzten Ziffer",
+ "difficulty": [
+  "unknown_code",
+  "typo"
+ ],
  "rule_types": [
   "UNKNOWN_CODE",
   "SUPPLEMENT_WITHOUT_MAIN"

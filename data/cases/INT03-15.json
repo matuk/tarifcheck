@@ -1,0 +1,32 @@
+{
+ "id": "INT03-15",
+ "focus": "Umschreibung: Messung nach Salbutamol, Zuschlag Bronchodilatation fehlt",
+ "difficulty": [
+  "synonym",
+  "implied"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen pfeifender Atmung bei Anstrengung. Kleine Spirometrie mit drei Messungen, danach Inhalation von Salbutamol und nach 15 Minuten erneut drei Messungen: FEV1 steigt um 14 Prozent. Beurteilung: reversible Obstruktion. Dauer der Konsultation 13 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 8
+  },
+  {
+   "code": "TG.05.0030",
+   "quantity": 1
+  }
+ ]
+}

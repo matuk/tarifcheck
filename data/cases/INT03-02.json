@@ -1,0 +1,32 @@
+{
+ "id": "INT03-02",
+ "focus": "Langer Bericht: Fahrradergometrie ist nicht erfasst",
+ "difficulty": [
+  "long_text",
+  "synonym"
+ ],
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 58,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Verlaufskontrolle bei koronarer Herzkrankheit, Stent vor zwei Jahren. Die Patientin berichtet über gute Leistungsfähigkeit im Alltag, keine Angina pectoris. Medikation unverändert. Ruhe-EKG mit 12 Ableitungen geschrieben und ausgewertet: Sinusrhythmus, unverändert zum Vorbefund. Anschliessend Fahrradergometrie mit 12 Ableitungen bis 125 Watt, Abbruch wegen muskulärer Erschöpfung, keine ST-Senkungen, normales Blutdruckverhalten. Beurteilung: stabiler Verlauf. Nächste Kontrolle in einem Jahr. Dauer der Konsultation 15 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 10
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

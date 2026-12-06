@@ -1,6 +1,9 @@
 {
  "id": "INT02-13",
  "focus": "Gleichstand von Verbot und Erlaubnis (Annahme A-02): Kinderzuschlag neben hausärztlicher Umfeldarbeit",
+ "difficulty": [
+  "exclusion"
+ ],
  "rule_types": [
   "NOT_CUMULABLE",
   "ONLY_CUMULABLE",

@@ -1,6 +1,9 @@
 {
  "id": "INT02-20",
  "focus": "Zuschlag ohne Hauptleistung: Folgeminuten ohne Grundkonsultation",
+ "difficulty": [
+  "dependency"
+ ],
  "rule_types": [
   "SUPPLEMENT_WITHOUT_MAIN"
  ],

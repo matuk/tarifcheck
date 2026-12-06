@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      claude_split:
+        description: "Also run the documentation check with Claude on this split (dev or test); empty = skip"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    # Offline in the sense of the project: no Claude API key. The tariff files are
+    # downloaded from the publisher and verified by SHA-256 (data/tariff/sources.toml).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - name: Restore the imported catalogue
+        id: tariff
+        uses: actions/cache@v4
+        with:
+          path: data/tariff/*/
+          key: tariff-${{ hashFiles('data/tariff/sources.toml', 'src/tarifcheck/tariff_import.py', 'src/tarifcheck/tariff_rule_parser.py', 'src/tarifcheck/catalog.py') }}
+      - name: Import the catalogue (download, verify, convert)
+        if: steps.tariff.outputs.cache-hit != 'true'
+        run: python -m tarifcheck.tariff_import --version 1.4c
+      - run: ruff check .
+      - run: pytest -q
+      - name: Rule eval (precision and recall must be 1.0)
+        run: python -m tarifcheck eval --mode rules
+      - name: Keyword baseline and comparison reports
+        run: |
+          python -m tarifcheck eval --mode baseline --split dev
+          python -m tarifcheck eval --mode baseline --split test
+          python -m tarifcheck report --split dev
+          python -m tarifcheck report --split test
+      - name: Committed eval results are up to date
+        run: git diff --exit-code -- evals/results
+
+  claude:
+    # Manual run with the repository secret ANTHROPIC_API_KEY. Costs API usage.
+    if: github.event_name == 'workflow_dispatch' && inputs.claude_split != ''
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - uses: actions/cache@v4
+        with:
+          path: data/tariff/*/
+          key: tariff-${{ hashFiles('data/tariff/sources.toml', 'src/tarifcheck/tariff_import.py', 'src/tarifcheck/tariff_rule_parser.py', 'src/tarifcheck/catalog.py') }}
+      - run: test -d data/tariff/1.4c_260402 || python -m tarifcheck.tariff_import --version 1.4c
+      - name: Documentation check with Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SPLIT: ${{ inputs.claude_split }}
+        run: |
+          set +e
+          python -m tarifcheck eval --mode claude --split "$SPLIT"
+          code=$?
+          # 1 = below the thresholds (see the report), anything higher = the run itself broke
+          if [ "$code" -gt 1 ]; then exit "$code"; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: claude-eval-${{ inputs.claude_split }}
+          path: |
+            evals/results/claude_*.md
+            evals/results/claude_*.json
+            !evals/results/*_findings.json

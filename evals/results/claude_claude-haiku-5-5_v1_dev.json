@@ -1,0 +1,130 @@
+{
+ "mode": "claude",
+ "catalog_version": "1.4c_260402",
+ "gold_path": "evals/gold_INT-*.json",
+ "cases": 24,
+ "by_type": {
+  "MISSING": {
+   "true_positives": 6,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 6,
+   "negative_cases": 18
+  },
+  "UNSUPPORTED": {
+   "true_positives": 8,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 8,
+   "negative_cases": 16
+  },
+  "QUANTITY": {
+   "true_positives": 7,
+   "false_positives": 0,
+   "missed": 0,
+   "positive_cases": 7,
+   "negative_cases": 17
+  }
+ },
+ "total": {
+  "true_positives": 21,
+  "false_positives": 0,
+  "missed": 0,
+  "positive_cases": 21,
+  "negative_cases": 3
+ },
+ "errors": [],
+ "findings_by_assumption": {},
+ "uncovered": [],
+ "thresholds": {
+  "precision": 0.85,
+  "recall": 0.9,
+  "require_coverage": true
+ },
+ "label": "claude_claude-haiku-5-5_v1_dev",
+ "details": {
+  "Split": "`dev` (`evals/splits.json`)",
+  "Model": "`claude-haiku-5-5`",
+  "Prompt": "`doc_check_v1`",
+  "Tokens": "cache_creation_input_tokens 58010, cache_read_input_tokens 1334230, input_tokens 36336, output_tokens 8534"
+ },
+ "system": "claude-haiku-5-5 doc_check_v1",
+ "split": "dev",
+ "usage": {
+  "cache_creation_input_tokens": 58010,
+  "cache_read_input_tokens": 1334230,
+  "input_tokens": 36336,
+  "output_tokens": 8534
+ },
+ "by_difficulty": {
+  "clean": {
+   "cases": 3,
+   "expected": 0,
+   "correct": 0,
+   "false_positives": 0
+  },
+  "direct": {
+   "cases": 2,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "exclusion": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "flat_rate": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "long_text": {
+   "cases": 3,
+   "expected": 2,
+   "correct": 2,
+   "false_positives": 0
+  },
+  "mixed": {
+   "cases": 2,
+   "expected": 2,
+   "correct": 2,
+   "false_positives": 0
+  },
+  "negation": {
+   "cases": 5,
+   "expected": 4,
+   "correct": 4,
+   "false_positives": 0
+  },
+  "not_mentioned": {
+   "cases": 3,
+   "expected": 3,
+   "correct": 3,
+   "false_positives": 0
+  },
+  "quantity": {
+   "cases": 9,
+   "expected": 9,
+   "correct": 9,
+   "false_positives": 0
+  },
+  "side": {
+   "cases": 1,
+   "expected": 1,
+   "correct": 1,
+   "false_positives": 0
+  },
+  "synonym": {
+   "cases": 6,
+   "expected": 5,
+   "correct": 5,
+   "false_positives": 0
+  }
+ },
+ "dropped": {},
+ "failed_cases": {},
+ "passed": true
+}
