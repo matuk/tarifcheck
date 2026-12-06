@@ -299,3 +299,55 @@ def test_eval_baseline_and_report_run_offline(doc_project, capsys):
     assert "| Finding type | keyword-baseline v1 | claude-sonnet-5-5 doc_check_v1 |" in text
     assert main([*common, "report", "--split", "test", *out]) == 2
     assert "No eval results for split 'test'" in capsys.readouterr().err
+
+
+# --- review queue (INT-04) -----------------------------------------------------------------
+
+
+def queue_arguments(common, tmp_path):
+    paths = ["--queue", str(tmp_path / "review" / "queue.json")]
+    paths += ["--audit", str(tmp_path / "audit" / "audit.jsonl")]
+    return [*common, "queue", "--cases", str(tmp_path / "cases"), *paths]
+
+
+def test_queue_with_rules_only_writes_the_queue_and_the_audit_log(project, capsys):
+    from tarifcheck.review import load_queue
+
+    common, _, tmp_path = project
+    assert main(queue_arguments(common, tmp_path)) == 0
+    assert "2 cases, 1 findings (rules only), 1 new in the audit log" in capsys.readouterr().out
+    queue = load_queue(tmp_path / "review" / "queue.json")
+    assert [(e.case_id, len(e.findings), e.doc_check) for e in queue.entries] == [
+        ("T-1", 1, None),
+        ("T-2", 0, None),
+    ]
+    assert main(queue_arguments(common, tmp_path)) == 0  # a second run logs nothing twice
+    assert "0 new in the audit log" in capsys.readouterr().out
+    assert len((tmp_path / "audit" / "audit.jsonl").read_text().splitlines()) == 1
+
+
+def test_queue_with_claude_adds_documentation_findings_for_the_chosen_case(doc_project, capsys):
+    from tarifcheck.review import load_queue
+
+    common, _, shared, tmp_path, use = doc_project
+    client = use(FakeClient([reported("UNSUPPORTED", "ZZ.00.0010")]))
+    arguments = [*queue_arguments(common, tmp_path), "--with-claude", "--case", "T-1", *shared]
+    assert main(arguments) == 0
+    assert "rules and claude-sonnet-5-5 doc_check_v1" in capsys.readouterr().out
+    (entry,) = load_queue(tmp_path / "review" / "queue.json").entries
+    assert client.calls == 1 and entry.doc_check.model == "claude-sonnet-5-5"
+    assert [f.type.value for f in entry.findings] == ["FLAT_RATE_MIX", "UNSUPPORTED"]
+
+
+def test_queue_marks_a_refused_case_and_rejects_an_unknown_case(doc_project, capsys):
+    from tarifcheck.review import load_queue
+
+    common, _, shared, tmp_path, use = doc_project
+    use(FakeClient(stop_reason="refusal"))
+    arguments = [*queue_arguments(common, tmp_path), "--with-claude", "--case", "T-1", *shared]
+    assert main(arguments) == 0
+    assert "without a usable answer: ['T-1']" in capsys.readouterr().out
+    (entry,) = load_queue(tmp_path / "review" / "queue.json").entries
+    assert entry.doc_check_error and len(entry.findings) == 1
+    assert main([*queue_arguments(common, tmp_path), "--case", "nope"]) == 2
+    assert "Unknown cases: ['nope']" in capsys.readouterr().err

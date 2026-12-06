@@ -97,10 +97,12 @@ evals/splits.json           dev/test split of case IDs
 evals/results/              reports and metrics (.md, .json) per mode and model version, comparison reports
 intents/INT-xx.md           intents
 prompts/                    versioned prompts
-src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate, report, cli
+src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate, report, review, cli
 .github/workflows/ci.yml    lint, tests, rule eval, baseline and comparison report (no API key)
 src/sap_mock_mcp/           MCP server: list_cases, get_case, get_service_items (read-only)
-app/                        Streamlit review app
+app/                        Streamlit review app (reads the queue, writes only the audit log)
+review/queue.json           review queue (generated, in .gitignore)
+audit/audit.jsonl           append-only audit log (generated, in .gitignore)
 tests/
 docs/                       PRD, architecture, ADRs
 ```
@@ -108,13 +110,14 @@ docs/                       PRD, architecture, ADRs
 ## Commands
 
 ```bash
-pip install -e ".[dev]"
+pip install -e ".[dev,app]"                             # app = Streamlit, only for the review app
 python -m tarifcheck.tariff_import --version 1.4c   # downloads and converts TARDOC and the flat-rate codes
 pytest -q && ruff check .
 python -m tarifcheck eval --mode rules              # offline, deterministic rule check
 python -m tarifcheck eval --mode baseline --split dev   # keyword baseline, no API key
 python -m tarifcheck eval --mode claude --split dev     # needs ANTHROPIC_API_KEY
 python -m tarifcheck report --split dev                 # comparison of baseline and Claude runs
+python -m tarifcheck queue [--with-claude]              # fill the review queue (Claude needs the key)
 python -m sap_mock_mcp                              # start the SAP mock (stdio)
 streamlit run app/review.py                         # review app
 ```

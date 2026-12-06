@@ -5,6 +5,7 @@ python -m tarifcheck eval --mode rules
 python -m tarifcheck eval --mode baseline --split dev    # keyword baseline, offline
 python -m tarifcheck eval --mode claude --split dev      # live calls, needs credentials
 python -m tarifcheck report --split dev                  # baseline next to the Claude runs
+python -m tarifcheck queue [--with-claude]               # findings for the review app
 """
 
 import argparse
@@ -47,6 +48,15 @@ from tarifcheck.evaluate import (
 from tarifcheck.findings import DOC_FINDING_TYPES, RULE_FINDING_TYPES, Finding
 from tarifcheck.pipeline import run_case
 from tarifcheck.report import write_comparison
+from tarifcheck.review import (
+    DEFAULT_AUDIT_PATH,
+    DEFAULT_QUEUE_PATH,
+    AuditLog,
+    DocCheck,
+    build_queue,
+    load_review_cases,
+    save_queue,
+)
 from tarifcheck.rules import check_case
 from tarifcheck.tariff_import import SOURCES_FILENAME, TariffImportError, load_sources
 
@@ -60,7 +70,7 @@ class CliError(Exception):
     pass
 
 
-def _load_tariff(version: str | None, data_dir: Path) -> tuple[Catalog, FlatRateCatalog | None]:
+def load_tariff(version: str | None, data_dir: Path) -> tuple[Catalog, FlatRateCatalog | None]:
     """The catalogue of a tariff version. Without a version, the registry must hold one."""
     sources = load_sources(data_dir / SOURCES_FILENAME)
     version = version or os.environ.get(ENV_TARIFF_VERSION)
@@ -86,7 +96,7 @@ def _model() -> str:
 
 
 def _check(args: argparse.Namespace) -> int:
-    catalog, flat_rates = _load_tariff(args.tariff_version, args.data_dir)
+    catalog, flat_rates = load_tariff(args.tariff_version, args.data_dir)
     doc_checker = None
     if args.with_claude:
         client, prompt = _make_client(), load_prompt(args.prompt_version, args.prompts)
@@ -115,7 +125,7 @@ def _split_cases(args: argparse.Namespace):
 
 def _eval_baseline(args: argparse.Namespace) -> int:
     """Keyword baseline on one split: offline, deterministic, a reference without a target."""
-    catalog, _ = _load_tariff(args.tariff_version, args.data_dir)
+    catalog, _ = load_tariff(args.tariff_version, args.data_dir)
     cases = _split_cases(args)
     findings: dict[str, list[Finding]] = {}
     dropped: Counter[str] = Counter()
@@ -147,7 +157,7 @@ def _eval_baseline(args: argparse.Namespace) -> int:
 def _eval_claude(args: argparse.Namespace) -> int:
     """Documentation check on one split. One live request per case, in sequence, so that
     every request after the first reads the catalogue from the prompt cache."""
-    catalog, _ = _load_tariff(args.tariff_version, args.data_dir)
+    catalog, _ = load_tariff(args.tariff_version, args.data_dir)
     gold = load_gold(args.gold)
     cases = _split_cases(args)
     prompt = load_prompt(args.prompt_version, args.prompts)
@@ -222,7 +232,7 @@ def _eval(args: argparse.Namespace) -> int:
         return _eval_claude(args)
     if args.mode == MODE_BASELINE:
         return _eval_baseline(args)
-    catalog, flat_rates = _load_tariff(args.tariff_version, args.data_dir)
+    catalog, flat_rates = load_tariff(args.tariff_version, args.data_dir)
     cases = load_cases(args.cases)
     gold = load_gold(args.gold)
     cases = [case for case in cases if case.id in gold.cases or not args.labelled_only]
@@ -241,6 +251,46 @@ def _eval(args: argparse.Namespace) -> int:
 
 def _comparison(args: argparse.Namespace) -> int:
     print(f"Report: {write_comparison(args.split, args.out)}")
+    return 0
+
+
+def _queue(args: argparse.Namespace) -> int:
+    """Check the cases and put the findings into the review queue and the audit log."""
+    catalog, flat_rates = load_tariff(args.tariff_version, args.data_dir)
+    cases = load_review_cases(args.cases)
+    if args.case:
+        unknown = sorted(set(args.case) - {case.id for case in cases})
+        if unknown:
+            raise CliError(f"Unknown cases: {unknown}")
+        cases = [case for case in cases if case.id in args.case]
+    doc_checker = doc_check = None
+    if args.with_claude:
+        client, prompt, model = (
+            _make_client(),
+            load_prompt(args.prompt_version, args.prompts),
+            _model(),
+        )
+        doc_check = DocCheck(model=model, prompt_version=prompt.version)
+
+        def doc_checker(case):
+            return check_case_with_claude(case, catalog, client=client, prompt=prompt, model=model)
+
+    queue = build_queue(cases, catalog, flat_rates, doc_checker=doc_checker, doc_check=doc_check)
+    save_queue(queue, args.queue)
+    logged = AuditLog(args.audit).record_queue(queue)
+    findings = sum(len(entry.findings) for entry in queue.entries)
+    failed = [entry.case_id for entry in queue.entries if entry.doc_check_error]
+    checks = (
+        f"rules and {doc_check.model} doc_check_{doc_check.prompt_version}"
+        if doc_check
+        else "rules only"
+    )
+    print(
+        f"{len(queue.entries)} cases, {findings} findings ({checks}), {logged} new in the audit log"
+    )
+    if failed:
+        print(f"Documentation check without a usable answer: {failed}")
+    print(f"Queue: {args.queue}")
     return 0
 
 
@@ -288,6 +338,17 @@ def main(argv: list[str] | None = None) -> int:
     comparison.add_argument("--split", required=True, help="dev or test")
     comparison.add_argument("--out", type=Path, default=DEFAULT_RESULTS_DIR)
     comparison.set_defaults(run=_comparison)
+
+    queue = commands.add_parser("queue", help="check the cases and fill the review queue")
+    queue.add_argument(
+        "--with-claude", action="store_true", help="also run the documentation check (live calls)"
+    )
+    queue.add_argument("--case", action="append", help="only this case ID; may be repeated")
+    _add_prompt_arguments(queue)
+    queue.add_argument("--cases", type=Path, default=DEFAULT_CASES_DIR)
+    queue.add_argument("--queue", type=Path, default=DEFAULT_QUEUE_PATH)
+    queue.add_argument("--audit", type=Path, default=DEFAULT_AUDIT_PATH)
+    queue.set_defaults(run=_queue)
 
     args = parser.parse_args(argv)
     try:

@@ -1,0 +1,270 @@
+"""Review app (INT-04): case and findings on one page, a decision per finding.
+
+    streamlit run app/review.py
+
+German UI. The app reads the review queue and writes only to the audit log. It
+never calls a model: ``python -m tarifcheck queue --with-claude`` fills the queue.
+Demo with synthetic cases; findings are suggestions for review.
+"""
+
+import html
+import os
+from pathlib import Path
+
+import streamlit as st
+
+from tarifcheck.cases import DEFAULT_CASES_DIR, Case
+from tarifcheck.catalog import DEFAULT_DATA_DIR, Catalog, FlatRateCatalog
+from tarifcheck.cli import load_tariff
+from tarifcheck.findings import Evidence, Finding
+from tarifcheck.review import (
+    COMMENT,
+    CONFIRMED,
+    DEFAULT_AUDIT_PATH,
+    DEFAULT_QUEUE_PATH,
+    REJECTED,
+    AuditLog,
+    Queue,
+    QueueEntry,
+    ReviewState,
+    build_queue,
+    finding_id,
+    highlight,
+    load_queue,
+    load_review_cases,
+    save_queue,
+    summarize,
+)
+
+ENV_QUEUE = "TARIFCHECK_QUEUE"
+ENV_AUDIT = "TARIFCHECK_AUDIT"
+ENV_CASES = "TARIFCHECK_CASES"
+ENV_DATA_DIR = "TARIFCHECK_DATA_DIR"
+
+CASE_LIST = "Fallliste"
+NOTICE = (
+    "Demo mit synthetischen Fällen. Befunde sind Hinweise zur Prüfung, "
+    "keine Aussage zur Abrechnung."
+)
+DECISION_LABELS = {CONFIRMED: "Bestätigt", REJECTED: "Verworfen", None: "Offen"}
+SIDE_LABELS = {"L": "links", "R": "rechts", None: "-"}
+NOT_CHECKED = "nicht geprüft"
+
+
+def _path(variable: str, default: Path) -> Path:
+    return Path(os.environ.get(variable) or default)
+
+
+@st.cache_resource
+def _tariff(data_dir: str) -> tuple[Catalog, FlatRateCatalog | None]:
+    return load_tariff(None, Path(data_dir))
+
+
+def _load_or_build_queue(path: Path, cases: list[Case], catalog, flat_rates, log) -> Queue:
+    """Without a queue the app builds one from the rule check, so one command starts it."""
+    if path.is_file():
+        return load_queue(path)
+    queue = build_queue(cases, catalog, flat_rates)
+    save_queue(queue, path)
+    log.record_queue(queue)
+    st.session_state["queue_built"] = True
+    return queue
+
+
+def _title(code: str, catalog: Catalog, flat_rates: FlatRateCatalog | None) -> str:
+    if catalog.has_code(code):
+        return catalog.get(code).title
+    if flat_rates is not None and flat_rates.has_code(code):
+        return f"{flat_rates.get(code).title} (ambulante Pauschale)"
+    return "nicht im Katalog"
+
+
+# --- case list --------------------------------------------------------------------------
+
+
+def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, ReviewState]) -> None:
+    st.header(CASE_LIST)
+    only_open = st.toggle("Nur Fälle mit offenen Befunden", key="only_open")
+    rows = []
+    for entry in queue.entries:
+        summary = summarize(entry, states)
+        if only_open and not summary.open:
+            continue
+        doc = NOT_CHECKED if summary.doc_findings is None else str(summary.doc_findings)
+        rows.append(
+            {
+                "Fall": entry.case_id,
+                "Thema": cases[entry.case_id].focus,
+                "Befunde Regeln": summary.rule_findings,
+                "Befunde Claude": doc,
+                "Offen": summary.open,
+                "Entschieden": summary.decided,
+            }
+        )
+    total = sum(row["Offen"] for row in rows)
+    st.caption(f"{len(rows)} Fälle, {total} offene Befunde. Fall in der Seitenleiste wählen.")
+    st.dataframe(rows, hide_index=True, width="stretch")
+
+
+# --- case view --------------------------------------------------------------------------
+
+
+def _documentation_html(case: Case, entry: QueueEntry, numbers: dict[str, int]) -> str:
+    parts = []
+    for segment in highlight(case.documentation, entry.doc_findings):
+        text = html.escape(segment.text).replace("\n", "<br>")
+        if segment.finding_ids:
+            labels = ", ".join(str(numbers[identifier]) for identifier in segment.finding_ids)
+            text = f"<mark>{text}</mark><sup>[{labels}]</sup>"
+        parts.append(text)
+    return f'<div style="line-height:1.7">{"".join(parts)}</div>'
+
+
+def _decide(log: AuditLog, finding: Finding, decision: str, comment_key: str) -> None:
+    comment = st.session_state.get(comment_key, "")
+    if decision == COMMENT and not comment.strip():
+        return
+    log.record_decision(finding, decision, comment)
+    st.session_state[comment_key] = ""
+
+
+def _show_finding(finding: Finding, number: int, state: ReviewState, log: AuditLog) -> None:
+    identifier = finding_id(finding)
+    with st.container(border=True):
+        st.markdown(f"**[{number}] {finding.type.value} · {finding.code}**")
+        st.write(finding.message)
+        if finding.quote:
+            st.markdown(f"Zitat: «{finding.quote}»")
+        elif finding.evidence is Evidence.NOT_DOCUMENTED:
+            st.markdown("Beleg: nicht dokumentiert (die Leistung kommt im Text nicht vor)")
+        if finding.billed_quantity is not None and finding.documented_quantity is not None:
+            st.markdown(
+                f"Erfasst: {finding.billed_quantity}, dokumentiert: {finding.documented_quantity}"
+            )
+        if finding.rule_text:
+            st.markdown(f"Regel: {finding.rule_text}")
+        for assumption in finding.assumptions:
+            st.badge(f"Annahme {assumption}", color="orange")
+        origin = [f"Katalog {finding.catalog_version}"]
+        if finding.rule_id:
+            origin.append(f"Regel-ID {finding.rule_id}")
+        if finding.sources:
+            origin.append("Quellen: " + ", ".join(finding.sources))
+        if finding.model:
+            origin.append(f"Modell {finding.model}, Prompt {finding.prompt_version}")
+        if finding.related_codes:
+            origin.append("Beteiligte Codes: " + ", ".join(finding.related_codes))
+        st.caption(" · ".join(origin))
+
+        status = DECISION_LABELS[state.decision]
+        if state.decided_at:
+            status += f" am {state.decided_at[:16].replace('T', ' ')} UTC"
+        st.markdown(f"Entscheid: **{status}**")
+        for comment in state.comments:
+            st.caption(f"Kommentar: {comment}")
+        comment_key = f"comment_{identifier}"
+        st.text_input("Kommentar (optional)", key=comment_key)
+        confirm, reject, note = st.columns(3)
+        arguments = (log, finding)
+        confirm.button(
+            "Bestätigen", key=f"confirm_{identifier}", on_click=_decide,
+            args=(*arguments, CONFIRMED, comment_key),
+        )  # fmt: skip
+        reject.button(
+            "Verwerfen", key=f"reject_{identifier}", on_click=_decide,
+            args=(*arguments, REJECTED, comment_key),
+        )  # fmt: skip
+        note.button(
+            "Nur kommentieren", key=f"comment_button_{identifier}", on_click=_decide,
+            args=(*arguments, COMMENT, comment_key),
+        )  # fmt: skip
+
+
+def _show_case(
+    case: Case,
+    entry: QueueEntry,
+    states: dict[str, ReviewState],
+    log: AuditLog,
+    catalog: Catalog,
+    flat_rates: FlatRateCatalog | None,
+) -> None:
+    st.header(f"Fall {case.id}")
+    st.caption(case.focus)
+    numbers = {finding_id(f): index for index, f in enumerate(entry.findings, start=1)}
+    left, right = st.columns(2, gap="large")
+
+    with left:
+        st.subheader("Dokumentation")
+        st.markdown(_documentation_html(case, entry, numbers), unsafe_allow_html=True)
+        st.subheader("Erfasste Leistungen")
+        services = [
+            {
+                "Code": item.code,
+                "Bezeichnung": _title(item.code, catalog, flat_rates),
+                "Menge": item.quantity,
+                "Seite": SIDE_LABELS[item.side.value if item.side else None],
+            }
+            for item in case.services
+        ]
+        st.dataframe(services, hide_index=True, width="stretch")
+
+    with right:
+        st.subheader("Regelprüfung")
+        st.caption(f"Deterministisch, Katalog {entry.catalog_version}")
+        if not entry.rule_findings:
+            st.write("Keine Befunde.")
+        for finding in entry.rule_findings:
+            identifier = finding_id(finding)
+            _show_finding(finding, numbers[identifier], states.get(identifier, ReviewState()), log)
+
+        st.subheader("Dokumentationsprüfung (Claude)")
+        if entry.doc_check_error:
+            st.warning(f"Die Prüfung ergab keine verwertbare Antwort: {entry.doc_check_error}")
+        elif entry.doc_check is None:
+            st.info(
+                "Für diesen Fall ist die Dokumentationsprüfung nicht gelaufen. "
+                "Start: python -m tarifcheck queue --with-claude"
+            )
+        else:
+            check = entry.doc_check
+            st.caption(f"Modell {check.model}, Prompt {check.prompt_version}")
+            if not entry.doc_findings:
+                st.write("Keine Befunde.")
+            if entry.dropped:
+                dropped = sum(entry.dropped.values())
+                st.caption(f"{dropped} gemeldete Befunde ohne gültigen Beleg wurden verworfen.")
+        for finding in entry.doc_findings:
+            identifier = finding_id(finding)
+            _show_finding(finding, numbers[identifier], states.get(identifier, ReviewState()), log)
+
+
+def main() -> None:
+    st.set_page_config(page_title="tarifcheck: Review", layout="wide")
+    st.title("tarifcheck: Review")
+    st.caption(NOTICE)
+
+    catalog, flat_rates = _tariff(str(_path(ENV_DATA_DIR, DEFAULT_DATA_DIR)))
+    cases = {case.id: case for case in load_review_cases(_path(ENV_CASES, DEFAULT_CASES_DIR))}
+    log = AuditLog(_path(ENV_AUDIT, DEFAULT_AUDIT_PATH))
+    queue_path = _path(ENV_QUEUE, DEFAULT_QUEUE_PATH)
+    queue = _load_or_build_queue(queue_path, list(cases.values()), catalog, flat_rates, log)
+    if st.session_state.get("queue_built"):
+        st.info(
+            "Es gab noch keine Review-Queue. Sie wurde mit der Regelprüfung erstellt; "
+            "die Dokumentationsprüfung startet mit: python -m tarifcheck queue --with-claude"
+        )
+    entries = [entry for entry in queue.entries if entry.case_id in cases]
+    queue = Queue(entries=tuple(entries))
+    states = log.states()
+
+    options = [CASE_LIST, *(entry.case_id for entry in queue.entries)]
+    view = st.sidebar.selectbox("Ansicht", options, key="view")
+    st.sidebar.caption(f"Queue: {queue_path}")
+    st.sidebar.caption(f"Audit-Log: {log.path}")
+    if view == CASE_LIST:
+        _show_case_list(cases, queue, states)
+    else:
+        _show_case(cases[view], queue.entry(view), states, log, catalog, flat_rates)
+
+
+main()
