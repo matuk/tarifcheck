@@ -9,6 +9,8 @@ Demo with synthetic cases; findings are suggestions for review.
 
 import html
 import os
+from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 import streamlit as st
@@ -49,6 +51,10 @@ NOTICE = (
 DECISION_LABELS = {CONFIRMED: "Bestätigt", REJECTED: "Verworfen", None: "Offen"}
 SIDE_LABELS = {"L": "links", "R": "rechts", None: "-"}
 NOT_CHECKED = "nicht geprüft"
+TABLE_GENERATION = "table_generation"
+
+
+type TitleLookup = Callable[[str], str]
 
 
 def _path(variable: str, default: Path) -> Path:
@@ -82,6 +88,18 @@ def _title(code: str, catalog: Catalog, flat_rates: FlatRateCatalog | None) -> s
 # --- case list --------------------------------------------------------------------------
 
 
+def _open_case(view: str) -> None:
+    """Callback: switch the view. Runs before the script, so it may set the selectbox."""
+    st.session_state["view"] = view
+    st.session_state[TABLE_GENERATION] = st.session_state.get(TABLE_GENERATION, 0) + 1
+
+
+def _open_selected_case(table_key: str, case_ids: list[str]) -> None:
+    rows = st.session_state[table_key]["selection"]["rows"]
+    if rows:
+        _open_case(case_ids[rows[0]])
+
+
 def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, ReviewState]) -> None:
     st.header(CASE_LIST)
     only_open = st.toggle("Nur Fälle mit offenen Befunden", key="only_open")
@@ -102,8 +120,19 @@ def _show_case_list(cases: dict[str, Case], queue: Queue, states: dict[str, Revi
             }
         )
     total = sum(row["Offen"] for row in rows)
-    st.caption(f"{len(rows)} Fälle, {total} offene Befunde. Fall in der Seitenleiste wählen.")
-    st.dataframe(rows, hide_index=True, width="stretch")
+    st.caption(
+        f"{len(rows)} Fälle, {total} offene Befunde. Ein Klick auf eine Zeile öffnet den Fall."
+    )
+    # A new key per opened case, so the table comes back without a selected row.
+    key = f"case_table_{st.session_state.get(TABLE_GENERATION, 0)}"
+    st.dataframe(
+        rows,
+        hide_index=True,
+        width="stretch",
+        key=key,
+        on_select=partial(_open_selected_case, key, [row["Fall"] for row in rows]),
+        selection_mode="single-row",
+    )
 
 
 # --- case view --------------------------------------------------------------------------
@@ -128,10 +157,15 @@ def _decide(log: AuditLog, finding: Finding, decision: str, comment_key: str) ->
     st.session_state[comment_key] = ""
 
 
-def _show_finding(finding: Finding, number: int, state: ReviewState, log: AuditLog) -> None:
+def _show_finding(
+    finding: Finding, number: int, state: ReviewState, log: AuditLog, title_of: TitleLookup
+) -> None:
     identifier = finding_id(finding)
     with st.container(border=True):
         st.markdown(f"**[{number}] {finding.type.value} · {finding.code}**")
+        st.markdown(f"{finding.code}: {title_of(finding.code)}")
+        for code in finding.related_codes:
+            st.caption(f"Beteiligt: {code}: {title_of(code)}")
         st.write(finding.message)
         if finding.quote:
             st.markdown(f"Zitat: «{finding.quote}»")
@@ -152,8 +186,6 @@ def _show_finding(finding: Finding, number: int, state: ReviewState, log: AuditL
             origin.append("Quellen: " + ", ".join(finding.sources))
         if finding.model:
             origin.append(f"Modell {finding.model}, Prompt {finding.prompt_version}")
-        if finding.related_codes:
-            origin.append("Beteiligte Codes: " + ", ".join(finding.related_codes))
         st.caption(" · ".join(origin))
 
         status = DECISION_LABELS[state.decision]
@@ -188,8 +220,13 @@ def _show_case(
     catalog: Catalog,
     flat_rates: FlatRateCatalog | None,
 ) -> None:
+    st.button("← Zur Fallliste", on_click=_open_case, args=(CASE_LIST,))
     st.header(f"Fall {case.id}")
     st.caption(case.focus)
+
+    def title_of(code: str) -> str:
+        return _title(code, catalog, flat_rates)
+
     numbers = {finding_id(f): index for index, f in enumerate(entry.findings, start=1)}
     left, right = st.columns(2, gap="large")
 
@@ -200,7 +237,7 @@ def _show_case(
         services = [
             {
                 "Code": item.code,
-                "Bezeichnung": _title(item.code, catalog, flat_rates),
+                "Bezeichnung": title_of(item.code),
                 "Menge": item.quantity,
                 "Seite": SIDE_LABELS[item.side.value if item.side else None],
             }
@@ -215,7 +252,8 @@ def _show_case(
             st.write("Keine Befunde.")
         for finding in entry.rule_findings:
             identifier = finding_id(finding)
-            _show_finding(finding, numbers[identifier], states.get(identifier, ReviewState()), log)
+            state = states.get(identifier, ReviewState())
+            _show_finding(finding, numbers[identifier], state, log, title_of)
 
         st.subheader("Dokumentationsprüfung (Claude)")
         if entry.doc_check_error:
@@ -235,7 +273,8 @@ def _show_case(
                 st.caption(f"{dropped} gemeldete Befunde ohne gültigen Beleg wurden verworfen.")
         for finding in entry.doc_findings:
             identifier = finding_id(finding)
-            _show_finding(finding, numbers[identifier], states.get(identifier, ReviewState()), log)
+            state = states.get(identifier, ReviewState())
+            _show_finding(finding, numbers[identifier], state, log, title_of)
 
 
 def main() -> None:

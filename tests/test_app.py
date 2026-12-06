@@ -76,6 +76,8 @@ def test_case_view_shows_both_sections_and_a_decision_reaches_the_audit_log(app_
     page = texts(app)
     assert "Regelprüfung" in page and "Dokumentationsprüfung (Claude)" in page
     assert "FLAT_RATE_MIX · Z98.01A" in page and "Entscheid: **Offen**" in page
+    assert "Z98.01A: Testpauschale A (ambulante Pauschale)" in page
+    assert "Beteiligt: ZZ.00.0010: Testkonsultation, erste 5 Min." in page
     services = app.dataframe[0].value.to_dict("records")
     assert services[1]["Bezeichnung"] == "Testpauschale A (ambulante Pauschale)"
 
@@ -86,7 +88,8 @@ def test_case_view_shows_both_sections_and_a_decision_reaches_the_audit_log(app_
     assert (decision["event"], decision["decision"]) == ("decision", "rejected")
     assert decision["comment"] == "Pauschale ist korrekt" and decision["case_id"] == "T-1"
 
-    app.selectbox(key="view").select("Fallliste").run()
+    next(button for button in app.button if "Fallliste" in button.label).click().run()
+    assert app.selectbox(key="view").value == "Fallliste"
     rows = app.dataframe[0].value.to_dict("records")
     assert (rows[0]["Offen"], rows[0]["Entschieden"]) == (0, 1)
 
@@ -113,3 +116,20 @@ def test_documentation_findings_are_highlighted_in_the_text(app_env, monkeypatch
     assert "<mark>Synthetischer Testfall</mark><sup>[2]</sup>." in page
     assert "Modell claude-sonnet-5-5, Prompt v1" in page
     assert "UNSUPPORTED · ZZ.00.0010" in page
+
+
+def test_a_selected_table_row_opens_that_case(app_env):
+    """The selection callback of the table, called the way Streamlit calls it."""
+    import importlib.util
+
+    import streamlit as st
+
+    spec = importlib.util.spec_from_file_location("review_app", APP)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)  # renders once in bare mode
+    st.session_state["table"] = {"selection": {"rows": [1]}}
+    module._open_selected_case("table", ["T-1", "T-2"])
+    assert st.session_state["view"] == "T-2"
+    st.session_state["table"] = {"selection": {"rows": []}}  # deselecting changes nothing
+    module._open_selected_case("table", ["T-1", "T-2"])
+    assert st.session_state["view"] == "T-2"
