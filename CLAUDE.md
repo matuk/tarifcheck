@@ -23,7 +23,7 @@ Read these files before planning. They take precedence over your own assumptions
 | `docs/decisions.md` | Decisions made so far (D-xx) |
 | `docs/open_questions.md` | Open questions and the assumptions A-01, A-02 used until they are answered |
 | `docs/development-process.md` | The Intent-Based Development process |
-| `evals/gold.json` | Expected findings. **Written and changed only by a human.** |
+| `evals/gold_INT-xx.json` | Expected findings, one file per intent. **Written and changed only by a human.** |
 | `data/tariff/SOURCES.md` | Source URL, version, download date and SHA-256 of every imported tariff file |
 
 If an intent is ambiguous or contradicts the PRD, ask before writing code.
@@ -50,11 +50,11 @@ If an intent is ambiguous or contradicts the PRD, ask before writing code.
   - **A-02:** the rank of rules follows GI-16 (chapter, subchapter, then position and service group; the lowest level wins). If a prohibition and a permission sit on the same level, the prohibition wins.
   - A-03 to A-07: see `docs/open_questions.md`. Version 2027 will bring many changes, so no hard-coded codes in the logic.
 - **Claude only reads free text.** Claude reports only `MISSING`, `UNSUPPORTED` and `QUANTITY`, never rule violations.
-- **Structured output:** always use a forced tool call (`tool_choice`) with a JSON schema. Never parse free-form text.
+- **Structured output:** always use structured outputs (`client.messages.parse` with a pydantic model as JSON schema, decision D-17). Never parse free-form text. Forced tool calls (`tool_choice`) are rejected by the default model.
 - **Guardrails in code, not just in the prompt:**
   - Codes outside the active catalogue are discarded.
   - Quotes that don't appear verbatim in the documentation are discarded.
-  - Finding without evidence = no finding.
+  - Finding without evidence = no finding. Only exception: `UNSUPPORTED` for a billed service the documentation does not mention at all, marked "nicht dokumentiert" (decision D-18).
 - **Prompts are code.** They live in `prompts/` with a version number. Every change runs the eval before and after.
 - **Data access through MCP.** Cases come either from files or from the SAP mock MCP server, selected via configuration (`TARIFCHECK_SOURCE=file|sap_mock`).
 - **Never write to billing.** The agent only writes to the review queue and the audit log.
@@ -67,7 +67,7 @@ If an intent is ambiguous or contradicts the PRD, ask before writing code.
 - Don't commit the original OAAT files or the full catalogue derived from them. The import script downloads them and checks the SHA-256. Until the terms of use are clarified, the repo contains only the script and the source reference.
 - No SAP logos and no claim that the mock is an official SAP interface. Label it everywhere as "SAP-style mock, synthetic data".
 - No API keys or `.env` files in the repo. Keys only via environment variables.
-- Never change `evals/gold.json` to make tests or evals pass. Propose changes; the user decides.
+- Never change the gold files (`evals/gold_INT-xx.json`) to make tests or evals pass. Propose changes; the user decides.
 - Don't tune prompts on the test split (see Evals).
 - No new dependencies without asking.
 
@@ -91,7 +91,7 @@ data/tariff/<version>/      imported catalogue as JSON (generated, in .gitignore
 src/tarifcheck/tariff_import.py   download + import of the OAAT Excel file
 tests/fixtures/mini_catalog.json  small synthetic catalogue for unit tests
 data/cases/                 synthetic cases (German)
-evals/gold.json             expected findings (human only)
+evals/gold_INT-xx.json      expected findings, one file per intent (human only)
 evals/splits.json           dev/test split of case IDs
 evals/results/              reports per mode and model version
 intents/INT-xx.md           intents

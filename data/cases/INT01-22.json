@@ -1,0 +1,36 @@
+{
+ "id": "INT01-22",
+ "focus": "Wundlänge 4 cm dokumentiert, 2 cm erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schnittwunde am rechten Unterschenkel, Wundlänge 4 cm, keine tieferen Strukturen betroffen. Lokalanästhesie durch die behandelnde Ärztin an einer Lokalisation, danach Wundversorgung mit Naht über die ganze Länge von 4 cm. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "AA.20.0010",
+   "quantity": 1
+  },
+  {
+   "code": "MK.15.0030",
+   "quantity": 1
+  },
+  {
+   "code": "MK.15.0050",
+   "quantity": 1
+  }
+ ]
+}

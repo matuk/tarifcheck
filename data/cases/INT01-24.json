@@ -1,0 +1,28 @@
+{
+ "id": "INT01-24",
+ "focus": "Bericht an den Versicherer 12 Minuten dokumentiert, 20 Minuten erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Verlaufskontrolle nach Arbeitsunfall. Ärztlicher Bericht zuhanden des Versicherers erstellt, Zeitaufwand 12 Min. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "AA.25.0030",
+   "quantity": 20
+  }
+ ]
+}

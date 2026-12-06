@@ -1,0 +1,32 @@
+{
+ "id": "INT01-14",
+ "focus": "Geplante Spirometrie erfasst, Rhythmusstreifen mit falscher Menge",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Atemnot und Herzklopfen. EKG-Rhythmusstreifen über 5 Minuten aufgezeichnet: Sinusrhythmus. Die kleine Spirometrie wird beim nächsten Termin durchgeführt. Dauer der Konsultation 15 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 10
+  },
+  {
+   "code": "TK.00.0050",
+   "quantity": 2
+  },
+  {
+   "code": "TG.05.0030",
+   "quantity": 1
+  }
+ ]
+}

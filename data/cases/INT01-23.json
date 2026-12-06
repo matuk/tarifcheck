@@ -1,0 +1,28 @@
+{
+ "id": "INT01-23",
+ "focus": "Verbandswechsel 8 Minuten dokumentiert, 4 Minuten erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Wundkontrolle am linken Fuss. Wundtoilette und Verbandswechsel durch die MPA, Dauer 8 Minuten. Die Wunde heilt gut. Dauer der Konsultation 6 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 1
+  },
+  {
+   "code": "AK.00.0080",
+   "quantity": 4
+  }
+ ]
+}

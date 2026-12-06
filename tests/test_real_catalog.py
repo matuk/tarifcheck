@@ -191,3 +191,34 @@ def test_no_position_excludes_itself(catalog):
         kinds = {finding.type for finding in check_case(case, catalog)}
         assert not kinds & {FindingType.NOT_CUMULABLE, FindingType.ONLY_CUMULABLE}, position.code
         assert FindingType.UNKNOWN_CODE not in kinds
+
+
+# --- documentation check (INT-01) -----------------------------------------------------------
+
+
+def test_catalogue_block_lists_every_position_once(catalog):
+    from tarifcheck.claude_checker import catalog_block
+
+    lines = catalog_block(catalog).splitlines()[2:-1]
+    assert len(lines) == len({line.split("\t")[0] for line in lines}) == 1388
+    assert all(len(line.split("\t")) == 3 for line in lines)
+
+
+def test_documentation_cases_are_clean_for_the_rule_check_and_gold_codes_exist(catalog, flat_rates):
+    from tarifcheck.evaluate import load_gold, load_split
+    from tarifcheck.findings import DOC_FINDING_TYPES
+
+    gold = load_gold(REPO_ROOT / "evals")
+    cases = {case.id: case for case in load_cases(REPO_ROOT / "data" / "cases")}
+    in_splits = [
+        case_id
+        for name in ("dev", "test")
+        for case_id in load_split(name, REPO_ROOT / "evals" / "splits.json")
+    ]
+    assert len(in_splits) == len(set(in_splits)) and set(in_splits) <= set(cases)
+    for case_id in in_splits:
+        assert check_case(cases[case_id], catalog, flat_rates) == [], case_id
+        billed = {item.code for item in cases[case_id].services}
+        for expected in gold.cases[case_id]:
+            assert expected.type in DOC_FINDING_TYPES and catalog.has_code(expected.code)
+            assert (expected.code in billed) == (expected.type.value != "MISSING"), case_id

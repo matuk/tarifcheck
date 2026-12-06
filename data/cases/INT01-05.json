@@ -1,0 +1,24 @@
+{
+ "id": "INT01-05",
+ "focus": "Dokumentiertes EKG ist nicht erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Druckgefühl auf der Brust bei Belastung. Ruhe-EKG geschrieben und beurteilt: Sinusrhythmus, keine Ischämiezeichen. Besprechung des Befundes. Dauer der Konsultation 15 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 10
+  }
+ ]
+}

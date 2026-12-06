@@ -1,0 +1,28 @@
+{
+ "id": "INT01-13",
+ "focus": "Verneinung: Röntgen erfasst, laut Dokumentation darauf verzichtet",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Husten seit zwei Wochen ohne Fieber. Auf ein Röntgen des Thorax wurde verzichtet. Besprechung des weiteren Vorgehens. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0160",
+   "quantity": 1
+  }
+ ]
+}

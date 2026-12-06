@@ -1,0 +1,24 @@
+{
+ "id": "INT01-07",
+ "focus": "Abkürzung: Sono des ganzen Abdomens ist nicht erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen diffusen Bauchschmerzen seit einer Woche. Sono des ganzen Abdomens durchgeführt: Leber, Gallenblase, Nieren und Milz unauffällig, keine freie Flüssigkeit. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  }
+ ]
+}

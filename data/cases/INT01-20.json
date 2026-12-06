@@ -1,0 +1,24 @@
+{
+ "id": "INT01-20",
+ "focus": "Konsultation 10 Minuten dokumentiert, 20 Minuten erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Besprechung des Impfstatus vor einer Reise. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 15
+  }
+ ]
+}

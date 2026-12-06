@@ -1,0 +1,28 @@
+{
+ "id": "INT01-01",
+ "focus": "Sauberer Fall: Konsultation und EKG",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Herzstolpern seit drei Tagen. Besprechung der Beschwerden und des weiteren Vorgehens. Ruhe-EKG mit 12 Ableitungen geschrieben, Sinusrhythmus, keine Auffälligkeiten. Dauer der Konsultation 15 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 10
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

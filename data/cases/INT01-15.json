@@ -1,0 +1,28 @@
+{
+ "id": "INT01-15",
+ "focus": "Blutentnahme erfasst, vom Patienten abgelehnt",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Besprechung der Blutdruckwerte. Die venöse Blutentnahme hat der Patient abgelehnt. Anpassung der Medikation besprochen. Dauer der Konsultation 11 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 6
+  },
+  {
+   "code": "AK.00.0020",
+   "quantity": 1
+  }
+ ]
+}

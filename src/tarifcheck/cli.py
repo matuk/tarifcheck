@@ -1,14 +1,17 @@
 """Command line of tarifcheck.
 
-python -m tarifcheck check data/cases/<case>.json
+python -m tarifcheck check data/cases/<case>.json [--with-claude]
 python -m tarifcheck eval --mode rules
+python -m tarifcheck eval --mode claude --split dev      # live calls, needs credentials
 """
 
 import argparse
 import json
 import os
 import sys
+from collections import Counter
 from pathlib import Path
+from typing import Any
 
 from tarifcheck.cases import DEFAULT_CASES_DIR, load_case, load_cases
 from tarifcheck.catalog import (
@@ -18,20 +21,34 @@ from tarifcheck.catalog import (
     load_catalog,
     load_flat_rates,
 )
+from tarifcheck.claude_checker import (
+    DEFAULT_MODEL,
+    DEFAULT_PROMPT_VERSION,
+    DEFAULT_PROMPTS_DIR,
+    ENV_MODEL,
+    CheckerError,
+    check_case_with_claude,
+    load_prompt,
+)
 from tarifcheck.evaluate import (
     DEFAULT_GOLD_PATH,
     DEFAULT_RESULTS_DIR,
+    DEFAULT_SPLITS_PATH,
+    DOC_THRESHOLDS,
     GoldError,
     evaluate,
     load_gold,
+    load_split,
     write_results,
 )
-from tarifcheck.findings import RULE_FINDING_TYPES
+from tarifcheck.findings import DOC_FINDING_TYPES, RULE_FINDING_TYPES, Finding
+from tarifcheck.pipeline import run_case
 from tarifcheck.rules import check_case
 from tarifcheck.tariff_import import SOURCES_FILENAME, TariffImportError, load_sources
 
 ENV_TARIFF_VERSION = "TARIFCHECK_TARIFF_VERSION"
 MODE_RULES = "rules"
+MODE_CLAUDE = "claude"
 
 
 class CliError(Exception):
@@ -52,15 +69,114 @@ def _load_tariff(version: str | None, data_dir: Path) -> tuple[Catalog, FlatRate
     return load_catalog(technical_version, data_dir), load_flat_rates(technical_version, data_dir)
 
 
+def _make_client() -> Any:
+    """The Anthropic client. Credentials come from the environment, never from the repo."""
+    import anthropic
+
+    return anthropic.Anthropic()
+
+
+def _model() -> str:
+    return os.environ.get(ENV_MODEL) or DEFAULT_MODEL
+
+
 def _check(args: argparse.Namespace) -> int:
     catalog, flat_rates = _load_tariff(args.tariff_version, args.data_dir)
-    findings = check_case(load_case(args.case), catalog, flat_rates)
+    doc_checker = None
+    if args.with_claude:
+        client, prompt = _make_client(), load_prompt(args.prompt_version, args.prompts)
+
+        def doc_checker(case):
+            result = check_case_with_claude(
+                case, catalog, client=client, prompt=prompt, model=_model()
+            )
+            return result.findings
+
+    findings = run_case(load_case(args.case), catalog, flat_rates, doc_checker)
     dump = [finding.model_dump(mode="json") for finding in findings]
     print(json.dumps(dump, ensure_ascii=False, indent=1))
     return 0
 
 
+def _eval_claude(args: argparse.Namespace) -> int:
+    """Documentation check on one split. One live request per case, in sequence, so that
+    every request after the first reads the catalogue from the prompt cache."""
+    if not args.split:
+        raise CliError("--mode claude needs --split dev or --split test")
+    catalog, _ = _load_tariff(args.tariff_version, args.data_dir)
+    gold = load_gold(args.gold)
+    wanted = load_split(args.split, args.splits)
+    by_id = {case.id: case for case in load_cases(args.cases)}
+    if absent := [case_id for case_id in wanted if case_id not in by_id]:
+        raise CliError(f"Split {args.split!r} names cases that do not exist: {absent}")
+    cases = [by_id[case_id] for case_id in wanted]
+    prompt = load_prompt(args.prompt_version, args.prompts)
+    client, model = _make_client(), _model()
+
+    findings: dict[str, list[Finding]] = {}
+    dropped: Counter[str] = Counter()
+    usage: Counter[str] = Counter()
+    failed: dict[str, str] = {}
+    models: set[str] = set()
+    for case in cases:
+        try:
+            result = check_case_with_claude(
+                case, catalog, client=client, prompt=prompt, model=model
+            )
+        except CheckerError as error:
+            failed[case.id] = str(error)
+            print(f"{case.id}: FAILED {error}", file=sys.stderr)
+            continue
+        findings[case.id] = result.findings
+        dropped.update(result.drops)
+        usage.update(result.usage)
+        models.update(finding.model for finding in result.findings if finding.model)
+        print(
+            f"{case.id}: {len(result.findings)} findings, {sum(result.drops.values())} dropped, "
+            f"{result.usage.get('cache_read_input_tokens', 0)} tokens from cache",
+            file=sys.stderr,
+        )
+
+    details = {
+        "Split": f"`{args.split}` (`{args.splits}`)",
+        "Model": f"`{model}`"
+        + (f", answered by `{'`, `'.join(sorted(models))}`" if models - {model} else ""),
+        "Prompt": f"`doc_check_{prompt.version}`",
+        "Tokens": ", ".join(f"{name} {count}" for name, count in sorted(usage.items())) or "none",
+    }
+    result = evaluate(
+        cases,
+        gold,
+        findings,
+        mode=args.mode,
+        types=DOC_FINDING_TYPES,
+        catalog_version=catalog.meta.technical_version,
+        gold_path=args.gold,
+        thresholds=DOC_THRESHOLDS,
+        subset=True,
+        every_case_exercises_every_type=True,
+        label=f"claude_{model}_{prompt.version}_{args.split}",
+        details=details,
+        dropped=dropped,
+        failed_cases=failed,
+    )
+    return _report(result, findings, args.out)
+
+
+def _report(result, findings, out: Path) -> int:
+    report = write_results(result, findings, out)
+    total = result.total
+    print(
+        f"{result.cases} cases, precision {total.precision}, recall {total.recall}, "
+        f"{len(result.errors)} cases with deviations, uncovered types: {result.uncovered or 'none'}"
+    )
+    print(f"{'PASSED' if result.passed else 'FAILED'}. Report: {report}")
+    return 0 if result.passed else 1
+
+
 def _eval(args: argparse.Namespace) -> int:
+    if args.mode == MODE_CLAUDE:
+        return _eval_claude(args)
     catalog, flat_rates = _load_tariff(args.tariff_version, args.data_dir)
     cases = load_cases(args.cases)
     gold = load_gold(args.gold)
@@ -75,14 +191,14 @@ def _eval(args: argparse.Namespace) -> int:
         catalog_version=catalog.meta.technical_version,
         gold_path=args.gold,
     )
-    report = write_results(result, findings, args.out)
-    total = result.total
-    print(
-        f"{result.cases} cases, precision {total.precision}, recall {total.recall}, "
-        f"{len(result.errors)} cases with deviations, uncovered types: {result.uncovered or 'none'}"
+    return _report(result, findings, args.out)
+
+
+def _add_prompt_arguments(command: argparse.ArgumentParser) -> None:
+    command.add_argument("--prompt-version", default=DEFAULT_PROMPT_VERSION)
+    command.add_argument(
+        "--prompts", type=Path, default=DEFAULT_PROMPTS_DIR, help=argparse.SUPPRESS
     )
-    print(f"{'PASSED' if result.passed else 'FAILED'}. Report: {report}")
-    return 0 if result.passed else 1
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -94,12 +210,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     commands = parser.add_subparsers(dest="command", required=True)
 
-    check = commands.add_parser("check", help="rule check of one case, findings as JSON")
+    check = commands.add_parser("check", help="check of one case, findings as JSON")
     check.add_argument("case", type=Path, help="case file")
+    check.add_argument(
+        "--with-claude",
+        action="store_true",
+        help=f"also run the documentation check (live call, model from ${ENV_MODEL})",
+    )
+    _add_prompt_arguments(check)
     check.set_defaults(run=_check)
 
     evaluation = commands.add_parser("eval", help="compare findings with the gold labels")
-    evaluation.add_argument("--mode", choices=[MODE_RULES], required=True)
+    evaluation.add_argument("--mode", choices=[MODE_RULES, MODE_CLAUDE], required=True)
+    evaluation.add_argument("--split", help="dev or test; required for --mode claude")
+    evaluation.add_argument("--splits", type=Path, default=DEFAULT_SPLITS_PATH)
+    _add_prompt_arguments(evaluation)
     evaluation.add_argument("--cases", type=Path, default=DEFAULT_CASES_DIR)
     evaluation.add_argument("--gold", type=Path, default=DEFAULT_GOLD_PATH)
     evaluation.add_argument("--out", type=Path, default=DEFAULT_RESULTS_DIR)
@@ -113,4 +238,11 @@ def main(argv: list[str] | None = None) -> int:
         return args.run(args)
     except (CliError, GoldError, TariffImportError, FileNotFoundError, ValueError) as error:
         print(f"error: {error}", file=sys.stderr)
+        return 2
+    except Exception as error:
+        # Errors of the Anthropic SDK (credentials, network, API). The SDK is imported
+        # only for a live call, so its error types are not named here.
+        if type(error).__module__.partition(".")[0] != "anthropic":
+            raise
+        print(f"error: Claude API: {type(error).__name__}: {error}", file=sys.stderr)
         return 2

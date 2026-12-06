@@ -8,7 +8,7 @@ Ich verstehe Intent-Based Development hier als Variante der spezifikationsgetrie
 | --- | --- | --- | --- |
 | 1. Intent | Welches Problem lösen wir für wen, und woran erkennen wir Erfolg? | `intents/INT-xx.md`: Absicht, Nutzer, Abnahmekriterien, Nicht-Ziele | Du als Product Owner |
 | 2. Spezifikation | Was genau muss das System tun, und was nicht? | `docs/PRD.md` mit Anforderungs-IDs, die auf die Intents verweisen | Du, optional eine Codierfachperson |
-| 3. Evals zuerst | Welche Fälle beweisen, dass es funktioniert? | `evals/cases/`, `evals/gold.json` und eine Zielmetrik pro Intent | Fachliche Prüfung der Gold-Labels |
+| 3. Evals zuerst | Welche Fälle beweisen, dass es funktioniert? | `evals/cases/`, `evals/gold_INT-xx.json` und eine Zielmetrik pro Intent | Fachliche Prüfung der Gold-Labels |
 | 4. Architektur | Was ist Regel, was ist Modell, was ist Werkzeug? | `docs/architecture.md`, Entscheidungsprotokolle (ADR) | Review durch dich |
 | 5. Umsetzung | Kleinster Schritt, der eine Eval grün macht? | Code von Claude Code, `CLAUDE.md` mit Projektregeln, ein Pull Request pro Intent | Eval-Lauf in der CI und dein Code-Review |
 | 6. Messen und lernen | Wo liegt das Modell daneben, und warum? | `evals/results/` pro Modellversion, Fehleranalyse | Entscheid: Intent erfüllt, anpassen oder verwerfen |

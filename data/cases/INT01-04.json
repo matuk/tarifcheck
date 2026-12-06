@@ -1,0 +1,32 @@
+{
+ "id": "INT01-04",
+ "focus": "Sauberer Fall mit Tippfehlern: Wundversorgung in Lokalanästhesie",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schnittwunde am linken Unterarm, Wundlänge 1 cm. Lokalanästesie durch den behandelnden Arzt an einer Lokalisation, danach Wundversorung mit Naht, keine tieferen Strukturen betroffen. Dauer der Konsultation 8 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 3
+  },
+  {
+   "code": "AA.20.0010",
+   "quantity": 1
+  },
+  {
+   "code": "MK.15.0030",
+   "quantity": 1
+  }
+ ]
+}

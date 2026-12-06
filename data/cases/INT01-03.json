@@ -1,0 +1,28 @@
+{
+ "id": "INT01-03",
+ "focus": "Sauberer Fall mit Verneinung: kein Röntgen, kein EKG",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Müdigkeit. Venöse Blutentnahme durch die MPA für das Labor. Auf ein Röntgen wurde verzichtet, ein EKG war heute nicht nötig. Dauer der Konsultation 12 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 7
+  },
+  {
+   "code": "AK.00.0020",
+   "quantity": 1
+  }
+ ]
+}
