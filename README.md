@@ -86,4 +86,20 @@ Every run writes a report and a metrics file to [`evals/results/`](evals/results
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) downloads the catalogue with the import script, then runs lint, tests, the rule eval, the baseline and the comparison reports without an API key, and fails when the committed results are stale. The Claude eval is a manual job that uses a repository secret.
 
+## Review app
+
+```bash
+pip install -e ".[app]"                      # adds Streamlit
+streamlit run app/review.py                  # opens the app with the sample queue from the repository
+python -m tarifcheck queue --with-claude     # optional: your own run (live calls), replaces the sample locally
+```
+
+The app is for a medical coder: German UI, one case per page. The case list shows the number of findings per case, from the rules and from Claude, and how many are still open. The case view shows the documentation with the quoted passages highlighted, the billed services with their catalogue titles, and the findings in two sections, rule check and documentation check. Each finding can be confirmed, rejected or commented.
+
+The app computes nothing and calls no model. `queue` checks the cases and writes the findings to `review/queue.json`; the app reads that file. Until it exists, the app shows the committed sample [`data/review/sample_queue.json`](data/review/sample_queue.json): all 82 cases, checked by the rules and by `claude-sonnet-5-5` with prompt v1, so the app works without an API key. A case whose documentation check did not run is shown as "nicht geprüft", never as zero findings.
+
+Every finding that enters the queue and every decision is one line in `audit/audit.jsonl`. The file is append-only: a changed decision adds a line, so the history stays. A decision belongs to a finding by a hash of its content, so it does not carry over when a later run produces a different finding. Your own queue and the audit log are local files and not part of the repository.
+
+There is no login, no multi-user handling and no hosting. The app never writes to cases, gold labels or billing.
+
 The full README follows with intent INT-06.
