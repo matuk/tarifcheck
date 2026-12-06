@@ -1,0 +1,9 @@
+# Machine-readable registry of tariff sources, read by tarifcheck.tariff_import.
+# The human-readable record is SOURCES.md; a test checks that both agree.
+# Adding a tariff version means adding an entry here, not changing code.
+
+[sources."1.4c"]
+file = "Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx"
+technical_version = "1.4c_260402"
+url = "https://oaat-otma.ch/fileadmin/redaktion/dokumente/DE/Gesamt-Tarifsystem/Vertraege_und_Anhaenge/Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx"
+sha256 = "df4961dd22e6983f0829dbc556092afdb8f86f129ff17e39ae0ca6bce95af256"
