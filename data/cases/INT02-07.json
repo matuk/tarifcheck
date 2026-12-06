@@ -1,0 +1,26 @@
+{
+ "id": "INT02-07",
+ "focus": "Ausschluss auf Positionsebene: Konsultation und Besuch in derselben Sitzung",
+ "rule_types": [
+  "NOT_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 81,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Hausbesuch bei der Patientin wegen Schwindel. Untersuchung, Blutdruckmessung im Liegen und Stehen. Dauer 5 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0030",
+   "quantity": 1
+  }
+ ]
+}

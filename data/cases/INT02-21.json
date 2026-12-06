@@ -1,0 +1,27 @@
+{
+ "id": "INT02-21",
+ "focus": "Seitenangabe fehlt: Röntgen Schulter ohne Seite",
+ "rule_types": [
+  "SIDE_MISSING",
+  "QUANTITY_SIDE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 63,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Sturz auf die Schulter. Röntgen des Schultergelenks, eine Aufnahme. Keine Fraktur.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 1
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "id": "INT02-23",
+ "focus": "Menge pro Seite überschritten: erste Aufnahme derselben Seite zweimal",
+ "rule_types": [
+  "QUANTITY_SIDE",
+  "SIDE_MISSING"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 70,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Schulterschmerzen links nach Sturz. Röntgen des linken Schultergelenks, zwei Aufnahmen.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0240",
+   "quantity": 2,
+   "side": "L"
+  }
+ ]
+}

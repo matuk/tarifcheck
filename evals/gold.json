@@ -1,0 +1,197 @@
+{
+ "catalog_version": "1.4c_260402",
+ "cases": {
+  "INT02-01": [],
+  "INT02-02": [
+   {
+    "type": "QUANTITY_SESSION",
+    "code": "AA.00.0020",
+    "note": "AA.00.0020/1: <= 15 Mal pro Sitzung"
+   }
+  ],
+  "INT02-03": [],
+  "INT02-04": [
+   {
+    "type": "QUANTITY_SESSION",
+    "code": "AA.00.0010",
+    "note": "AA.00.0010/1: <= 1 Mal pro Sitzung"
+   }
+  ],
+  "INT02-05": [
+   {
+    "type": "UNKNOWN_CODE",
+    "code": "00.0010",
+    "note": "tarifcheck/unknown_code: Katalog TARDOC 1.4c_260402, Blatt Tarifpositionen"
+   }
+  ],
+  "INT02-06": [
+   {
+    "type": "UNKNOWN_CODE",
+    "code": "AA.00.0021",
+    "note": "tarifcheck/unknown_code: Katalog TARDOC 1.4c_260402, Blatt Tarifpositionen"
+   }
+  ],
+  "INT02-07": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "AA.00.0010",
+    "note": "AA.00.0010/2: Nicht kumulierbar mit AA.00.0030 Besuch, erste 5 Min."
+   }
+  ],
+  "INT02-08": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "AA.00.0010",
+    "note": "AA.00.0010/13: Für alle Tarifpositionen des (Unter-) Kapitels AA gilt: Nicht kumulierbar mit WA.00.0010 Präoperative anästhesiologische Evaluation, pro 1 Min."
+   }
+  ],
+  "INT02-09": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "AA.00.0010",
+    "note": "AA.00.0010/8: Nicht kumulierbar mit EA Psychiatrie"
+   }
+  ],
+  "INT02-10": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "AA.15.0010",
+    "note": "AA.15.0010/19: Für alle Tarifpositionen der Leistungsgruppe LG-002 gilt: Nicht kumulierbar mit CG.15.0010 Zuschlag für Leistungen bei Kindern bis 12 Jahren"
+   }
+  ],
+  "INT02-11": [
+   {
+    "type": "ONLY_CUMULABLE",
+    "code": "CG.00.0020",
+    "note": "CG.00.0020/3: Nur kumulierbar mit AK.00.0010 Nichtärztliche Blutentnahme (kapillär) [A-01]"
+   },
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "CG.00.0130",
+    "note": "CG.00.0130/6: Nicht kumulierbar mit CG.00.0020 Vorsorgeuntersuchung im 1. Monat"
+   }
+  ],
+  "INT02-12": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "CA.05.0010",
+    "note": "CA.05.0010/2: Nicht kumulierbar mit AA.00 Ärztliche allgemeine Grundleistungen"
+   }
+  ],
+  "INT02-13": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "CA.10.0010",
+    "note": "CA.10.0010/8: Für alle Tarifpositionen des (Unter-) Kapitels CA.10 gilt: Nicht kumulierbar mit CG.15.0010 Zuschlag für Leistungen bei Kindern bis 12 Jahren [A-02]"
+   }
+  ],
+  "INT02-14": [
+   {
+    "type": "ONLY_CUMULABLE",
+    "code": "CG.00.0020",
+    "note": "CG.00.0020/3: Nur kumulierbar mit AK.00.0010 Nichtärztliche Blutentnahme (kapillär) [A-01]"
+   }
+  ],
+  "INT02-15": [],
+  "INT02-16": [
+   {
+    "type": "ONLY_CUMULABLE",
+    "code": "CA.00.0010",
+    "note": "CA.00.0010/8: Für alle Tarifpositionen des (Unter-) Kapitels CA.00 gilt: Nur kumulierbar mit LG-053 Positionen, kumulierbar mit hausärztlichen Leistungen aus den Kapiteln [CA.00], [CA.05], [CA.10] [A-01, A-03]"
+   },
+   {
+    "type": "ONLY_CUMULABLE",
+    "code": "CA.00.0020",
+    "note": "CA.00.0020/4: Für alle Tarifpositionen des (Unter-) Kapitels CA.00 gilt: Nur kumulierbar mit LG-053 Positionen, kumulierbar mit hausärztlichen Leistungen aus den Kapiteln [CA.00], [CA.05], [CA.10] [A-01, A-03]"
+   }
+  ],
+  "INT02-17": [],
+  "INT02-18": [
+   {
+    "type": "REFERENCE_MISSING",
+    "code": "AR.00.0020",
+    "note": "AR.00.0020/2: Kumulierbar mit AA.20.0010 Lokalanästhesie durch den Nichtanästhesisten (Operateur), pro Lokalisation [A-01]"
+   }
+  ],
+  "INT02-19": [],
+  "INT02-20": [
+   {
+    "type": "SUPPLEMENT_WITHOUT_MAIN",
+    "code": "AA.00.0020",
+    "note": "AA.00.0020/2: Zuschlag zu AA.00.0010 Ärztliche Konsultation, erste 5 Min."
+   }
+  ],
+  "INT02-21": [
+   {
+    "type": "SIDE_MISSING",
+    "code": "GG.00.0240",
+    "note": "GG.00.0240/2: Bei dieser Leistung muss die Seite angegeben werden."
+   }
+  ],
+  "INT02-22": [],
+  "INT02-23": [
+   {
+    "type": "QUANTITY_SIDE",
+    "code": "GG.00.0240",
+    "note": "GG.00.0240/3: <= 1 Mal pro Seite"
+   }
+  ],
+  "INT02-24": [
+   {
+    "type": "QUANTITY_MAIN_SERVICE",
+    "code": "MK.20.0100",
+    "note": "MK.20.0100/1: <= 1 Mal pro Hauptleistung"
+   }
+  ],
+  "INT02-25": [],
+  "INT02-26": [
+   {
+    "type": "SEX",
+    "code": "KD.05.0050",
+    "note": "KD.05.0050/2: weiblich"
+   }
+  ],
+  "INT02-27": [],
+  "INT02-28": [
+   {
+    "type": "AGE",
+    "code": "CG.00.0010",
+    "note": "CG.00.0010/1: <= 16 Jahre (+0 Tage) [A-07]"
+   }
+  ],
+  "INT02-29": [],
+  "INT02-30": [
+   {
+    "type": "AGE",
+    "code": "CG.00.0030",
+    "note": "CG.00.0030/3: < 2 Monate (+30 Tage) [A-07]"
+   }
+  ],
+  "INT02-31": [],
+  "INT02-32": [
+   {
+    "type": "FLAT_RATE_MIX",
+    "code": "C02.15C",
+    "note": "tarifcheck/flat_rate_mix: Anhang B (Anwendungsmodalitäten), Ziff. 6.1 Abs. 1"
+   }
+  ],
+  "INT02-33": [],
+  "INT02-34": [
+   {
+    "type": "NOT_CUMULABLE",
+    "code": "AA.00.0010",
+    "note": "AA.00.0010/2: Nicht kumulierbar mit AA.00.0030 Besuch, erste 5 Min."
+   },
+   {
+    "type": "QUANTITY_SESSION",
+    "code": "AA.00.0020",
+    "note": "AA.00.0020/1: <= 15 Mal pro Sitzung"
+   },
+   {
+    "type": "SIDE_MISSING",
+    "code": "GG.00.0240",
+    "note": "GG.00.0240/2: Bei dieser Leistung muss die Seite angegeben werden."
+   }
+  ]
+ }
+}

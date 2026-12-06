@@ -11,7 +11,9 @@ import json
 import pytest
 from conftest import REPO_ROOT
 
-from tarifcheck.catalog import RefKind, RuleKind, catalog_path, load_catalog
+from tarifcheck.cases import load_cases
+from tarifcheck.catalog import RefKind, RuleKind, catalog_path, load_catalog, load_flat_rates
+from tarifcheck.rules import check_case
 from tarifcheck.tariff_import import REPORT_FILENAME, load_sources
 
 DATA_DIR = REPO_ROOT / "data" / "tariff"
@@ -120,4 +122,72 @@ def test_follow_up_minute_of_the_consultation(catalog):
 
 
 def test_general_interpretations_cited_by_the_rules_are_present(catalog):
-    assert {"15", "17"} <= set(catalog.general_interpretations)
+    assert {"6", "15", "16", "17"} <= set(catalog.general_interpretations)
+
+
+# --- flat rates and rule check (INT-02) -------------------------------------------------
+
+
+@pytest.fixture(scope="module")
+def flat_rates():
+    return load_flat_rates(SOURCE.technical_version, DATA_DIR)
+
+
+def test_flat_rates_are_imported_and_distinct_from_tardoc(catalog, flat_rates, report):
+    assert len(flat_rates.flat_rates) == report["flat_rates"] == 314
+    assert flat_rates.meta.version == report["flat_rate_version"] == "v1.1c"
+    assert not [fr.code for fr in flat_rates.flat_rates if catalog.has_code(fr.code)]
+
+
+def test_assumption_a01_reference_services_with_their_own_list(catalog):
+    """docs/open_questions.md, A-01: the numbers that led to the narrower assumption."""
+    permissions = (RuleKind.CUMULABLE, RuleKind.ONLY_CUMULABLE)
+    with_list = [
+        p
+        for p in catalog.positions
+        if p.type == "Z" and any(r.kind in permissions for r in p.rules)
+    ]
+    without_own_main = [
+        p
+        for p in with_list
+        if not set(p.parents)
+        <= {code for r in p.rules if r.kind in permissions for code in catalog.target_codes(r)}
+    ]
+    assert (len(with_list), len(without_own_main)) == (163, 157)
+    own_list = [
+        p
+        for p in catalog.positions
+        if p.type == "R"
+        and any(r.kind is RuleKind.CUMULABLE and r.scope.kind is RefKind.POSITION for r in p.rules)
+    ]
+    assert len(own_list) == 52
+
+
+def test_rule_check_runs_on_every_repository_case(catalog, flat_rates):
+    cases = load_cases(REPO_ROOT / "data" / "cases")
+    for case in cases:
+        findings = check_case(case, catalog, flat_rates)
+        assert {finding.type.value for finding in findings} <= set(case.rule_types), case.id
+        for finding in findings:
+            assert finding.rule_id and finding.sources, case.id
+            assert finding.catalog_version == EXPECTED["technical_version"]
+
+
+def test_no_position_excludes_itself(catalog):
+    """A position on its own never excludes itself (8 chapter rules name their own chapter)."""
+    from tarifcheck.cases import Case
+    from tarifcheck.findings import FindingType
+
+    for position in catalog.positions:
+        case = Case.model_validate(
+            {
+                "id": "single",
+                "focus": "Einzelposition",
+                "patient": {"sex": "female", "age": {"years": 40}},
+                "documentation": "Synthetischer Testfall.",
+                "services": [{"code": position.code, "side": "L"}],
+            }
+        )
+        kinds = {finding.type for finding in check_case(case, catalog)}
+        assert not kinds & {FindingType.NOT_CUMULABLE, FindingType.ONLY_CUMULABLE}, position.code
+        assert FindingType.UNKNOWN_CODE not in kinds

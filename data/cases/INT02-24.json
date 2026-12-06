@@ -1,0 +1,26 @@
+{
+ "id": "INT02-24",
+ "focus": "Menge pro Hauptleistung überschritten: zwei Zuschläge zu einer Hauptleistung",
+ "rule_types": [
+  "QUANTITY_MAIN_SERVICE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 72,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Mikrographische Chirurgie eines Basalzellkarzinoms an der Schläfe. Erste Beurteilung der Schnittränder und zwei zusätzliche Beurteilungen.",
+ "services": [
+  {
+   "code": "MK.20.0090",
+   "quantity": 1
+  },
+  {
+   "code": "MK.20.0100",
+   "quantity": 2
+  }
+ ]
+}

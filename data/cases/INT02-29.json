@@ -1,0 +1,22 @@
+{
+ "id": "INT02-29",
+ "focus": "Alter passend: Kinderuntersuchung bei einem neunjährigen Mädchen",
+ "rule_types": [
+  "AGE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 9,
+   "months": 3,
+   "days": 0
+  }
+ },
+ "documentation": "Umfassende Untersuchung bei einem neunjährigen Mädchen vor dem Schulsportlager. Befunde unauffällig.",
+ "services": [
+  {
+   "code": "CG.00.0010",
+   "quantity": 1
+  }
+ ]
+}

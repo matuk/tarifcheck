@@ -1,0 +1,26 @@
+{
+ "id": "INT02-09",
+ "focus": "Ausschluss mit einem Kapitel als Ziel: Konsultation neben psychiatrischer Leistung",
+ "rule_types": [
+  "NOT_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 33,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Psychiatrisches Erstgespräch im Einzelsetting bei depressiver Episode. Anamnese, psychopathologischer Befund, Besprechung der Therapieoptionen. Dauer 50 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "EA.00.0010",
+   "quantity": 50
+  }
+ ]
+}

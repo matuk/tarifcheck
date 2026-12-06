@@ -1,0 +1,23 @@
+{
+ "id": "INT02-33",
+ "focus": "Pauschale allein",
+ "rule_types": [
+  "FLAT_RATE_MIX",
+  "UNKNOWN_CODE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 74,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Ambulanter Katarakt-Eingriff am linken Auge in Tropfanästhesie. Verlauf komplikationslos.",
+ "services": [
+  {
+   "code": "C02.15C",
+   "quantity": 1
+  }
+ ]
+}

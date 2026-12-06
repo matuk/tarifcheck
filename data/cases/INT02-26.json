@@ -1,0 +1,22 @@
+{
+ "id": "INT02-26",
+ "focus": "Geschlecht: Insemination bei männlichem Patienten erfasst",
+ "rule_types": [
+  "SEX"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 36,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Kinderwunschsprechstunde. Intrauterine Insemination durchgeführt.",
+ "services": [
+  {
+   "code": "KD.05.0050",
+   "quantity": 1
+  }
+ ]
+}

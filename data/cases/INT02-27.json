@@ -1,0 +1,22 @@
+{
+ "id": "INT02-27",
+ "focus": "Geschlecht passend: Insemination bei einer Patientin",
+ "rule_types": [
+  "SEX"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 34,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Kinderwunschsprechstunde. Intrauterine Insemination bei der Patientin komplikationslos durchgeführt.",
+ "services": [
+  {
+   "code": "KD.05.0050",
+   "quantity": 1
+  }
+ ]
+}

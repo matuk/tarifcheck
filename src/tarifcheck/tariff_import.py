@@ -7,7 +7,11 @@ come from ``data/tariff/sources.toml``. The import stops if the checksum or the
 technical version printed in the file differs from the registry. The original file
 and the generated catalogue stay local (decision D-05) and are not committed.
 
-Out of scope: outpatient flat rates (Annex A1), LKAAT and grouper logic.
+A TARDOC version can name the catalogue of outpatient flat rates (Annex A1) that is
+in force with it. Only its codes and titles are imported, so that the rule check can
+tell a flat-rate code from an unknown code.
+
+Out of scope: taxpoints and grouping of flat rates, LKAAT and grouper logic.
 """
 
 import argparse
@@ -29,8 +33,12 @@ from pydantic import BaseModel
 from tarifcheck.catalog import (
     CATALOG_FILENAME,
     DEFAULT_DATA_DIR,
+    FLAT_RATES_FILENAME,
     Catalog,
     CatalogMeta,
+    FlatRate,
+    FlatRateCatalog,
+    FlatRateMeta,
     GeneralInterpretation,
     Group,
     Position,
@@ -81,7 +89,16 @@ COL_GROUP_ID = "LG-Nr."
 COL_GROUP_TITLES = ("Bezeichnung", "Bezeichung")  # the source file misspells this header
 COL_GI_ID = "GI-Nr."
 
+# Catalogue of outpatient flat rates (Annex A1).
+SHEET_FLAT_RATES = "Tarifkatalog"
+COL_FLAT_RATE_CODE = "Tarifposition"
+COL_FLAT_RATE_TITLE = "Bezeichnung der Tarifposition"
+
 _VERSION_RE = re.compile(r"TARDOC (\S+)")
+_FLAT_RATE_VERSION_RE = re.compile(r"v\d+\.\d+[a-z]?")
+_FLAT_RATE_CODE_RE = re.compile(r"[A-Z]\d{2}\.\d{2}[A-Z]")
+# Rows that are neither a flat rate nor a chapter heading: column numbers, footnotes.
+_FLAT_RATE_SKIP_RE = re.compile(r"[IVX]+|\[\d+\]")
 _POSITION_CODE_RE = re.compile(r"[A-Z]{2}\.\d{2}\.\d{4}")
 _TARMED_CODE_RE = re.compile(r"\d{2}\.\d{4}")
 _EXCEL_CR = "_x000D_"  # carriage return as escaped by Excel
@@ -95,6 +112,15 @@ class TariffSource(BaseModel):
     version: str
     file: str
     technical_version: str
+    url: str
+    sha256: str
+    flat_rates: str | None = None  # key of the flat-rate catalogue in force with this version
+
+
+class FlatRateSource(BaseModel):
+    version: str
+    file: str
+    printed_version: str
     url: str
     sha256: str
 
@@ -123,14 +149,25 @@ class ImportReport(BaseModel):
     dangling_group_members: list[str]
     parent_mismatches: dict[str, dict[str, list[str]]]  # see open question A-04
     malformed_predecessors: int
+    flat_rate_version: str | None = None
+    flat_rates: int = 0
 
 
-def load_sources(path: Path) -> dict[str, TariffSource]:
+def _registry(path: Path) -> dict:
     if not path.is_file():
         raise TariffImportError(f"Source registry not found: {path}")
     with path.open("rb") as handle:
-        entries = tomllib.load(handle).get("sources", {})
+        return tomllib.load(handle)
+
+
+def load_sources(path: Path) -> dict[str, TariffSource]:
+    entries = _registry(path).get("sources", {})
     return {version: TariffSource(version=version, **entry) for version, entry in entries.items()}
+
+
+def load_flat_rate_sources(path: Path) -> dict[str, FlatRateSource]:
+    entries = _registry(path).get("flat_rates", {})
+    return {version: FlatRateSource(version=version, **entry) for version, entry in entries.items()}
 
 
 def sha256_of(path: Path) -> str:
@@ -149,7 +186,7 @@ def verify_checksum(path: Path, expected: str) -> None:
         )
 
 
-def fetch_source(source: TariffSource, dest: Path, *, timeout: float = 60) -> Path:
+def fetch_source(source: TariffSource | FlatRateSource, dest: Path, *, timeout: float = 60) -> Path:
     """Download the source file to ``dest`` unless a verified copy is already there."""
     if dest.is_file() and sha256_of(dest) == source.sha256.lower():
         return dest
@@ -194,8 +231,10 @@ def _header(value: object) -> str:
 type Row = dict[str, object]
 
 
-def _read_table(workbook, sheet: str, key_column: str) -> tuple[list[Row], str | None]:
-    """Rows of a sheet as dicts keyed by header name, plus the technical version printed above."""
+def _read_table(
+    workbook, sheet: str, key_column: str, version_re: re.Pattern[str] = _VERSION_RE
+) -> tuple[list[Row], str | None]:
+    """Rows of a sheet as dicts keyed by header name, plus the version printed above."""
     if sheet not in workbook.sheetnames:
         raise TariffImportError(f"Sheet {sheet!r} is missing in the source file.")
     header: list[str] | None = None
@@ -208,8 +247,8 @@ def _read_table(workbook, sheet: str, key_column: str) -> tuple[list[Row], str |
                 header = names
                 continue
             for cell in row:
-                if isinstance(cell, str) and (match := _VERSION_RE.fullmatch(cell.strip())):
-                    version = match[1]
+                if isinstance(cell, str) and (match := version_re.fullmatch(cell.strip())):
+                    version = match[match.lastindex or 0]
         elif any(cell is not None for cell in row):
             rows.append({name: cell for name, cell in zip(header, row, strict=False) if name})
     if header is None:
@@ -380,6 +419,47 @@ def build_catalog(workbook_path: Path, source: TariffSource) -> tuple[Catalog, I
     return catalog, _report(catalog, dangling_members)
 
 
+def build_flat_rates(workbook_path: Path, source: FlatRateSource) -> FlatRateCatalog:
+    """Read codes and titles of the flat-rate catalogue. Does not verify the checksum."""
+    workbook = load_workbook(workbook_path, read_only=True, data_only=True)
+    try:
+        rows, printed_version = _read_table(
+            workbook, SHEET_FLAT_RATES, COL_FLAT_RATE_CODE, _FLAT_RATE_VERSION_RE
+        )
+    finally:
+        workbook.close()
+    if printed_version != source.printed_version:
+        raise TariffImportError(
+            f"Flat-rate version mismatch: the file says {printed_version!r}, "
+            f"the registry expects {source.printed_version!r}. Import stopped."
+        )
+
+    flat_rates: list[FlatRate] = []
+    chapter: str | None = None
+    for row in rows:
+        code, title = _clean(row.get(COL_FLAT_RATE_CODE)), _clean(row.get(COL_FLAT_RATE_TITLE))
+        if code is None:
+            continue
+        if _FLAT_RATE_CODE_RE.fullmatch(code):
+            flat_rates.append(FlatRate(code=code, title=title or "", chapter=chapter))
+        elif title is None:
+            chapter = code  # a heading such as "Cap01: Nervensystem"
+        elif not _FLAT_RATE_SKIP_RE.fullmatch(code):
+            raise TariffImportError(f"Unexpected flat-rate code in {SHEET_FLAT_RATES}: {code!r}")
+    codes = [flat_rate.code for flat_rate in flat_rates]
+    if not codes or len(set(codes)) != len(codes):
+        raise TariffImportError(f"No or duplicate flat-rate codes in {SHEET_FLAT_RATES}.")
+    return FlatRateCatalog(
+        meta=FlatRateMeta(
+            version=printed_version,
+            source_file=source.file,
+            source_url=source.url,
+            sha256=source.sha256.lower(),
+        ),
+        flat_rates=tuple(flat_rates),
+    )
+
+
 def _body(rule: Rule) -> str:
     return split_scope(rule.raw)[1]
 
@@ -462,32 +542,64 @@ def _write_atomic(path: Path, text: str) -> None:
     os.replace(temporary, path)
 
 
+def _local_copy(source: TariffSource | FlatRateSource, out_dir: Path, file: Path | None) -> Path:
+    """The verified source file: a given copy, or the download into ``out_dir/source``."""
+    if file is None:
+        path = fetch_source(source, out_dir / "source" / source.file)
+    elif file.is_file():
+        path = file
+    else:
+        raise TariffImportError(f"File not found: {file}")
+    verify_checksum(path, source.sha256)
+    return path
+
+
 def run_import(
     version: str,
     *,
     data_dir: Path = DEFAULT_DATA_DIR,
     sources_path: Path | None = None,
     file: Path | None = None,
+    flat_rates_file: Path | None = None,
 ) -> ImportReport:
-    """Import one tariff version into ``data_dir/<technical version>/``."""
-    sources = load_sources(sources_path or data_dir / SOURCES_FILENAME)
+    """Import one tariff version into ``data_dir/<technical version>/``.
+
+    Nothing is written unless every file of the version passes its checks.
+    """
+    registry = sources_path or data_dir / SOURCES_FILENAME
+    sources = load_sources(registry)
     if version not in sources:
         known = ", ".join(sorted(sources)) or "none"
         raise TariffImportError(f"Unknown tariff version {version!r}. Known versions: {known}")
     source = sources[version]
     out_dir = data_dir / source.technical_version
 
-    if file is None:
-        workbook_path = fetch_source(source, out_dir / "source" / source.file)
-    elif file.is_file():
-        workbook_path = file
-    else:
-        raise TariffImportError(f"File not found: {file}")
-    verify_checksum(workbook_path, source.sha256)
+    flat_rates = None
+    if source.flat_rates is not None:
+        flat_rate_sources = load_flat_rate_sources(registry)
+        if source.flat_rates not in flat_rate_sources:
+            raise TariffImportError(f"Unknown flat-rate catalogue {source.flat_rates!r}.")
+        flat_rate_source = flat_rate_sources[source.flat_rates]
 
-    catalog, report = build_catalog(workbook_path, source)
+    catalog, report = build_catalog(_local_copy(source, out_dir, file), source)
+    if source.flat_rates is not None:
+        flat_rates = build_flat_rates(
+            _local_copy(flat_rate_source, out_dir, flat_rates_file), flat_rate_source
+        )
+        overlap = sorted(fr.code for fr in flat_rates.flat_rates if catalog.has_code(fr.code))
+        if overlap:
+            raise TariffImportError(f"Codes in both tariffs: {', '.join(overlap)}")
+        report = report.model_copy(
+            update={
+                "flat_rate_version": flat_rates.meta.version,
+                "flat_rates": len(flat_rates.flat_rates),
+            }
+        )
+
     out_dir.mkdir(parents=True, exist_ok=True)
     _write_atomic(out_dir / CATALOG_FILENAME, dump_catalog(catalog))
+    if flat_rates is not None:
+        _write_atomic(out_dir / FLAT_RATES_FILENAME, dump_catalog(flat_rates))
     _write_atomic(out_dir / REPORT_FILENAME, report.model_dump_json(indent=1) + "\n")
     return report
 
@@ -507,6 +619,11 @@ def _summary(report: ImportReport, out_dir: Path) -> str:
             f"dangling group members: {len(report.dangling_group_members)}",
             f"Needs interpretation (A-03): {sum(report.needs_interpretation.values())} rule lines, "
             f"parent mismatches (A-04): {len(report.parent_mismatches)}",
+            *(
+                [f"Flat rates {report.flat_rate_version}: {report.flat_rates} codes"]
+                if report.flat_rate_version
+                else []
+            ),
             f"Written: {out_dir / CATALOG_FILENAME}, {out_dir / REPORT_FILENAME}",
         ]
     )
@@ -520,11 +637,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--version", required=True, help="tariff version in the registry")
     parser.add_argument("--file", type=Path, help="use an already downloaded copy (still verified)")
     parser.add_argument(
+        "--flat-rates-file", type=Path, help="downloaded copy of the flat-rate catalogue"
+    )
+    parser.add_argument(
         "--data-dir", type=Path, default=DEFAULT_DATA_DIR, help="default: %(default)s"
     )
     args = parser.parse_args(argv)
     try:
-        report = run_import(args.version, data_dir=args.data_dir, file=args.file)
+        report = run_import(
+            args.version,
+            data_dir=args.data_dir,
+            file=args.file,
+            flat_rates_file=args.flat_rates_file,
+        )
     except TariffImportError as error:
         print(f"error: {error}", file=sys.stderr)
         return 1

@@ -1,0 +1,28 @@
+{
+ "id": "INT02-13",
+ "focus": "Gleichstand von Verbot und Erlaubnis (Annahme A-02): Kinderzuschlag neben hausärztlicher Umfeldarbeit",
+ "rule_types": [
+  "NOT_CUMULABLE",
+  "ONLY_CUMULABLE",
+  "AGE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 6,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Hausärztliche Umfeldarbeit in Abwesenheit der sechsjährigen Patientin: Telefonate mit Schule und Kinderpsychologin, 12 Minuten. Zuschlag für Leistungen bei Kindern erfasst.",
+ "services": [
+  {
+   "code": "CA.10.0010",
+   "quantity": 12
+  },
+  {
+   "code": "CG.15.0010",
+   "quantity": 1
+  }
+ ]
+}

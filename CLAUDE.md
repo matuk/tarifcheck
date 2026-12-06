@@ -46,8 +46,9 @@ If an intent is ambiguous or contradicts the PRD, ask before writing code.
 - **Rule semantics** follow the catalogue's general interpretations: cumulation rules and quantity limits apply per session (GI-15), supplements (type Z) inherit the rules of their main service, rules scoped to a chapter or service group (Leistungsgruppe) are expanded to every position, and "pro Seite" requires a documented side (GI-17). Rules per time window (e.g. "per 90 days") are out of scope for the demo.
 - **Pinned source file:** `Anhang_A2_Katalog_des_TARDOC_1.4c.xlsx`, version `1.4c_260402`, SHA-256 `df4961dd22e6983f0829dbc556092afdb8f86f129ff17e39ae0ca6bce95af256`. If the hash differs, the import stops.
 - **Documented assumptions** (until a medical coder confirms them), each configurable and flagged on every finding that depends on it:
-  - **A-01:** "Kumulierbar mit" is an exhaustive list for types R and Z and for positions with "Nur kumulierbar mit". Otherwise it is informational only.
-  - **A-02:** if a position rule conflicts with a chapter or service-group rule, the more specific position rule wins. Version 2027 will bring many changes, so no hard-coded codes in the logic.
+  - **A-01:** "Nur kumulierbar mit" is exhaustive. A reference service (type R) that lists its own "Kumulierbar mit" positions needs at least one of them in the session. Everywhere else "Kumulierbar mit" is a permission that only lifts a higher-level "Nicht kumulierbar mit".
+  - **A-02:** the rank of rules follows GI-16 (chapter, subchapter, then position and service group; the lowest level wins). If a prohibition and a permission sit on the same level, the prohibition wins.
+  - A-03 to A-07: see `docs/open_questions.md`. Version 2027 will bring many changes, so no hard-coded codes in the logic.
 - **Claude only reads free text.** Claude reports only `MISSING`, `UNSUPPORTED` and `QUANTITY`, never rule violations.
 - **Structured output:** always use a forced tool call (`tool_choice`) with a JSON schema. Never parse free-form text.
 - **Guardrails in code, not just in the prompt:**
@@ -106,8 +107,9 @@ docs/                       PRD, architecture, ADRs
 
 ```bash
 pip install -e ".[dev]"
-python -m tarifcheck.tariff_import --version 1.4c   # downloads and converts TARDOC
+python -m tarifcheck.tariff_import --version 1.4c   # downloads and converts TARDOC and the flat-rate codes
 pytest -q && ruff check .
+python -m tarifcheck eval --mode rules              # offline, deterministic rule check
 python -m tarifcheck eval --mode baseline           # offline
 python -m tarifcheck eval --mode claude --split dev # needs ANTHROPIC_API_KEY
 python -m sap_mock_mcp                              # start the SAP mock (stdio)

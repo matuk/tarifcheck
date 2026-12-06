@@ -1,0 +1,26 @@
+{
+ "id": "INT02-20",
+ "focus": "Zuschlag ohne Hauptleistung: Folgeminuten ohne Grundkonsultation",
+ "rule_types": [
+  "SUPPLEMENT_WITHOUT_MAIN"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 26,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Wundversorgung einer Schnittverletzung am Finger, 1 cm, mit Naht. Gespräch 5 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "MK.15.0030",
+   "quantity": 1
+  }
+ ]
+}

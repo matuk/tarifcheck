@@ -1,0 +1,36 @@
+{
+ "id": "INT02-17",
+ "focus": "«Nur kumulierbar mit» auf Kapitelebene: Hausarztkonsultation mit Beratung und Blutentnahme",
+ "rule_types": [
+  "ONLY_CUMULABLE",
+  "NOT_CUMULABLE",
+  "QUANTITY_SESSION"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Hausärztliche Konsultation, 15 Minuten, mit Beratung zur Sturzprävention, 5 Minuten. Kapilläre Blutentnahme durch die Praxisassistentin.",
+ "services": [
+  {
+   "code": "CA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "CA.00.0020",
+   "quantity": 10
+  },
+  {
+   "code": "CA.00.0030",
+   "quantity": 5
+  },
+  {
+   "code": "AK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

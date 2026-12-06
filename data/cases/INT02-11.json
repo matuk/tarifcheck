@@ -1,0 +1,28 @@
+{
+ "id": "INT02-11",
+ "focus": "Einseitiger Ausschluss: die Regel steht nur bei der zweiten Position",
+ "rule_types": [
+  "NOT_CUMULABLE",
+  "ONLY_CUMULABLE",
+  "AGE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 0,
+   "months": 0,
+   "days": 14
+  }
+ },
+ "documentation": "Vorsorgeuntersuchung im 1. Lebensmonat bei einem 14 Tage alten Mädchen. Zusätzlich entwicklungspädiatrische Untersuchung, 10 Minuten.",
+ "services": [
+  {
+   "code": "CG.00.0020",
+   "quantity": 1
+  },
+  {
+   "code": "CG.00.0130",
+   "quantity": 10
+  }
+ ]
+}

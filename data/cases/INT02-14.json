@@ -1,0 +1,27 @@
+{
+ "id": "INT02-14",
+ "focus": "«Nur kumulierbar mit»: Vorsorgeuntersuchung neben einer Konsultation",
+ "rule_types": [
+  "ONLY_CUMULABLE",
+  "AGE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 0,
+   "months": 0,
+   "days": 14
+  }
+ },
+ "documentation": "Vorsorgeuntersuchung im 1. Lebensmonat bei einem 14 Tage alten Knaben. Gewicht, Länge, Kopfumfang, Reflexe unauffällig. Beratung der Eltern.",
+ "services": [
+  {
+   "code": "CG.00.0020",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  }
+ ]
+}

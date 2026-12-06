@@ -1,0 +1,22 @@
+{
+ "id": "INT02-30",
+ "focus": "Alter in Monaten: Vorsorgeuntersuchung des 2. Monats bei einem sechs Monate alten Kind",
+ "rule_types": [
+  "AGE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 0,
+   "months": 6,
+   "days": 0
+  }
+ },
+ "documentation": "Vorsorgeuntersuchung bei einem sechs Monate alten Mädchen. Entwicklung altersgerecht.",
+ "services": [
+  {
+   "code": "CG.00.0030",
+   "quantity": 1
+  }
+ ]
+}

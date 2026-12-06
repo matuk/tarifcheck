@@ -1,0 +1,32 @@
+{
+ "id": "INT02-19",
+ "focus": "Referenzleistung mit Bezug: Wechselzeit Chirurgie neben Wundversorgung",
+ "rule_types": [
+  "REFERENCE_MISSING",
+  "NOT_CUMULABLE",
+  "QUANTITY_SESSION"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 41,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Schnittverletzung am linken Unterarm, 1 cm. Wundversorgung mit Einzelknopfnaht im Untersuchungs- und Behandlungsraum Chirurgie. Konsultation 5 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "MK.15.0030",
+   "quantity": 1
+  },
+  {
+   "code": "AR.00.0020",
+   "quantity": 1
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "INT02-08",
+ "focus": "Ausschluss über eine Kapitelregel: Grundleistung neben präoperativer Anästhesie-Evaluation",
+ "rule_types": [
+  "NOT_CUMULABLE"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 54,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Präoperative anästhesiologische Evaluation vor Leistenhernien-Operation. Anamnese, Beurteilung der Atemwege, Aufklärung über das Anästhesieverfahren. Dauer 20 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "WA.00.0010",
+   "quantity": 20
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "id": "INT02-31",
+ "focus": "Alter in Monaten passend: Vorsorgeuntersuchung des 2. Monats mit 1 Monat und 10 Tagen",
+ "rule_types": [
+  "AGE"
+ ],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 0,
+   "months": 1,
+   "days": 10
+  }
+ },
+ "documentation": "Vorsorgeuntersuchung im 2. Lebensmonat bei einem Mädchen im Alter von 1 Monat und 10 Tagen. Gedeihen gut.",
+ "services": [
+  {
+   "code": "CG.00.0030",
+   "quantity": 1
+  }
+ ]
+}

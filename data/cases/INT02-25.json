@@ -1,0 +1,27 @@
+{
+ "id": "INT02-25",
+ "focus": "Menge pro Hauptleistung eingehalten: zwei Tumoren, je eine zusätzliche Beurteilung",
+ "rule_types": [
+  "QUANTITY_MAIN_SERVICE",
+  "SUPPLEMENT_WITHOUT_MAIN"
+ ],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 72,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Mikrographische Chirurgie von zwei Basalzellkarzinomen (Schläfe und Nasenrücken). Pro Tumor eine erste und eine zusätzliche Beurteilung der Schnittränder.",
+ "services": [
+  {
+   "code": "MK.20.0090",
+   "quantity": 2
+  },
+  {
+   "code": "MK.20.0100",
+   "quantity": 2
+  }
+ ]
+}
