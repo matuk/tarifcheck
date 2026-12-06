@@ -1,0 +1,28 @@
+{
+ "id": "INT01-12",
+ "focus": "Erfasstes EKG wird in der Dokumentation nicht erwähnt",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Rückenschmerzen nach dem Heben einer schweren Kiste. Besprechung der Schmerztherapie und Abgabe eines Merkblatts mit Übungen. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

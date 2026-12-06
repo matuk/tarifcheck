@@ -1,0 +1,153 @@
+{
+    "catalog_version": "1.4c_260402",
+    "cases": {
+        "INT01-01": [],
+        "INT01-02": [],
+        "INT01-03": [],
+        "INT01-04": [],
+        "INT01-05": [
+            {
+                "type": "MISSING",
+                "code": "TK.00.0010"
+            }
+        ],
+        "INT01-06": [
+            {
+                "type": "MISSING",
+                "code": "TG.05.0030"
+            }
+        ],
+        "INT01-07": [
+            {
+                "type": "MISSING",
+                "code": "GK.05.0010"
+            }
+        ],
+        "INT01-08": [
+            {
+                "type": "MISSING",
+                "code": "GG.00.0430"
+            }
+        ],
+        "INT01-09": [
+            {
+                "type": "MISSING",
+                "code": "AK.00.0020"
+            }
+        ],
+        "INT01-10": [
+            {
+                "type": "MISSING",
+                "code": "AA.20.0010"
+            },
+            {
+                "type": "MISSING",
+                "code": "MK.15.0050"
+            }
+        ],
+        "INT01-11": [
+            {
+                "type": "QUANTITY",
+                "code": "AA.00.0020"
+            }
+        ],
+        "INT01-12": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "TK.00.0010"
+            }
+        ],
+        "INT01-13": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "GG.00.0160"
+            }
+        ],
+        "INT01-14": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "TG.05.0030"
+            },
+            {
+                "type": "QUANTITY",
+                "code": "TK.00.0050"
+            }
+        ],
+        "INT01-15": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "AK.00.0020"
+            }
+        ],
+        "INT01-16": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "GG.00.0470"
+            }
+        ],
+        "INT01-17": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "GG.00.0340"
+            },
+            {
+                "type": "UNSUPPORTED",
+                "code": "GG.00.0350"
+            },
+            {
+                "type": "MISSING",
+                "code": "GG.00.0320"
+            },
+            {
+                "type": "MISSING",
+                "code": "GG.00.0330"
+            }
+        ],
+        "INT01-18": [
+            {
+                "type": "UNSUPPORTED",
+                "code": "AA.05.0060"
+            },
+            {
+                "type": "UNSUPPORTED",
+                "code": "TK.00.0010"
+            }
+        ],
+        "INT01-19": [
+            {
+                "type": "QUANTITY",
+                "code": "AA.00.0020"
+            }
+        ],
+        "INT01-20": [
+            {
+                "type": "QUANTITY",
+                "code": "AA.00.0020"
+            }
+        ],
+        "INT01-21": [
+            {
+                "type": "QUANTITY",
+                "code": "GG.00.0110"
+            }
+        ],
+        "INT01-22": [
+            {
+                "type": "QUANTITY",
+                "code": "MK.15.0050"
+            }
+        ],
+        "INT01-23": [
+            {
+                "type": "QUANTITY",
+                "code": "AK.00.0080"
+            }
+        ],
+        "INT01-24": [
+            {
+                "type": "QUANTITY",
+                "code": "AA.25.0030"
+            }
+        ]
+    }
+}

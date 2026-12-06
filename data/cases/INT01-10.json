@@ -1,0 +1,28 @@
+{
+ "id": "INT01-10",
+ "focus": "Lokalanästhesie und weitere Zentimeter der Wundversorgung sind nicht erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schnittwunde an der rechten Hand, Wundlänge 3 cm, keine tieferen Strukturen betroffen. Lokalanästhesie durch den behandelnden Arzt an einer Lokalisation, danach Wundversorgung mit Naht über die ganze Länge von 3 cm. Dauer der Konsultation 9 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 4
+  },
+  {
+   "code": "MK.15.0030",
+   "quantity": 1
+  }
+ ]
+}

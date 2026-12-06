@@ -1,0 +1,34 @@
+{
+ "id": "INT01-16",
+ "focus": "Weitere Röntgenaufnahme erfasst, dokumentiert ist nur eine Aufnahme",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation nach Misstritt mit Schmerzen am linken Sprunggelenk. Röntgen oberes Sprunggelenk links, nur eine Aufnahme (ap): keine Fraktur. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0460",
+   "quantity": 1,
+   "side": "L"
+  },
+  {
+   "code": "GG.00.0470",
+   "quantity": 1,
+   "side": "L"
+  }
+ ]
+}

@@ -1,10 +1,10 @@
 # Eval report: mode `rules`, catalogue 1.4c_260402
 
-- Cases: 34 (23 with expected findings, 11 clean)
-- Gold labels: `evals/gold.json`
+- Cases: 58 (23 with expected findings, 35 clean)
+- Gold labels: `evals/gold_INT-*.json`
 - Matching: (case, finding type, code)
 - Precision 1.00, recall 1.00 (27 correct, 0 false positives, 0 missed)
-- Result: PASSED (target: precision and recall 1.0, a positive and a negative case per finding type)
+- Result: PASSED (target: precision >= 1.00 and recall >= 1.00 per finding type, a positive and a negative case per type)
 
 | Finding type | Precision | Recall | Correct | False positives | Missed | Positive cases | Negative cases |
 | --- | --- | --- | --- | --- | --- | --- | --- |

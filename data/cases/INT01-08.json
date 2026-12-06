@@ -1,0 +1,29 @@
+{
+ "id": "INT01-08",
+ "focus": "Zweite Röntgenaufnahme des Knies ist nicht erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation nach Sturz auf das rechte Knie. Röntgen Knie rechts in zwei Ebenen (2 Aufnahmen): keine Fraktur. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0420",
+   "quantity": 1,
+   "side": "R"
+  }
+ ]
+}

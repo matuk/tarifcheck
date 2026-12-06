@@ -1,0 +1,32 @@
+{
+ "id": "INT01-18",
+ "focus": "Reines Gespräch, zwei erfasste Leistungen sind nicht dokumentiert",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Besprechung der Laborresultate. Es fand nur ein Gespräch statt, keine körperliche Untersuchung und kein Eingriff. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "AA.05.0060",
+   "quantity": 1
+  },
+  {
+   "code": "TK.00.0010",
+   "quantity": 1
+  }
+ ]
+}

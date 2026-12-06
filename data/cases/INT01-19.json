@@ -1,0 +1,24 @@
+{
+ "id": "INT01-19",
+ "focus": "Konsultation 20 Minuten dokumentiert, 15 Minuten erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Schlafstörungen. Ausführliches Gespräch über Schlafhygiene und Belastung am Arbeitsplatz. Dauer der Konsultation 20 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 10
+  }
+ ]
+}

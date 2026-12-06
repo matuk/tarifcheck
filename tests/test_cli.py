@@ -100,3 +100,182 @@ def test_catalogue_not_imported(project, capsys):
     shutil.rmtree(tmp_path / "tariff" / TECHNICAL_VERSION)
     assert main([*common, *evaluation]) == 2
     assert "tarifcheck.tariff_import" in capsys.readouterr().err
+
+
+# --- documentation check (INT-01): the Claude client is replaced, no network ---------------
+
+
+class FakeClient:
+    """Answers like ``client.messages.parse``, with one prepared report per call."""
+
+    def __init__(self, *reports, stop_reason="end_turn"):
+        from types import SimpleNamespace
+
+        self.calls = 0
+        self._reports = reports
+        self._stop_reason = stop_reason
+        self.messages = SimpleNamespace(parse=self._parse)
+
+    def _parse(self, **request):
+        from types import SimpleNamespace
+
+        from tarifcheck.claude_checker import Report
+
+        findings = self._reports[self.calls] if self.calls < len(self._reports) else []
+        self.calls += 1
+        return SimpleNamespace(
+            stop_reason=self._stop_reason,
+            model=request["model"],
+            parsed_output=Report.model_validate({"findings": findings}),
+            usage=SimpleNamespace(
+                input_tokens=5,
+                cache_creation_input_tokens=0,
+                cache_read_input_tokens=100,
+                output_tokens=7,
+            ),
+        )
+
+
+def reported(kind, code, quote=None, quantity=None):
+    return {
+        "type": kind,
+        "code": code,
+        "evidence": "quote" if quote else "not_documented",
+        "quote": quote,
+        "documented_quantity": quantity,
+    }
+
+
+@pytest.fixture
+def doc_project(project, monkeypatch):
+    """Three documentation cases in the dev split, with gold labels and a prompt."""
+    common, _, tmp_path = project
+    monkeypatch.delenv("TARIFCHECK_MODEL", raising=False)
+    cases = tmp_path / "cases"
+    services = [{"code": "ZZ.00.0010"}, {"code": "ZZ.20.0020"}]
+    for case_id in ("D-1", "D-2", "D-3"):
+        write_case(cases, case_id, services)
+    labels = {
+        "D-1": [{"type": "MISSING", "code": "ZZ.40.0010"}],
+        "D-2": [
+            {"type": "UNSUPPORTED", "code": "ZZ.20.0020"},
+            {"type": "QUANTITY", "code": "ZZ.00.0010"},
+        ],
+        "D-3": [],
+    }
+    gold = {"catalog_version": TECHNICAL_VERSION, "cases": labels}
+    (tmp_path / "gold_INT-01.json").write_text(json.dumps(gold))
+    (tmp_path / "gold_INT-02.json").write_text((tmp_path / "gold.json").read_text())
+    (tmp_path / "gold.json").unlink()
+    (tmp_path / "splits.json").write_text(json.dumps({"dev": ["D-1", "D-2", "D-3"], "test": []}))
+    prompts = tmp_path / "prompts"
+    prompts.mkdir()
+    (prompts / "doc_check_v1.md").write_text("Synthetic instructions.")
+    shared = ["--prompts", str(prompts)]
+    evaluation = [
+        *common, "eval", "--mode", "claude", "--cases", str(cases), "--gold", str(tmp_path),
+        "--splits", str(tmp_path / "splits.json"), "--out", str(tmp_path / "results"), *shared,
+    ]  # fmt: skip
+
+    def use(client):
+        monkeypatch.setattr("tarifcheck.cli._make_client", lambda: client)
+        return client
+
+    return common, evaluation, shared, tmp_path, use
+
+
+PERFECT_REPORTS = (
+    [reported("MISSING", "ZZ.40.0010", "Synthetischer Testfall")],
+    [
+        reported("UNSUPPORTED", "ZZ.20.0020"),
+        reported("QUANTITY", "ZZ.00.0010", "Testfall", quantity=2),
+    ],
+    [],
+)
+
+
+def test_eval_claude_scores_the_split_and_writes_the_report(doc_project, capsys):
+    _, evaluation, _, tmp_path, use = doc_project
+    client = use(FakeClient(*PERFECT_REPORTS))
+    assert main([*evaluation, "--split", "dev"]) == 0
+    assert client.calls == 3
+    captured = capsys.readouterr()
+    assert "3 cases, precision 1.0, recall 1.0" in captured.out and "PASSED" in captured.out
+    assert "D-1: 1 findings, 0 dropped, 100 tokens from cache" in captured.err
+    report = tmp_path / "results" / "claude_claude-sonnet-5-5_v1_dev.md"
+    text = report.read_text(encoding="utf-8")
+    assert "- Prompt: `doc_check_v1`" in text and "- Model: `claude-sonnet-5-5`" in text
+    assert "cache_read_input_tokens 300" in text
+    assert "| `MISSING` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 2 |" in text
+    assert "Every reported code is in the catalogue, every quote is verbatim." in text
+
+
+def test_eval_claude_reports_dropped_findings_and_fails_below_the_thresholds(doc_project, capsys):
+    _, evaluation, _, tmp_path, use = doc_project
+    invented = [reported("MISSING", "ZZ.40.0010", "frei erfundenes Zitat")]
+    use(FakeClient(invented, *PERFECT_REPORTS[1:]))
+    assert main([*evaluation, "--split", "dev"]) == 1
+    text = (tmp_path / "results" / "claude_claude-sonnet-5-5_v1_dev.md").read_text("utf-8")
+    assert "| `quote_not_verbatim` | 1 |" in text
+    assert "missed: `MISSING` on `ZZ.40.0010`" in text and "FAILED" in text
+
+
+def test_eval_claude_counts_a_refusal_as_a_failed_case(doc_project, capsys):
+    _, evaluation, _, tmp_path, use = doc_project
+    use(FakeClient(stop_reason="refusal"))
+    assert main([*evaluation, "--split", "dev"]) == 1
+    assert "D-1: FAILED D-1: no answer (stop_reason refusal)" in capsys.readouterr().err
+    text = (tmp_path / "results" / "claude_claude-sonnet-5-5_v1_dev.md").read_text("utf-8")
+    assert "**D-3**: D-3: no answer (stop_reason refusal)" in text
+
+
+def test_eval_claude_needs_a_known_split_and_uses_the_model_from_the_environment(
+    doc_project, monkeypatch, capsys
+):
+    _, evaluation, _, tmp_path, use = doc_project
+    client = use(FakeClient(*PERFECT_REPORTS))
+    assert main(evaluation) == 2
+    assert "needs --split" in capsys.readouterr().err
+    assert main([*evaluation, "--split", "train"]) == 2
+    assert "Unknown split 'train'" in capsys.readouterr().err
+    assert client.calls == 0
+    monkeypatch.setenv("TARIFCHECK_MODEL", "another-model")
+    assert main([*evaluation, "--split", "dev"]) == 0
+    assert (tmp_path / "results" / "claude_another-model_v1_dev.md").is_file()
+
+
+def test_eval_rules_reads_the_gold_directory(doc_project, capsys):
+    common, _, _, tmp_path, _ = doc_project
+    arguments = ["eval", "--mode", "rules", "--cases", str(tmp_path / "cases")]
+    arguments += ["--gold", str(tmp_path), "--out", str(tmp_path / "results")]
+    assert main([*common, *arguments]) == 1  # correct, but most rule types have no case here
+    assert "5 cases, precision 1.0, recall 1.0" in capsys.readouterr().out
+
+
+def test_check_with_claude_adds_documentation_findings(doc_project, capsys):
+    common, _, shared, tmp_path, use = doc_project
+    use(FakeClient([reported("UNSUPPORTED", "ZZ.00.0010")]))
+    case_file = str(tmp_path / "cases" / "T-1.json")
+    assert main([*common, "check", case_file, "--with-claude", *shared]) == 0
+    findings = json.loads(capsys.readouterr().out)
+    assert [(f["type"], f["code"]) for f in findings] == [
+        ("FLAT_RATE_MIX", "Z98.01A"),
+        ("UNSUPPORTED", "ZZ.00.0010"),
+    ]
+    assert findings[1]["evidence"] == "not_documented"
+    assert findings[1]["prompt_version"] == "v1"
+
+
+def test_api_error_is_reported_without_a_traceback(doc_project, capsys):
+    import anthropic
+
+    _, evaluation, _, _, use = doc_project
+
+    def parse(**_):
+        raise anthropic.AnthropicError("no credentials")
+
+    client = FakeClient()
+    client.messages.parse = parse
+    use(client)
+    assert main([*evaluation, "--split", "dev"]) == 2
+    assert "error: Claude API: AnthropicError: no credentials" in capsys.readouterr().err

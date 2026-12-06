@@ -19,9 +19,19 @@ class FindingType(StrEnum):
     SEX = "SEX"
     AGE = "AGE"
     FLAT_RATE_MIX = "FLAT_RATE_MIX"
+    # Documentation check (Claude reads the free text, INT-01).
+    MISSING = "MISSING"  # documented, not billed
+    UNSUPPORTED = "UNSUPPORTED"  # billed, not supported by the documentation
+    QUANTITY = "QUANTITY"  # billed and documented with different quantities
 
 
-RULE_FINDING_TYPES = tuple(FindingType)
+DOC_FINDING_TYPES = (FindingType.MISSING, FindingType.UNSUPPORTED, FindingType.QUANTITY)
+RULE_FINDING_TYPES = tuple(kind for kind in FindingType if kind not in DOC_FINDING_TYPES)
+
+
+class Evidence(StrEnum):
+    QUOTE = "quote"  # a passage of the documentation, verified verbatim in code
+    NOT_DOCUMENTED = "not_documented"  # UNSUPPORTED only: the service is not mentioned at all
 
 
 class Finding(BaseModel):
@@ -33,10 +43,18 @@ class Finding(BaseModel):
     type: FindingType
     code: str
     related_codes: tuple[str, ...] = ()
-    rule_id: str  # catalogue rule (e.g. "AA.00.0010/2") or a rule of the engine
+    # Rule findings: where the rule comes from.
+    rule_id: str | None = None  # catalogue rule (e.g. "AA.00.0010/2") or a rule of the engine
     rule_text: str | None = None  # the rule line as printed in the catalogue
-    sources: tuple[str, ...]  # catalogue row, general interpretation (GI-xx) or annex
+    sources: tuple[str, ...] = ()  # catalogue row, general interpretation (GI-xx) or annex
     assumptions: tuple[str, ...] = ()  # A-xx from docs/open_questions.md
+    # Documentation findings: the evidence and what produced it (decision D-18).
+    evidence: Evidence | None = None
+    quote: str | None = None  # verbatim from the documentation
+    billed_quantity: int | None = None
+    documented_quantity: int | None = None
+    prompt_version: str | None = None
+    model: str | None = None
     message: str  # German, for the reviewer
     catalog_version: str
 

@@ -1,0 +1,32 @@
+{
+ "id": "INT01-02",
+ "focus": "Sauberer Fall mit Abkürzung: Rx Thorax in zwei Ebenen",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Husten und Fieber seit fünf Tagen. Rx Thorax pa und seitlich (2 Aufnahmen): kein Infiltrat. Besprechung des Befundes. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0160",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0170",
+   "quantity": 1
+  }
+ ]
+}

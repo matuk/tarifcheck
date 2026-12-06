@@ -1,0 +1,24 @@
+{
+ "id": "INT01-09",
+ "focus": "Tippfehler: venöse Blutentnahme ist nicht erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "female",
+  "age": {
+   "years": 52,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation zur Kontrolle der Schilddrüsenwerte. Venöse Blutentnhame durch die MPA. Besprechung der Medikation. Dauer der Konsultation 7 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 2
+  }
+ ]
+}

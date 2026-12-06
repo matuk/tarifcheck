@@ -1,0 +1,24 @@
+{
+ "id": "INT01-06",
+ "focus": "Umschreibung: kleine Lungenfunktion ist nicht erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Atemnot beim Treppensteigen. Kleine Lungenfunktionsprüfung (kleine Spirometrie) in der Sprechstunde durchgeführt: FEV1 leicht vermindert. Dauer der Konsultation 14 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 9
+  }
+ ]
+}

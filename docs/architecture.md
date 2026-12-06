@@ -39,7 +39,7 @@ Der Agent besteht aus zwei Betriebsarten. Die Fallprüfung ist ein fester **Work
 
 1. Fall laden und pseudonymisieren (ab MVP).
 2. Regel-Engine prüft die erfassten Codes deterministisch.
-3. Claude liest die Dokumentation und meldet MISSING, UNSUPPORTED und QUANTITY über einen erzwungenen Tool-Aufruf mit JSON-Schema.
+3. Claude liest die Dokumentation und meldet MISSING, UNSUPPORTED und QUANTITY als strukturierte Ausgabe mit JSON-Schema (Entscheid D-17).
 4. Guardrails im Code: Codes ausserhalb des Katalogs und Zitate, die nicht wörtlich in der Dokumentation stehen, werden verworfen.
 5. Die Befunde aus Regeln und Claude werden zusammengeführt, protokolliert und der Codierung zur Prüfung vorgelegt.
 

@@ -1,0 +1,32 @@
+{
+ "id": "INT01-21",
+ "focus": "Drei Röntgenaufnahmen der LWS dokumentiert, zwei erfasst",
+ "rule_types": [],
+ "patient": {
+  "sex": "male",
+  "age": {
+   "years": 47,
+   "months": 0,
+   "days": 0
+  }
+ },
+ "documentation": "Konsultation wegen Kreuzschmerzen seit sechs Wochen. Röntgen der Lendenwirbelsäule, 3 Aufnahmen (ap, seitlich und eine Schrägaufnahme): keine Fraktur. Dauer der Konsultation 10 Minuten.",
+ "services": [
+  {
+   "code": "AA.00.0010",
+   "quantity": 1
+  },
+  {
+   "code": "AA.00.0020",
+   "quantity": 5
+  },
+  {
+   "code": "GG.00.0100",
+   "quantity": 1
+  },
+  {
+   "code": "GG.00.0110",
+   "quantity": 1
+  }
+ ]
+}
