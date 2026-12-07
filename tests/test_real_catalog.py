@@ -264,7 +264,9 @@ def test_all_repository_cases_and_their_rule_findings_are_the_same_through_the_m
     assert len(from_mock) == len(from_files) >= 82
     check_tariff_version(source, EXPECTED["technical_version"])
     for mock_case, file_case in zip(from_mock, from_files, strict=True):
-        assert mock_case == file_case.model_copy(update={"difficulty": (), "rule_types": ()})
+        neutral = {"difficulty": (), "rule_types": (), "focus": mock_case.focus}
+        assert mock_case == file_case.model_copy(update=neutral)
+        assert file_case.focus not in mock_case.focus  # the mock does not leak the expected finding
         assert check_case(mock_case, catalog, flat_rates) == check_case(
             file_case, catalog, flat_rates
         )

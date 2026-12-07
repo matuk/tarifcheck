@@ -60,8 +60,11 @@ def test_mock_source_gives_the_same_cases_as_the_files(source_dirs, monkeypatch)
     source = case_source(cases, data_dir)
     assert isinstance(source, SapMockSource)
     from_mock = source.load_all()
-    # A source system knows nothing about eval fields; everything else is identical.
-    expected = [c.model_copy(update={"rule_types": ()}) for c in load_cases(cases)]
+    # A source system has no eval knowledge; everything a check needs is identical.
+    expected = [
+        c.model_copy(update={"rule_types": (), "focus": f"Ambulante Behandlung {c.id}"})
+        for c in load_cases(cases)
+    ]
     assert from_mock == expected
     assert source.tariff_version() == TECHNICAL_VERSION
     check_tariff_version(source, TECHNICAL_VERSION)

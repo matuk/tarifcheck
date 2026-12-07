@@ -122,7 +122,7 @@ The server offers three read-only tools and nothing that writes:
 | `get_case` | header, sex and age of the patient, the documentation text, the tariff version |
 | `get_service_items` | the billed lines: code, quantity, body side |
 
-The response shapes are loosely modelled on an OData service; the field names are invented for the demo. Every response carries `"mock": true` and a notice. The mock serves the same 82 synthetic cases as the files, and a test proves that every case and every rule finding is identical through both sources. If the source states another tariff version than the active catalogue, the check stops.
+The response shapes are loosely modelled on an OData service; the field names are invented for the demo. Every response carries `"mock": true` and a notice. The mock serves the same 82 synthetic cases as the files, and a test proves that documentation, patient data, billed items and every rule finding are identical through both sources. It serves no eval knowledge: no difficulty tags, and a neutral subject instead of the case's `focus` text, which often names the expected finding. If the source states another tariff version than the active catalogue, the check stops.
 
 `TARIFCHECK_SOURCE` (`file` by default, or `sap_mock`) applies to `check`, `queue` and the review app. The evals always read the case files.
 

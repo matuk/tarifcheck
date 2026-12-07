@@ -62,9 +62,15 @@ def tariff_version(data_dir: Path) -> str:
     return sources[version].technical_version
 
 
+def subject(case: Case) -> str:
+    """A neutral subject. The ``focus`` of a case file names the expected finding and
+    is eval knowledge that a source system would not have, so the mock never serves it."""
+    return f"Ambulante Behandlung {case.id}"
+
+
 def _header(case: Case, version: str) -> CaseHeader:
     return CaseHeader(
-        CaseID=case.id, Subject=case.focus, ItemCount=len(case.services), TariffVersion=version
+        CaseID=case.id, Subject=subject(case), ItemCount=len(case.services), TariffVersion=version
     )
 
 
@@ -100,7 +106,7 @@ def build_server(cases_dir: Path, data_dir: Path) -> MCPServer:
         age = case.patient.age
         return CaseDetail(
             CaseID=case.id,
-            Subject=case.focus,
+            Subject=subject(case),
             TariffVersion=tariff_version(data_dir),
             Patient=PatientData(
                 Sex=case.patient.sex, AgeYears=age.years, AgeMonths=age.months, AgeDays=age.days

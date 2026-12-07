@@ -3,8 +3,9 @@
     TARIFCHECK_SOURCE=file        # default: JSON files in data/cases
     TARIFCHECK_SOURCE=sap_mock    # the MCP server ``python -m sap_mock_mcp``, synthetic data
 
-Both sources give the same ``Case``. A case from the mock has no eval fields
-(``difficulty``, ``rule_types``): a source system does not know them.
+Both sources give the same ``Case`` as far as a check needs it: documentation, patient
+and billed items. A case from the mock has no eval knowledge: ``difficulty`` and
+``rule_types`` are empty and ``focus`` is a neutral subject.
 """
 
 import os

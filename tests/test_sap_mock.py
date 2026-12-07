@@ -56,7 +56,7 @@ def test_list_cases_pages_through_all_cases_with_the_total_count(server):
     assert [header["CaseID"] for header in first["value"]] == ["M-1", "M-2"]
     assert first["value"][0] == {
         "CaseID": "M-1",
-        "Subject": "Test",
+        "Subject": "Ambulante Behandlung M-1",  # never the focus of the case file
         "ItemCount": 2,
         "TariffVersion": TECHNICAL_VERSION,
     }
