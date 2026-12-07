@@ -22,6 +22,9 @@ dev = [
 app = [
     "streamlit>=1.68",
 ]
+mcp = [
+    "mcp>=2.3",
+]
 
 [tool.setuptools.packages.find]
 where = ["src"]

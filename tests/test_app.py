@@ -34,6 +34,7 @@ def app_env(tmp_path, workbook_path, monkeypatch):
     write_case(cases, "T-1", [{"code": "ZZ.00.0010"}, {"code": "Z98.01A"}])
     write_case(cases, "T-2", [{"code": "ZZ.20.0020"}])
     monkeypatch.delenv("TARIFCHECK_TARIFF_VERSION", raising=False)
+    monkeypatch.delenv("TARIFCHECK_SOURCE", raising=False)
     monkeypatch.setenv("TARIFCHECK_DATA_DIR", str(data_dir))
     monkeypatch.setenv("TARIFCHECK_CASES", str(cases))
     monkeypatch.setenv("TARIFCHECK_QUEUE", str(tmp_path / "review" / "queue.json"))
@@ -157,3 +158,13 @@ def test_without_a_local_queue_the_committed_sample_is_shown(app_env):
     assert not (app_env / "review" / "queue.json").exists()  # the sample is not copied
     start_app()
     assert [line["event"] for line in audit_lines(app_env)] == ["finding_queued"]  # logged once
+
+
+def test_the_app_reads_the_cases_through_the_mock_when_it_is_the_source(app_env, monkeypatch):
+    pytest.importorskip("mcp")
+    monkeypatch.setenv("TARIFCHECK_SOURCE", "sap_mock")
+    app = start_app()
+    assert not app.exception
+    assert "Quelle: SAP-Mock (MCP, synthetische Daten)" in texts(app)
+    rows = app.dataframe[0].value.to_dict("records")
+    assert [(row["Fall"], row["Befunde Regeln"]) for row in rows] == [("T-1", 1), ("T-2", 0)]

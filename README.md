@@ -102,4 +102,55 @@ Every finding that enters the queue and every decision is one line in `audit/aud
 
 There is no login, no multi-user handling and no hosting. The app never writes to cases, gold labels or billing.
 
+## SAP-style mock (MCP server)
+
+```bash
+pip install -e ".[mcp]"                                             # adds the MCP SDK
+python -m sap_mock_mcp                                              # the server, stdio
+TARIFCHECK_SOURCE=sap_mock python -m tarifcheck check INT03-12      # a case ID instead of a file
+TARIFCHECK_SOURCE=sap_mock python -m tarifcheck queue
+TARIFCHECK_SOURCE=sap_mock streamlit run app/review.py
+```
+
+**This is a mock with synthetic data. It is not an SAP interface and has no connection to SAP.** It shows that tarifcheck can read service data from a source system over the Model Context Protocol instead of from exported files.
+
+The server offers three read-only tools and nothing that writes:
+
+| Tool | Returns |
+| --- | --- |
+| `list_cases` | case headers, paged with `top` and `skip`, with the total count |
+| `get_case` | header, sex and age of the patient, the documentation text, the tariff version |
+| `get_service_items` | the billed lines: code, quantity, body side |
+
+The response shapes are loosely modelled on an OData service; the field names are invented for the demo. Every response carries `"mock": true` and a notice. The mock serves the same 82 synthetic cases as the files, and a test proves that documentation, patient data, billed items and every rule finding are identical through both sources. It serves no eval knowledge: no difficulty tags, and a neutral subject instead of the case's `focus` text, which often names the expected finding. If the source states another tariff version than the active catalogue, the check stops.
+
+`TARIFCHECK_SOURCE` (`file` by default, or `sap_mock`) applies to `check`, `queue` and the review app. The evals always read the case files.
+
+### Use it from Claude Code or Claude Desktop
+
+The same server works in any MCP client. Use the Python of the environment where tarifcheck is installed:
+
+```bash
+claude mcp add sap-mock -- /path/to/env/bin/python -m sap_mock_mcp
+```
+
+For Claude Desktop, add this to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "sap-mock": {
+      "command": "/path/to/env/bin/python",
+      "args": ["-m", "sap_mock_mcp"]
+    }
+  }
+}
+```
+
+Then ask, for example, "List the cases of the SAP mock and show me the billed items of INT03-12."
+
+### Replacing the mock with a real system
+
+Only [`src/tarifcheck/sources.py`](src/tarifcheck/sources.py) knows where cases come from. A real integration would add a source there, or put another MCP server with the same three tools in front of the hospital's system, for example an OData service published through SAP BTP and the Integration Suite. That needs what the mock leaves out: authentication, authorisation, pseudonymisation before any model call, and a mapping from the real billing schema. In a hospital the clinical documentation would come from the clinical information system, not from the billing system; the demo serves both through one interface.
+
 The full README follows with intent INT-06.

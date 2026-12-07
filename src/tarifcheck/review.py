@@ -16,11 +16,12 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-from tarifcheck.cases import DEFAULT_CASES_DIR, Case, load_cases
-from tarifcheck.catalog import Catalog, FlatRateCatalog
+from tarifcheck.cases import DEFAULT_CASES_DIR, Case
+from tarifcheck.catalog import DEFAULT_DATA_DIR, Catalog, FlatRateCatalog
 from tarifcheck.claude_checker import CheckerError, CheckResult
 from tarifcheck.findings import DOC_FINDING_TYPES, Finding
 from tarifcheck.rules import check_case
+from tarifcheck.sources import case_source, check_tariff_version
 
 DEFAULT_QUEUE_PATH = Path("review/queue.json")
 DEFAULT_AUDIT_PATH = Path("audit/audit.jsonl")
@@ -91,9 +92,21 @@ def _timestamp(clock: Clock | None) -> str:
     return now.isoformat(timespec="seconds")
 
 
-def load_review_cases(directory: Path = DEFAULT_CASES_DIR) -> list[Case]:
-    """The cases to review. The one place that knows where cases come from."""
-    return load_cases(directory)
+def load_review_cases(
+    directory: Path = DEFAULT_CASES_DIR,
+    *,
+    data_dir: Path = DEFAULT_DATA_DIR,
+    catalog_version: str | None = None,
+) -> list[Case]:
+    """The cases to review, from the source chosen by ``TARIFCHECK_SOURCE``.
+
+    With ``catalog_version``, a source that states another tariff version is refused.
+    """
+    source = case_source(directory, data_dir)
+    cases = source.load_all()
+    if catalog_version is not None:
+        check_tariff_version(source, catalog_version)
+    return cases
 
 
 def build_queue(

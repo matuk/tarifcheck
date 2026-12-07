@@ -56,7 +56,7 @@ If an intent is ambiguous or contradicts the PRD, ask before writing code.
   - Quotes that don't appear verbatim in the documentation are discarded.
   - Finding without evidence = no finding. Only exception: `UNSUPPORTED` for a billed service the documentation does not mention at all, marked "nicht dokumentiert" (decision D-18).
 - **Prompts are code.** They live in `prompts/` with a version number. Every change runs the eval before and after.
-- **Data access through MCP.** Cases come either from files or from the SAP mock MCP server, selected via configuration (`TARIFCHECK_SOURCE=file|sap_mock`).
+- **Data access through MCP.** Cases come either from files or from the SAP mock MCP server, selected via configuration (`TARIFCHECK_SOURCE=file|sap_mock`) in `sources.py`. The setting applies to `check`, `queue` and the review app; evals always read the case files.
 - **Never write to billing.** The agent only writes to the review queue and the audit log.
 - **Audit log** per finding: catalogue version, rule ID or prompt version, model, quote, human decision.
 
@@ -79,7 +79,7 @@ If an intent is ambiguous or contradicts the PRD, ask before writing code.
 
 ## Tech stack
 
-- Python 3.14 (`requires-python = ">=3.14"`), `pydantic` v2, `anthropic` SDK, `mcp` Python SDK (FastMCP) for the SAP mock, `streamlit` for the review app, `pytest`, `ruff`.
+- Python 3.14 (`requires-python = ">=3.14"`), `pydantic` v2, `anthropic` SDK, `mcp` Python SDK 2.x (`MCPServer`, the former FastMCP; `mcp.Client`) for the SAP mock, `streamlit` for the review app, `pytest`, `ruff`.
 - Model via `TARIFCHECK_MODEL` (default `claude-sonnet-5-5`). Use prompt caching for the catalogue block.
 - Tests run **offline**: the Claude client is mocked, and rule logic is tested against `tests/fixtures/mini_catalog.json`. The evals run against the real imported catalogue. Live Claude calls only in `eval --mode claude`.
 
@@ -97,7 +97,7 @@ evals/splits.json           dev/test split of case IDs
 evals/results/              reports and metrics (.md, .json) per mode and model version, comparison reports
 intents/INT-xx.md           intents
 prompts/                    versioned prompts
-src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate, report, review, cli
+src/tarifcheck/             rules, claude_checker, baseline, pipeline, evaluate, report, review, sources, cli
 .github/workflows/ci.yml    lint, tests, rule eval, baseline and comparison report (no API key)
 src/sap_mock_mcp/           MCP server: list_cases, get_case, get_service_items (read-only)
 app/                        Streamlit review app (reads the queue, writes only the audit log)
@@ -111,7 +111,7 @@ docs/                       PRD, architecture, ADRs
 ## Commands
 
 ```bash
-pip install -e ".[dev,app]"                             # app = Streamlit, only for the review app
+pip install -e ".[dev,app,mcp]"                         # app = Streamlit (review app), mcp = MCP SDK (SAP-style mock)
 python -m tarifcheck.tariff_import --version 1.4c   # downloads and converts TARDOC and the flat-rate codes
 pytest -q && ruff check .
 python -m tarifcheck eval --mode rules              # offline, deterministic rule check

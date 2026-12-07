@@ -1,6 +1,7 @@
 """Command line of tarifcheck.
 
 python -m tarifcheck check data/cases/<case>.json [--with-claude]
+TARIFCHECK_SOURCE=sap_mock python -m tarifcheck check <case id>   # read through the MCP mock
 python -m tarifcheck eval --mode rules
 python -m tarifcheck eval --mode baseline --split dev    # keyword baseline, offline
 python -m tarifcheck eval --mode claude --split dev      # live calls, needs credentials
@@ -58,6 +59,14 @@ from tarifcheck.review import (
     save_queue,
 )
 from tarifcheck.rules import check_case
+from tarifcheck.sources import (
+    ENV_SOURCE,
+    SOURCE_FILE,
+    SourceError,
+    case_source,
+    check_tariff_version,
+    source_name,
+)
 from tarifcheck.tariff_import import SOURCES_FILENAME, TariffImportError, load_sources
 
 ENV_TARIFF_VERSION = "TARIFCHECK_TARIFF_VERSION"
@@ -95,6 +104,16 @@ def _model() -> str:
     return os.environ.get(ENV_MODEL) or DEFAULT_MODEL
 
 
+def _case_to_check(args: argparse.Namespace, catalog: Catalog):
+    """With files the argument is a case file; with another source it is a case ID."""
+    if source_name() == SOURCE_FILE:
+        return load_case(args.case)
+    source = case_source(args.cases, args.data_dir)
+    case = source.get(str(args.case))
+    check_tariff_version(source, catalog.meta.technical_version)
+    return case
+
+
 def _check(args: argparse.Namespace) -> int:
     catalog, flat_rates = load_tariff(args.tariff_version, args.data_dir)
     doc_checker = None
@@ -107,7 +126,7 @@ def _check(args: argparse.Namespace) -> int:
             )
             return result.findings
 
-    findings = run_case(load_case(args.case), catalog, flat_rates, doc_checker)
+    findings = run_case(_case_to_check(args, catalog), catalog, flat_rates, doc_checker)
     dump = [finding.model_dump(mode="json") for finding in findings]
     print(json.dumps(dump, ensure_ascii=False, indent=1))
     return 0
@@ -257,7 +276,9 @@ def _comparison(args: argparse.Namespace) -> int:
 def _queue(args: argparse.Namespace) -> int:
     """Check the cases and put the findings into the review queue and the audit log."""
     catalog, flat_rates = load_tariff(args.tariff_version, args.data_dir)
-    cases = load_review_cases(args.cases)
+    cases = load_review_cases(
+        args.cases, data_dir=args.data_dir, catalog_version=catalog.meta.technical_version
+    )
     if args.case:
         unknown = sorted(set(args.case) - {case.id for case in cases})
         if unknown:
@@ -290,7 +311,7 @@ def _queue(args: argparse.Namespace) -> int:
     )
     if failed:
         print(f"Documentation check without a usable answer: {failed}")
-    print(f"Queue: {args.queue}")
+    print(f"Source: {source_name()}. Queue: {args.queue}")
     return 0
 
 
@@ -311,7 +332,10 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
 
     check = commands.add_parser("check", help="check of one case, findings as JSON")
-    check.add_argument("case", type=Path, help="case file")
+    check.add_argument(
+        "case", type=Path, help=f"case file, or a case ID when ${ENV_SOURCE} is not file"
+    )
+    check.add_argument("--cases", type=Path, default=DEFAULT_CASES_DIR, help=argparse.SUPPRESS)
     check.add_argument(
         "--with-claude",
         action="store_true",
@@ -353,7 +377,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.run(args)
-    except (CliError, GoldError, TariffImportError, FileNotFoundError, ValueError) as error:
+    except (
+        CliError,
+        GoldError,
+        SourceError,
+        TariffImportError,
+        FileNotFoundError,
+        ValueError,
+    ) as error:
         print(f"error: {error}", file=sys.stderr)
         return 2
     except Exception as error:
