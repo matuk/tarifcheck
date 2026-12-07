@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Status | Umgesetzt am 2026-12-06 |
+| Status | Umgesetzt am 2026-12-07, PR https://github.com/matuk/tarifcheck/pull/7 |
 | Reihenfolge | 5 |
 | Anforderungen | FR-11 |
 | Voraussetzung | INT-01 |
