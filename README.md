@@ -34,13 +34,19 @@ Billed: the flat rate `C02.15C` (cataract surgery), `AA.00.0010` (consultation, 
 
 The second finding needs reading: five minutes in total are covered by the first position, so no further minute is documented.
 
-![Case view of the review app: documentation with the highlighted quote, billed services, and the two findings](docs/img/review-case.png)
+![Case view of the review app: the documentation with the highlighted quote on the left, the billed services below it, and the two findings on the right](docs/img/review-case.png)
+
+*The case in the review app. The marked passage carries the number of the finding it belongs to. The line above the second finding says that one finding reported by the model was dropped by the guardrails.*
 
 The coder confirms, rejects or comments each finding. Every decision is one line in an append-only audit log.
 
-![The same case after a decision](docs/img/review-decision.png)
+![The same case after the second finding was confirmed with a comment](docs/img/review-decision.png)
 
-![Case list of the review app with the number of findings per case](docs/img/review-list.png)
+*The same case after the coder confirmed the second finding with a comment.*
+
+![Case list of the review app: one row per case with the number of findings from the rules and from Claude, open and decided](docs/img/review-list.png)
+
+*The case list: findings per case from the rules and from Claude, and how many are still open.*
 
 ## Architecture
 
@@ -83,11 +89,11 @@ The keyword baseline matches the words of catalogue titles in the text. It finds
 What these numbers do and do not show:
 
 - **The target was missed by one case.** The target is precision 0.85 and recall 0.90 for every finding type. `QUANTITY` recall is 0.88 (7 of 8) for both models. In case `INT03-21` a service is billed once per side and documented for one side only; the label expects `QUANTITY`, both models report `UNSUPPORTED`. It is the same problem under another name, and it is recorded as an open question rather than relabelled.
-- **The set is small.** There are 8 to 10 expected findings per type on the test split, so one case moves recall by about 0.1. On the development split both models reach 1.00 / 1.00.
+- **The set is small.** There are 8 to 10 expected findings per type on the test split, so one case moves recall by about 0.1. On the development split Sonnet reaches 1.00 / 1.00; Haiku reached 1.00 / 1.00 in one run and 0.95 / 1.00 in a later run with the same prompt, so results vary between runs.
 - **The cases are not independent of the model.** They were drafted with a model of the same family and then reviewed by a human. Cases written by coders would be a harder test.
 - **One label was corrected after a test run,** in favour of the model, and the correction is documented with its reason ([decision D-23](docs/decisions.md)).
 
-**Cost and speed:** a request holds about 59,500 input tokens, of which 93% are read from the prompt cache, because the catalogue is the same for every case.
+**Cost and speed:** a request holds about 59,500 input tokens, of which 93% are read from the prompt cache, because the catalogue is the same for every case. Measured on the 24 cases of the development split, one case takes a median of 1.8 seconds with Sonnet (maximum 3.3) and 2.2 seconds with Haiku (maximum 3.5), against a target of 15 seconds. Haiku writes more than three times as many output tokens per case (335 against 93).
 
 ## Design decisions
 

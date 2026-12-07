@@ -17,3 +17,6 @@ data/tariff/*/
 evals/results/*_findings.json
 /audit/
 /review/
+
+# macOS
+.DS_Store
