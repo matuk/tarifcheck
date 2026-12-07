@@ -194,18 +194,23 @@ PERFECT_REPORTS = (
 )
 
 
-def test_eval_claude_scores_the_split_and_writes_the_report(doc_project, capsys):
+def test_eval_claude_scores_the_split_and_writes_the_report(doc_project, capsys, monkeypatch):
     _, evaluation, _, tmp_path, use = doc_project
     client = use(FakeClient(*PERFECT_REPORTS))
+    ticks = iter([0.0, 9.0, 10.0, 12.5, 20.0, 24.0])  # start and end of three requests
+    monkeypatch.setattr("tarifcheck.cli._clock", lambda: next(ticks))
     assert main([*evaluation, "--split", "dev"]) == 0
     assert client.calls == 3
     captured = capsys.readouterr()
     assert "3 cases, precision 1.0, recall 1.0" in captured.out and "PASSED" in captured.out
-    assert "D-1: 1 findings, 0 dropped, 100 tokens from cache" in captured.err
+    assert "D-1: 1 findings, 0 dropped, 100 tokens from cache, 9.0 s" in captured.err
     report = tmp_path / "results" / "claude_claude-sonnet-5-5_v1_dev.md"
     text = report.read_text(encoding="utf-8")
     assert "- Prompt: `doc_check_v1`" in text and "- Model: `claude-sonnet-5-5`" in text
     assert "cache_read_input_tokens 300" in text
+    assert "- Seconds per case: median 4.0, max 9.0" in text
+    metrics = json.loads(report.with_suffix(".json").read_text(encoding="utf-8"))
+    assert metrics["seconds"] == {"max": 9.0, "median": 4.0}
     assert "| `MISSING` | 1.00 | 1.00 | 1 | 0 | 0 | 1 | 2 |" in text
     assert "Every reported code is in the catalogue, every quote is verbatim." in text
 

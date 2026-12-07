@@ -57,10 +57,10 @@ Nicht-Ziele:
 | FR-04 | Nur Codes aus der aktiven Katalogversion vorschlagen | Demo | INT-01 |
 | FR-05 | Evaluationslauf mit Precision und Recall pro Befundtyp und Bericht pro Modellversion | Demo | INT-03 |
 | FR-06 | Review: Befund bestätigen, verwerfen oder kommentieren. Entscheid wird protokolliert | Demo (vorgezogen) | INT-04 |
-| FR-07 | Entwurf einer Rückfrage an die behandelnde Ärztin bei unklarer Dokumentation | MVP | INT-05 |
-| FR-08 | Batch-Prüfung aller Fälle eines Tages mit Priorisierung nach Ertragswirkung | MVP | INT-06 |
-| FR-09 | Fragen zum Tarif mit Quellenangabe beantworten (Tarif-Assistent) | MVP | INT-07 |
-| FR-10 | Folgenanalyse: Welche Regeln, Codes und Fälle ändern sich mit einer neuen Tarifversion? | Produkt | INT-08 |
+| FR-07 | Entwurf einer Rückfrage an die behandelnde Ärztin bei unklarer Dokumentation | MVP | noch kein Intent |
+| FR-08 | Batch-Prüfung aller Fälle eines Tages mit Priorisierung nach Ertragswirkung | MVP | noch kein Intent |
+| FR-09 | Fragen zum Tarif mit Quellenangabe beantworten (Tarif-Assistent) | MVP | noch kein Intent |
+| FR-10 | Folgenanalyse: Welche Regeln, Codes und Fälle ändern sich mit einer neuen Tarifversion? | Produkt | noch kein Intent |
 | FR-11 | Fälle und Leistungspositionen über einen MCP-Server lesen, der eine SAP-Leistungsdaten-Schnittstelle simuliert (nur Lesezugriff, synthetische Daten) | Demo | INT-05 |
 | FR-12 | TARDOC-Katalog (Anhang A2) versioniert importieren, mit fixierter Prüfsumme und aufgelösten Kapitel- und Leistungsgruppenregeln | Demo | INT-00 |
 

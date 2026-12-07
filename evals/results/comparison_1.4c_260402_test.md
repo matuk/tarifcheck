@@ -49,9 +49,11 @@ Each cell: recall (correct of expected), FP.
 | claude-haiku-5-5 doc_check_v1 | none | 0 |
 | claude-sonnet-5-5 doc_check_v1 | `code_not_in_catalogue` 1 | 0 |
 
-## Tokens per case
+## Tokens and response time per case
 
-| System | Input tokens | Read from cache | Output tokens |
-| --- | --- | --- | --- |
-| claude-haiku-5-5 doc_check_v1 | 59513 | 93% | 428 |
-| claude-sonnet-5-5 doc_check_v1 | 59513 | 93% | 107 |
+Seconds are wall-clock time per case; n/a: the run was not timed.
+
+| System | Input tokens | Read from cache | Output tokens | Seconds (median) | Seconds (max) |
+| --- | --- | --- | --- | --- | --- |
+| claude-haiku-5-5 doc_check_v1 | 59513 | 93% | 428 | n/a | n/a |
+| claude-sonnet-5-5 doc_check_v1 | 59513 | 93% | 107 | n/a | n/a |

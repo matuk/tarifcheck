@@ -98,7 +98,7 @@ def render_comparison(runs: list[EvalResult]) -> str:
 
     with_usage = [(run, system) for run, system in zip(runs, systems, strict=True) if run.usage]
     if with_usage:
-        lines += ["", "## Tokens per case", ""]
+        lines += ["", "## Tokens and response time per case", ""]
         rows = []
         for run, system in with_usage:
             usage = run.usage
@@ -112,9 +112,13 @@ def render_comparison(runs: list[EvalResult]) -> str:
                     str(round(total_input / run.cases)),
                     f"{cached / total_input:.0%}" if total_input else "n/a",
                     str(round(usage.get("output_tokens", 0) / run.cases)),
+                    f"{run.seconds['median']:.1f}" if run.seconds else "n/a",
+                    f"{run.seconds['max']:.1f}" if run.seconds else "n/a",
                 ]
             )
-        lines += _table(["System", "Input tokens", "Read from cache", "Output tokens"], rows)
+        headers = ["System", "Input tokens", "Read from cache", "Output tokens"]
+        lines += ["Seconds are wall-clock time per case; n/a: the run was not timed.", ""]
+        lines += _table([*headers, "Seconds (median)", "Seconds (max)"], rows)
     return "\n".join(lines) + "\n"
 
 
