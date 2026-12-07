@@ -22,10 +22,11 @@
 - **Gleichheit:** Alle 82 Fälle kommen über den Mock identisch zu den Dateien an (ohne Eval-Felder), und die Regelprüfung ergibt dieselben 31 Befunde (`tests/test_real_catalog.py`).
 - **Tests:** `tests/test_sap_mock.py` (Server im Prozess), `tests/test_sources.py` (echter Weg über stdio), dazu Tests für CLI und App. Die CI installiert das Extra `mcp`.
 - **Evals:** unverändert, INT-05 ändert weder Regeln noch Prompt.
-- **Claude Code und Claude Desktop:** Einrichtung im README.
+- **Claude Code und Claude Desktop:** Einrichtung im README. In Claude Code am 2026-12-07 geprüft: Der Server wurde mit `claude mcp add` eingebunden, `list_cases` lieferte alle 82 Fälle mit Tarifversion, `get_service_items` die vier Zeilen von INT03-12. Claude Desktop wurde nicht geprüft.
 
 ### Offene Punkte
 
+- `Subject` ist der Text aus `focus` der Falldatei und nennt bei vielen Fällen den erwarteten Befund («Dokumentiertes EKG ist nicht erfasst»). Die Dokumentationsprüfung von tarifcheck sendet dieses Feld nicht an Claude; ein anderer MCP-Client sieht es aber. Ein Quellsystem hätte kein solches Feld.
 - Der Mock liefert keine eigenen Daten, sondern die Fälle des Repositories (Entscheid D-36).
 - Die Dokumentation kommt in der Demo aus derselben Schnittstelle wie die Leistungen (Entscheid D-39).
 - Jeder Lesevorgang startet einen Serverprozess (rund 0,5 Sekunden für einen Fall, 1,5 Sekunden für alle). Für die Demo genügt das; ein Dienst würde die Verbindung offen halten.
