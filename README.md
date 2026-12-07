@@ -1,15 +1,161 @@
 # tarifcheck
 
-**Work in progress.** A demo of how Claude can help Swiss hospitals reconcile the clinical documentation of outpatient cases with the services recorded for billing under TARDOC.
+tarifcheck compares the clinical documentation of an outpatient case at a Swiss hospital with the services recorded for billing, and reports where the two disagree, with the passage of the documentation as evidence. A medical coder then confirms or rejects each finding.
 
-- Requirements (German): [`docs/PRD.md`](docs/PRD.md)
-- Architecture (German): [`docs/architecture.md`](docs/architecture.md)
-- Build plan, one intent per pull request: [`intents/`](intents/README.md)
-- Rules for Claude Code: [`CLAUDE.md`](CLAUDE.md)
+It is a demo built for a job application. The tariff is real (TARDOC 1.4c, published by OAAT AG); the 82 cases are invented and contain no patient data. It is not a billing tool: findings are suggestions for review. This is a personal project, not affiliated with OAAT, SAP or Anthropic.
 
-Synthetic cases only, no patient data. The TARDOC catalogue (version 1.4c_260402) is published by OAAT AG. It is downloaded by a script and not included in this repository. This is a personal project, not affiliated with OAAT, SAP or Anthropic.
+## The problem
 
-## Import the catalogue
+Since 1 January 2026, outpatient services in Switzerland are billed with TARDOC, a catalogue of 1,388 single services, and with outpatient flat rates. Within one treatment a hospital bills either single services or a flat rate, never both, and many positions carry rules: quantity limits, exclusions, required main services, age and sex.
+
+What was done, what was documented and what was billed drift apart. A forgotten position is lost revenue. A position that the documentation does not support, or that breaks a tariff rule, is rejected by the insurer. Coders check this by reading the report next to the billed lines, usually for a sample of cases only. From 2027 the tariff will change every year.
+
+## What tarifcheck does
+
+Two checks run on every case, and they are kept apart on purpose.
+
+- **Rule check, no model.** Everything that can be expressed as a rule is code: unknown codes, quantity limits, exclusions, supplements without their main service, side, age, sex, flat rate next to single services. Every finding cites the catalogue line or the annex it rests on.
+- **Documentation check, Claude.** Claude reads the German free text next to the billed lines and reports three things only: a service that is documented and not billed (`MISSING`), a billed service the text contradicts or never mentions (`UNSUPPORTED`), and a billed quantity that differs from the text (`QUANTITY`). Each finding carries a verbatim quote, and code discards any finding whose quote is not in the text or whose code is not in the catalogue.
+
+The findings go to a review queue. Nothing is ever written to billing.
+
+### One case
+
+Case `INT03-11`, as the coder sees it. The documentation (case texts are German):
+
+> Ambulanter Katarakt-Eingriff am linken Auge. Vor dem Eingriff kurze Konsultation zur Klärung letzter Fragen, Dauer der Konsultation 5 Minuten.
+
+Billed: the flat rate `C02.15C` (cataract surgery), `AA.00.0010` (consultation, first 5 minutes) and 5 × `AA.00.0020` (each further minute).
+
+| Check | Finding | Evidence |
+| --- | --- | --- |
+| Rules | `FLAT_RATE_MIX` on `C02.15C`: a flat rate is billed together with single services | Annex B (application modalities), section 6.1 |
+| Claude | `QUANTITY` on `AA.00.0020`: 5 further minutes billed, 0 documented | quote «Dauer der Konsultation 5 Minuten» |
+
+The second finding needs reading: five minutes in total are covered by the first position, so no further minute is documented.
+
+![Case view of the review app: the documentation with the highlighted quote on the left, the billed services below it, and the two findings on the right](docs/img/review-case.png)
+
+*The case in the review app. The marked passage carries the number of the finding it belongs to. The line above the second finding says that one finding reported by the model was dropped by the guardrails.*
+
+The coder confirms, rejects or comments each finding. Every decision is one line in an append-only audit log.
+
+![The same case after the second finding was confirmed with a comment](docs/img/review-decision.png)
+
+*The same case after the coder confirmed the second finding with a comment.*
+
+![Case list of the review app: one row per case with the number of findings from the rules and from Claude, open and decided](docs/img/review-list.png)
+
+*The case list: findings per case from the rules and from Claude, and how many are still open.*
+
+## Architecture
+
+```mermaid
+flowchart LR
+    F["Case files<br/>(synthetic, German)"] --> S
+    M["SAP-style mock<br/>MCP server, read-only"] -. "TARIFCHECK_SOURCE" .-> S
+    S["Case source"] --> R["Rule check<br/>deterministic"]
+    S --> D["Documentation check<br/>Claude, structured output"]
+    T["TARDOC 1.4c<br/>imported, SHA-256 pinned"] --> R
+    T -- "cached prompt block" --> D
+    D --> G["Guardrails in code<br/>code in catalogue, quote verbatim"]
+    R --> Q[("Review queue")]
+    G --> Q
+    Q --> A["Review app<br/>confirm, reject, comment"]
+    A --> L[("Audit log<br/>append-only")]
+    R --> E["Evals<br/>precision and recall per finding type"]
+    G --> E
+```
+
+This is what is built. The target architecture in [`docs/architecture.md`](docs/architecture.md) (German) goes further: a tariff server over MCP and an agent loop for open tasks are designed there and not part of the demo.
+
+## Results
+
+All numbers are measured on synthetic cases with expected findings written and confirmed by a human. The report files are in [`evals/results/`](evals/results).
+
+**Rule check:** precision 1.00 and recall 1.00 on all 82 cases, with a positive and a negative case for each of the 12 finding types. The import reads all 10,703 rule lines of the catalogue into a structured form.
+
+**Documentation check,** test split, 24 cases, one run per system, same prompt for both models. Each cell is precision / recall.
+
+| Finding type | Keyword baseline | Claude Haiku 5.5 | Claude Sonnet 5.5 |
+| --- | --- | --- | --- |
+| `MISSING` | 0.17 / 0.10 | 0.90 / 0.90 | 1.00 / 1.00 |
+| `UNSUPPORTED` | 1.00 / 0.40 | 0.91 / 1.00 | 0.91 / 1.00 |
+| `QUANTITY` | 1.00 / 0.62 | 1.00 / 0.88 | 1.00 / 0.88 |
+| all types | 0.67 / 0.36 | 0.93 / 0.93 | 0.96 / 0.96 |
+
+The keyword baseline matches the words of catalogue titles in the text. It finds 5 of the 12 expected findings in cases with a negation; both models find all 12.
+
+What these numbers do and do not show:
+
+- **The target was missed by one case.** The target is precision 0.85 and recall 0.90 for every finding type. `QUANTITY` recall is 0.88 (7 of 8) for both models. In case `INT03-21` a service is billed once per side and documented for one side only; the label expects `QUANTITY`, both models report `UNSUPPORTED`. It is the same problem under another name, and it is recorded as an open question rather than relabelled.
+- **The set is small.** There are 8 to 10 expected findings per type on the test split, so one case moves recall by about 0.1. On the development split Sonnet reaches 1.00 / 1.00; Haiku reached 1.00 / 1.00 in one run and 0.95 / 1.00 in a later run with the same prompt, so results vary between runs.
+- **The cases are not independent of the model.** They were drafted with a model of the same family and then reviewed by a human. Cases written by coders would be a harder test.
+- **One label was corrected after a test run,** in favour of the model, and the correction is documented with its reason ([decision D-23](docs/decisions.md)).
+
+**Cost and speed:** a request holds about 59,500 input tokens, of which 93% are read from the prompt cache, because the catalogue is the same for every case. Measured on the 24 cases of the development split, one case takes a median of 1.8 seconds with Sonnet (maximum 3.3) and 2.2 seconds with Haiku (maximum 3.5), against a target of 15 seconds. Haiku writes more than three times as many output tokens per case (335 against 93).
+
+## Design decisions
+
+The full list with reasons is in [`docs/decisions.md`](docs/decisions.md) (German).
+
+- **Rules never involve a model.** A tariff rule is either broken or not; a deterministic check is exact, free and explainable. Claude is used only where text has to be understood.
+- **Every rule has a source.** A rule without a catalogue line, general interpretation or annex section behind it is not implemented. Unclear readings are written down as open questions, not coded.
+- **Structured output, not parsing.** Claude answers in a JSON schema (`client.messages.parse` with a pydantic model). Free text is never parsed.
+- **Guardrails are code.** The prompt asks for verbatim quotes; code checks them. A finding with a code outside the catalogue, or a quote that is not in the text, is dropped and counted in the eval report.
+- **The catalogue is a cached prompt block.** All 1,388 positions go into every request as one stable block, so Claude can only propose real codes and repeated requests are cheap.
+- **No silent fallback.** A refused or truncated answer is a failed case, never "no findings".
+- **Gold labels are written by a human, and prompts are tuned on the development split only.** The test split runs once per system for the final report of an intent.
+- **The audit log is append-only.** A decision belongs to a finding by a hash of its content, so it cannot carry over to a finding that later changed.
+- **The mock is labelled as a mock.** Every response of the SAP-style server says so, and the server has no tool that writes.
+
+## What production would need
+
+- **The official rule engine.** In production the rule check would run through OAAT's official TarifMatcher. tarifcheck implements a subset of the rules to show the split between rules and model, and Claude would only do the documentation check.
+- **Confirmed interpretations.** The rule check rests on documented assumptions that a medical coder has not confirmed yet. A-01: "Nur kumulierbar mit" is read as an exhaustive list. A-02: where a prohibition and a permission stand on the same level of the rule hierarchy, the prohibition wins. Every finding that depends on an assumption is flagged. A-03 to A-07 and the open questions are in [`docs/open_questions.md`](docs/open_questions.md).
+- **Rules over time.** Limits per time window ("at most twice in 90 days") need the patient's history and are out of scope.
+- **A real integration.** Authentication, authorisation and a mapping from the hospital's billing schema. The clinical documentation would come from the clinical information system, not from the billing system.
+- **Data protection.** Pseudonymisation before any model call, a decision on where data is processed, and a review under Swiss data protection law. The demo sends no patient data because it has none.
+- **A larger eval set written by coders,** per tariff version, and agreement between coders on the labels.
+- **Multi-user review** with a database instead of local files, and feedback from decisions into the evals.
+- **Terms of use for the tariff data.** The catalogue is downloaded by a script and not redistributed here.
+
+## Quickstart
+
+Python 3.14.
+
+```bash
+pip install -e ".[dev,app,mcp]"
+python -m tarifcheck.tariff_import --version 1.4c   # downloads the catalogue from OAAT, verifies SHA-256
+pytest -q && ruff check .
+
+streamlit run app/review.py                         # review app; shows a committed sample queue, no API key needed
+python -m tarifcheck eval --mode rules              # rule eval
+python -m tarifcheck eval --mode baseline --split test
+python -m tarifcheck report --split test            # comparison of baseline and Claude runs
+```
+
+With credentials for the Claude API (`ANTHROPIC_API_KEY`):
+
+```bash
+python -m tarifcheck check data/cases/INT03-11.json --with-claude
+python -m tarifcheck eval --mode claude --split dev
+python -m tarifcheck queue --with-claude            # your own review queue
+```
+
+Through the SAP-style mock instead of files:
+
+```bash
+TARIFCHECK_SOURCE=sap_mock python -m tarifcheck check INT03-11
+```
+
+## How it was built
+
+The project was written with Claude Code, one intent per session and per pull request: a written intent with acceptance criteria, then the eval cases, then the code, with a human gate at the plan, at the gold labels and at every merge. The intents are in [`intents/`](intents/README.md), the rules Claude Code works under in [`CLAUDE.md`](CLAUDE.md), the requirements in [`docs/PRD.md`](docs/PRD.md) (German). CI runs lint, tests, the rule eval and the baseline on every push and fails when committed results are stale.
+
+## Reference
+
+### Import the catalogue
 
 ```bash
 pip install -e ".[dev]"                               # Python 3.14
@@ -21,7 +167,7 @@ The import writes `data/tariff/1.4c_260402/catalog.json` and an `import_report.j
 
 Tests run offline against a synthetic workbook with made-up `ZZ` positions. The checks on the real catalogue in `tests/test_real_catalog.py` run once it has been imported and are skipped otherwise.
 
-## Rule check
+### Rule check
 
 ```bash
 python -m tarifcheck check data/cases/INT02-07.json   # findings of one case as JSON
@@ -46,7 +192,7 @@ Every finding names the catalogue row it rests on (for example `AA.00.0010/2`), 
 
 `eval --mode rules` exits with an error unless precision and recall are 1.0 and every finding type has a positive and a negative case. The synthetic cases are in [`data/cases/`](data/cases), the expected findings in `evals/gold_INT-xx.json` (one file per intent, written by a human), the report in [`evals/results/`](evals/results).
 
-## Documentation check with Claude
+### Documentation check with Claude
 
 ```bash
 python -m tarifcheck eval --mode claude --split dev          # live calls, one per case
@@ -69,7 +215,7 @@ Credentials come from the environment: run `ant auth login`, or set `ANTHROPIC_A
 
 `eval --mode claude` needs `--split dev` or `--split test` ([`evals/splits.json`](evals/splits.json)) and passes when every finding type reaches precision 0.85 and recall 0.9. Prompts are improved on `dev` only; `test` runs once for the final report of an intent.
 
-## Evals and comparison report
+### Evals and comparison report
 
 ```bash
 python -m tarifcheck eval --mode baseline --split test   # keyword baseline, no API key
@@ -86,7 +232,7 @@ Every run writes a report and a metrics file to [`evals/results/`](evals/results
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) downloads the catalogue with the import script, then runs lint, tests, the rule eval, the baseline and the comparison reports without an API key, and fails when the committed results are stale. The Claude eval is a manual job that uses a repository secret.
 
-## Review app
+### Review app
 
 ```bash
 pip install -e ".[app]"                      # adds Streamlit
@@ -102,7 +248,7 @@ Every finding that enters the queue and every decision is one line in `audit/aud
 
 There is no login, no multi-user handling and no hosting. The app never writes to cases, gold labels or billing.
 
-## SAP-style mock (MCP server)
+### SAP-style mock (MCP server)
 
 ```bash
 pip install -e ".[mcp]"                                             # adds the MCP SDK
@@ -126,7 +272,7 @@ The response shapes are loosely modelled on an OData service; the field names ar
 
 `TARIFCHECK_SOURCE` (`file` by default, or `sap_mock`) applies to `check`, `queue` and the review app. The evals always read the case files.
 
-### Use it from Claude Code or Claude Desktop
+#### Use it from Claude Code or Claude Desktop
 
 The same server works in any MCP client. Use the Python of the environment where tarifcheck is installed:
 
@@ -149,8 +295,6 @@ For Claude Desktop, add this to `claude_desktop_config.json`:
 
 Then ask, for example, "List the cases of the SAP mock and show me the billed items of INT03-12."
 
-### Replacing the mock with a real system
+#### Replacing the mock with a real system
 
 Only [`src/tarifcheck/sources.py`](src/tarifcheck/sources.py) knows where cases come from. A real integration would add a source there, or put another MCP server with the same three tools in front of the hospital's system, for example an OData service published through SAP BTP and the Integration Suite. That needs what the mock leaves out: authentication, authorisation, pseudonymisation before any model call, and a mapping from the real billing schema. In a hospital the clinical documentation would come from the clinical information system, not from the billing system; the demo serves both through one interface.
-
-The full README follows with intent INT-06.

@@ -258,6 +258,7 @@
  "system": "keyword-baseline v1",
  "split": "test",
  "usage": {},
+ "seconds": {},
  "by_difficulty": {
   "clean": {
    "cases": 3,

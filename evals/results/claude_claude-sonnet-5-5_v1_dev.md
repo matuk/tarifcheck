@@ -8,7 +8,8 @@
 - Split: `dev` (`evals/splits.json`)
 - Model: `claude-sonnet-5-5`
 - Prompt: `doc_check_v1`
-- Tokens: cache_creation_input_tokens 58010, cache_read_input_tokens 1334230, input_tokens 36336, output_tokens 2087
+- Tokens: cache_creation_input_tokens 58010, cache_read_input_tokens 1334230, input_tokens 36336, output_tokens 2227
+- Seconds per case: median 1.8, max 3.3
 
 | Finding type | Precision | Recall | Correct | False positives | Missed | Positive cases | Negative cases |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -18,7 +19,9 @@
 
 ## Findings dropped by the guardrails
 
-None. Every reported code is in the catalogue, every quote is verbatim.
+| Reason | Findings |
+| --- | --- |
+| `code_not_in_catalogue` | 1 |
 
 ## Cases without a usable answer
 

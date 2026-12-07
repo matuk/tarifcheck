@@ -20,7 +20,7 @@
   },
   "QUANTITY": {
    "true_positives": 7,
-   "false_positives": 0,
+   "false_positives": 1,
    "missed": 0,
    "positive_cases": 7,
    "negative_cases": 17
@@ -28,12 +28,24 @@
  },
  "total": {
   "true_positives": 21,
-  "false_positives": 0,
+  "false_positives": 1,
   "missed": 0,
   "positive_cases": 21,
   "negative_cases": 3
  },
- "errors": [],
+ "errors": [
+  {
+   "case_id": "INT03-01",
+   "focus": "Langer Bericht, alles erfasst, geplante Leistung als Falle",
+   "false_positives": [
+    [
+     "QUANTITY",
+     "AA.00.0020"
+    ]
+   ],
+   "missed": []
+  }
+ ],
  "findings_by_assumption": {},
  "uncovered": [],
  "thresholds": {
@@ -46,7 +58,8 @@
   "Split": "`dev` (`evals/splits.json`)",
   "Model": "`claude-haiku-5-5`",
   "Prompt": "`doc_check_v1`",
-  "Tokens": "cache_creation_input_tokens 58010, cache_read_input_tokens 1334230, input_tokens 36336, output_tokens 8534"
+  "Tokens": "cache_creation_input_tokens 58010, cache_read_input_tokens 1334230, input_tokens 36336, output_tokens 8041",
+  "Seconds per case": "median 2.2, max 3.5"
  },
  "system": "claude-haiku-5-5 doc_check_v1",
  "split": "dev",
@@ -54,14 +67,18 @@
   "cache_creation_input_tokens": 58010,
   "cache_read_input_tokens": 1334230,
   "input_tokens": 36336,
-  "output_tokens": 8534
+  "output_tokens": 8041
+ },
+ "seconds": {
+  "max": 3.5,
+  "median": 2.2
  },
  "by_difficulty": {
   "clean": {
    "cases": 3,
    "expected": 0,
    "correct": 0,
-   "false_positives": 0
+   "false_positives": 1
   },
   "direct": {
    "cases": 2,
@@ -85,7 +102,7 @@
    "cases": 3,
    "expected": 2,
    "correct": 2,
-   "false_positives": 0
+   "false_positives": 1
   },
   "mixed": {
    "cases": 2,
@@ -97,7 +114,7 @@
    "cases": 5,
    "expected": 4,
    "correct": 4,
-   "false_positives": 0
+   "false_positives": 1
   },
   "not_mentioned": {
    "cases": 3,

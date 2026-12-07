@@ -114,6 +114,7 @@
  "system": null,
  "split": null,
  "usage": {},
+ "seconds": {},
  "by_difficulty": {
   "clean": {
    "cases": 17,

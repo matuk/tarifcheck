@@ -12,7 +12,9 @@ python -m tarifcheck queue [--with-claude]               # findings for the revi
 import argparse
 import json
 import os
+import statistics
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -73,6 +75,9 @@ ENV_TARIFF_VERSION = "TARIFCHECK_TARIFF_VERSION"
 MODE_RULES = "rules"
 MODE_CLAUDE = "claude"
 MODE_BASELINE = "baseline"
+
+
+_clock = time.perf_counter  # replaced in tests
 
 
 class CliError(Exception):
@@ -187,7 +192,9 @@ def _eval_claude(args: argparse.Namespace) -> int:
     usage: Counter[str] = Counter()
     failed: dict[str, str] = {}
     models: set[str] = set()
+    durations: list[float] = []
     for case in cases:
+        started = _clock()
         try:
             result = check_case_with_claude(
                 case, catalog, client=client, prompt=prompt, model=model
@@ -196,13 +203,15 @@ def _eval_claude(args: argparse.Namespace) -> int:
             failed[case.id] = str(error)
             print(f"{case.id}: FAILED {error}", file=sys.stderr)
             continue
+        durations.append(_clock() - started)
         findings[case.id] = result.findings
         dropped.update(result.drops)
         usage.update(result.usage)
         models.update(finding.model for finding in result.findings if finding.model)
         print(
             f"{case.id}: {len(result.findings)} findings, {sum(result.drops.values())} dropped, "
-            f"{result.usage.get('cache_read_input_tokens', 0)} tokens from cache",
+            f"{result.usage.get('cache_read_input_tokens', 0)} tokens from cache, "
+            f"{durations[-1]:.1f} s",
             file=sys.stderr,
         )
 
@@ -213,6 +222,14 @@ def _eval_claude(args: argparse.Namespace) -> int:
         "Prompt": f"`doc_check_{prompt.version}`",
         "Tokens": ", ".join(f"{name} {count}" for name, count in sorted(usage.items())) or "none",
     }
+    # Wall-clock time of one request including guardrails, as a user of `check` waits for it.
+    seconds = {}
+    if durations:
+        seconds = {
+            "median": round(statistics.median(durations), 1),
+            "max": round(max(durations), 1),
+        }
+        details["Seconds per case"] = f"median {seconds['median']}, max {seconds['max']}"
     result = evaluate(
         cases,
         gold,
@@ -227,6 +244,7 @@ def _eval_claude(args: argparse.Namespace) -> int:
         system=f"{model} doc_check_{prompt.version}",
         split=args.split,
         usage=usage,
+        seconds=seconds,
         label=f"claude_{model}_{prompt.version}_{args.split}",
         details=details,
         dropped=dropped,

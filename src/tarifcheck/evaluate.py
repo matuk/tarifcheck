@@ -112,6 +112,7 @@ class EvalResult(BaseModel):
     system: str | None = None  # what produced the findings, for the comparison report
     split: str | None = None
     usage: dict[str, int] = {}  # token counts of all requests of the run
+    seconds: dict[str, float] = {}  # response time per case of a live run: median, max
     by_difficulty: dict[str, DifficultyMetrics] = {}
     dropped: dict[str, int] = {}  # findings dropped by the guardrails, per reason
     failed_cases: dict[str, str] = {}  # cases without a usable answer of the model
@@ -176,6 +177,7 @@ def evaluate(
     system: str | None = None,
     split: str | None = None,
     usage: dict[str, int] | None = None,
+    seconds: dict[str, float] | None = None,
     every_case_exercises_every_type: bool = False,
     label: str | None = None,
     details: dict[str, str] | None = None,
@@ -262,6 +264,7 @@ def evaluate(
         system=system,
         split=split,
         usage=dict(sorted((usage or {}).items())),
+        seconds=dict(sorted((seconds or {}).items())),
         by_difficulty=dict(sorted(by_difficulty.items())),
         label=label,
         details=details or {},

@@ -31,6 +31,8 @@ Warum diese Schnitte: Weil der Tarif-MCP-Server getrennt ist, kann er jährlich 
 | Review-Oberfläche | Einfache Web-App (Streamlit) und Eval-Bericht | Web-App mit Bestätigen und Verwerfen |
 | Anbindung Quellsysteme | SAP-Mock als MCP-Server mit synthetischen Daten | Schnittstelle zu KIS bzw. SAP (HL7/FHIR oder Export) |
 
+**Stand der Demo (7. Dezember 2026).** Gebaut sind: Fall-Store als Dateien, der SAP-Mock als MCP-Server (INT-05), die Regel-Engine und der Katalog-Import, die Fallprüfung als fester Workflow (Betriebsart A) mit Claude für die Dokumentation, Review-Queue, Review-App und Audit-Log (INT-04) sowie die Evals (INT-03). Nicht gebaut sind: ein eigener Tarif-MCP-Server (die Demo liest den importierten Katalog direkt als Bibliothek), die Pseudonymisierung (die Demo hat keine Personendaten) und der Agent mit Werkzeugschleife (Betriebsart B). Das README zeigt das Diagramm des gebauten Stands.
+
 ## Aufbau des Agenten
 
 Der Agent besteht aus zwei Betriebsarten. Die Fallprüfung ist ein fester **Workflow**: Die Schritte sind immer gleich, und Claude liest nur die Dokumentation. Offene Aufgaben wie Rückfragen, Tarif-Fragen und Folgenanalysen übernimmt ein **Agent mit Tool-Schleife**: Claude entscheidet dort selbst, welche Werkzeuge es in welcher Reihenfolge braucht. So bleibt der häufigste Fall billig, schnell und reproduzierbar, und die Flexibilität gibt es nur dort, wo sie nötig ist.

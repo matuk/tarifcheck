@@ -71,8 +71,10 @@ def results(tmp_path):
     run(tmp_path, baseline, mode="baseline", system="keyword-baseline v1",
         label="baseline_v1_dev", thresholds=None)  # fmt: skip
     run(tmp_path, claude, system="model-b doc_check_v1", label="claude_b_v1_dev",
-        dropped={"quote_not_verbatim": 1}, usage=usage, **doc)  # fmt: skip
-    run(tmp_path, claude, system="model-a doc_check_v1", label="claude_a_v1_dev", **doc)
+        dropped={"quote_not_verbatim": 1}, usage=usage, seconds={"median": 3.2, "max": 11.0},
+        **doc)  # fmt: skip
+    run(tmp_path, claude, system="model-a doc_check_v1", label="claude_a_v1_dev", usage=usage,
+        **doc)  # fmt: skip
     run(tmp_path, claude, system="model-a doc_check_v1", label="claude_a_v1_test",
         split="test", **doc)  # fmt: skip
     return tmp_path
@@ -110,7 +112,8 @@ def test_comparison_shows_every_system_per_type_and_per_difficulty(results):
     assert "| `negation` | 2 | 0.50 (1 of 2), 0 FP | 1.00 (2 of 2), 0 FP |" in text
     assert "| keyword-baseline v1 | none, reference run | n/a |" in text
     assert "| model-b doc_check_v1 | `quote_not_verbatim` 1 | 0 |" in text
-    assert "| model-b doc_check_v1 | 100 | 90% | 20 |" in text  # tokens per case
+    assert "| model-b doc_check_v1 | 100 | 90% | 20 | 3.2 | 11.0 |" in text  # per case
+    assert "| model-a doc_check_v1 | 100 | 90% | 20 | n/a | n/a |" in text  # run was not timed
 
 
 def test_comparison_file_is_deterministic(results):
