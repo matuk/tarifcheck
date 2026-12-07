@@ -26,4 +26,3 @@
 - Das Repository ist privat. Für die Bewerbung braucht es Zugriff für die Prüfenden oder ein öffentliches Repository; das berührt die ungeklärten Nutzungsbedingungen der OAAT (Entscheide D-05, D-34).
 - Kosten in Franken oder Dollar pro Fall stehen nicht im README, nur gemessene Token.
 - Die Schwankung zwischen Läufen ist nicht systematisch gemessen (mehrere Läufe pro System wären nötig).
-- `intents/INT-00.md` nennt noch «Pull Request ausstehend».

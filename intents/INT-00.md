@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Status | Umgesetzt am 2026-12-05, Pull Request ausstehend |
+| Status | Umgesetzt am 2026-12-05, PR https://github.com/matuk/tarifcheck/pull/1 |
 | Reihenfolge | 0 |
 | Anforderungen | FR-12 |
 | Voraussetzung | – |
