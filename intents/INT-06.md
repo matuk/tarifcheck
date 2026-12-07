@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 | --- | --- |
-| Status | Umgesetzt am 2026-12-07 |
+| Status | Umgesetzt am 2026-12-07, PR https://github.com/matuk/tarifcheck/pull/8 |
 | Reihenfolge | 6 |
 | Anforderungen | – |
 | Voraussetzung | alle |
